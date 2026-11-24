@@ -1,0 +1,13 @@
+# Worlds Beyond project changelog
+
+## November 24, 2026 — workspace consolidation
+
+- Consolidated the planning records into the existing source repository and retained its Git history. The existing roadmap and desktop audit remain the release references.
+- Completed WB-002 in the relocated checkout. All 753 automated tests passed. Desktop sign-off remains pending.
+- Recorded the source baseline and installed-file parity in [progress](PROGRESS.md). The contributor instructions now include the former parent-folder backup workflow and the documentation-only installation exemption.
+
+## November 24, 2026 — initial project setup
+
+- Created the planning records from the owner instructions and revised master development plan.
+- Located the source checkout, technical roadmap, desktop audit and installed package. Pinned the supported Foundry build and recorded test procedures, scoped assignments and pending rulings.
+- The installed system identified itself as 0.69.0. This entry records documentation work.

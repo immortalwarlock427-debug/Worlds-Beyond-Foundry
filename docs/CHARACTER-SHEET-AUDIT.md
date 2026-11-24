@@ -4,11 +4,11 @@
 
 ## Who does what
 
-Codex reviews code, runs regressions, checks native models/templates where practical, prepares PRs and installs the exact tested commit with verified system backups. You check the real Foundry experience and report anything confusing or broken. Codex fixes those reports before calling the character sheet complete. No need to test phone layouts.
+Codex reviews code, runs regressions, checks native models/templates where practical, prepares PRs and follows the [installation workflow](../AGENTS.md#installing-into-foundry) for system changes. You check the real Foundry experience and report anything confusing or broken. Codex fixes those reports before calling the character sheet complete. No need to test phone layouts.
 
 ## Prepare (3 minutes)
 
-Restart Foundry and refresh player browsers. Record the system version and the relevant automation settings. Use two disposable characters (A and B) on a test scene, with a linked token and a deliberate unlinked copy. Keep real characters for a read-only spot-check. Have one actual player join as a player; a second GM does not test player permissions.
+Restart Foundry and refresh player browsers. Record the system version and the relevant automation settings. Use two disposable characters (A and B) on a test scene, with a linked token and a deliberate unlinked copy. Use an existing test character in the designated development world for the read-only compatibility check. Have one actual player join as a player; a second GM does not test player permissions.
 
 - [ ] Record the **Link Actor Data** setting and starting Health/AP on both the Actors sidebar sheet and each token sheet. Linked tokens share the sidebar sheet; an unlinked copy tracks its own values. Check sides in the token HUD: Ally/Friendly vs Enemy/Hostile is opposition; two tokens on the same side are teammates. See [sides](COMBAT.md#positioning).
 
@@ -48,7 +48,7 @@ Restart Foundry and refresh player browsers. Record the system version and the r
 - [ ] Set a resource threshold above 100. Crossing upward asks to enter; crossing back asks to end. Declining leaves the form active. An unrelated edit must not repeatedly reopen the prompt.
 - [ ] Set a stored Maximum bonus, then zero it. Add an effect bonus and confirm it applies to the chosen base. At 101/100 with overflow enabled, trigger a form that sets the cap to 200 with a blank Above threshold. Confirm 101/200 without oscillation, then End and confirm 101/100. Repeat on an unlinked token.
 
-For the final read-only spot-check, Roman’s Monstrous form points to `worlds/echoes-of-the-end-ver-1/tokens/roman-solvaris-monstrous.webp`. Use a disposable copy to check the visible 2×2, scale 1.15, 1.25-second transformation. Keep the PNG and old macro until that check passes.
+For the final read-only spot-check, use a development-world form configured with an optimized WebP token image. Use a disposable copy to check the visible 2×2, scale 1.15, 1.25-second transformation. Keep the PNG and old macro until that check passes.
 
 ## Existing combat integration and persistence (6 minutes)
 
