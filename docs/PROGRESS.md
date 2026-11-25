@@ -40,4 +40,14 @@ The GM opened the new square-grid **WB-003 Test Scene**. It contains two disposa
 
 The owner subsequently reported joining from a player session, controlling the assigned character, and having no control of the other character. After granting Observer on the other character, the player could read its sheet and could not edit it. This completes the WB-003 permissions check. The test account name and player-side resource totals were not recorded.
 
+## WB-004 combat exchange — November 25, 2026
+
+On Windows with Node v24.21.0, 110 focused tests passed at `bb46b6e` (exit 0, zero failures, skips, cancellations or todos). Coverage included AP, weapon attacks, target selection, defender routing, Dodge, Block, Parry, mitigation and result application. Foundry adapters used test doubles. One test rolled 16 damage against AR 6 with a two-handed weapon. The exchange applied 3 effective armor and Block 10, leaving 3 damage.
+
+```powershell
+node --test tests/ap.test.mjs tests/attack-defense.test.mjs tests/attacks.test.mjs tests/dodge-actions.test.mjs tests/parry-actions.test.mjs tests/reaction-actions.test.mjs tests/strike-core.test.mjs tests/strike.test.mjs tests/token-attacks.test.mjs
+```
+
 ## Next assignment
+
+Run the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene) in the development world. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.

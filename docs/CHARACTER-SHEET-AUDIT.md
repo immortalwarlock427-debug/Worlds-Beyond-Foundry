@@ -70,6 +70,20 @@ Use the disposable scene and a real player. Keep an active GM connected. Use opp
 - [ ] On a disposable character, check 0 Health, the next Bleeding Out turn, stabilization and recovery. After combat, try treatment on a stabilized character: 1 Health, one result, and native waking/Trauma. Verify the other actor or token copy did not change.
 - [ ] Confirm the player can use their own sheet and answer its prompts but cannot edit a character they only observe. Refresh both clients and verify saved values and forms persist. Record which linked, unlinked and permission cases were actually exercised.
 
+### WB-004 weapon exchange on the test scene
+
+Use the linked A as the player defender and unlinked B as the GM attacker. Before combat, put an ordinary one-handed melee weapon in B's hand and place the tokens in reach. Give A armor with a known positive Armor Rating and an equipped shield. For the Parry exchange, use effective DEX 21 or higher on disposable A and ensure Parry is unused this round. Avoid special weapon properties, matching Resistance or Immunity for this first comparison. Record the weapon, attack AP cost, A's Armor Rating and the current automation settings.
+
+Start the encounter on B's turn. The GM selects B and Alt-clicks A. On an ordinary hit, the prompt should reach A's player. Use a fresh attack and available reaction for each row. Advance turns as needed and record balances after refills, immediately before each attack. If the weapon misses, record the miss and try again.
+
+| Player response | Expected result for this setup |
+| --- | --- |
+| Dodge | A spends one reaction when spending is enabled. A total above B's attack total avoids all damage. A tie or lower continues the exchange. Use a non-natural-20 hit for this check. |
+| Let it hit, then Block | Use a hit with damage left after armor. A spends one reaction for Block. Health loss equals rolled damage less Armor Rating and Block, with a minimum of zero. |
+| Parry | With the prerequisite gear, DEX and reaction available, A can choose Parry. Beating the attack total prevents damage for this ordinary weapon. Record the actual roll and outcome. |
+
+For each row record the attack and defense totals, raw damage, armor and Block applied, and expected versus observed Health loss. Compare the public result card and A's Health and reactions between GM and player. On the GM client record B's token AP before and after and verify its sidebar actor retained its original AP. Reload both clients after the last exchange. Make one deliberate Health correction on A, confirm both clients show it after refresh, then restore the prior value. Stop at the first mismatch and record the side, action and values.
+
 ## Report and sign-off
 
 For each failure send: actor or token copy, tab/button, values before/after, expected result and any warning/screenshot. A short report such as “0.38.24, B Character, Command: 17 stayed 17 after receiving 2” is enough. You can stop at the first repeatable defect; do not keep spending real resources to reproduce it.
