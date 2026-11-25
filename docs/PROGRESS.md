@@ -34,10 +34,10 @@ There were no failing files to rerun. CI also uses `npm test` with Node 24 on Ub
 
 ## WB-003 development world — November 25, 2026
 
-The active world is **Worlds Beyond — Development Testing** (`worlds-beyond-development-testing`). Its manifest and live GM settings agree on Foundry v14 build 365 and Worlds Beyond 0.69.0. The GM settings showed zero active modules. User Management listed one account, Gamemaster, with the Gamemaster role.
+The active world is **Worlds Beyond — Development Testing** (`worlds-beyond-development-testing`). Its manifest and live GM settings agree on Foundry v14 build 365 and Worlds Beyond 0.69.0. The GM settings showed zero active modules. During the initial setup, User Management listed one account, Gamemaster, with the Gamemaster role.
 
 The GM opened the new square-grid **WB-003 Test Scene**. It contains two disposable characters. **WB-003 A** has a friendly, actor-linked token. **WB-003 B** has a hostile, unlinked token. The GM client returned both link flags and displayed both tokens. Opening A from the map showed 12/12 Health, 15/15 AP and 1/1 reactions. The scene remained paused. No combat was run.
 
-## Next assignment
+The owner subsequently reported joining from a player session, controlling the assigned character, and having no control of the other character. After granting Observer on the other character, the player could read its sheet and could not edit it. This completes the WB-003 permissions check. The test account name and player-side resource totals were not recorded.
 
-Finish WB-003 by assigning A to a standard Player and opening the scene from a separate player-role session. Verify that the player can open and control A and lacks owner controls on B. The player check and desktop sign-off are pending.
+## Next assignment

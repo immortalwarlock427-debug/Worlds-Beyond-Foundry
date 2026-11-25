@@ -22,7 +22,7 @@ Tasks are ordered by dependency and campaign impact. Paths in the task descripti
 
 ### WB-003 — Identify a safe two-client test environment
 
-- **Priority / status / assignment:** High · In progress · World, GM and test tokens verified. Player account and second-client permission check pending.
+- **Priority / status / assignment:** High · Complete · GM setup and owner-reported player permissions verified.
 - **Objective:** Identify the development world and roles for campaign-safe verification.
 - **Dependencies:** Owner designation of a disposable world, GM access and a player-role session.
 - **Files:** `system.json`, `docs/CHARACTER-SHEET-AUDIT.md`.
@@ -31,7 +31,7 @@ Tasks are ordered by dependency and campaign impact. Paths in the task descripti
 
 ### WB-004 — Verify one complete combat exchange
 
-- **Priority / status / assignment:** High · Waiting for WB-003 · Delegate the check with a player-role participant.
+- **Priority / status / assignment:** High · Ready for the two-client combat check.
 - **Objective:** Verify a targeted attack from sheet input to persisted AP and Health.
 - **Dependencies:** WB-001, WB-003 and approved combat values for the chosen actors.
 - **Files:** `docs/COMBAT.md`, `docs/CHARACTER-SHEET-AUDIT.md`, `tests/attack-defense.test.mjs`.
@@ -40,7 +40,7 @@ Tasks are ordered by dependency and campaign impact. Paths in the task descripti
 
 ### WB-005 — Verify positioning and opportunity prompts
 
-- **Priority / status / assignment:** High · Waiting for WB-003 · Delegate.
+- **Priority / status / assignment:** High · Ready for assignment.
 - **Objective:** Check AP movement, ally occupancy, weapon reach and opportunity confirmation in one test scene.
 - **Dependencies:** WB-001 and WB-003, marked allies and enemies, and a weapon with known reach.
 - **Files:** `docs/COMBAT.md`, `module/movement-core.mjs`, `tests/opportunity-core.test.mjs`.
@@ -49,7 +49,7 @@ Tasks are ordered by dependency and campaign impact. Paths in the task descripti
 
 ### WB-006 — Verify form changes and resource overrides
 
-- **Priority / status / assignment:** Normal · Waiting for WB-003 · Delegate.
+- **Priority / status / assignment:** Normal · Ready when the test form and resource are configured.
 - **Objective:** Follow one transformation through activation, reload and reversion on disposable tokens.
 - **Dependencies:** WB-001, WB-003 and a test form with a larger footprint, portrait and resource maximum.
 - **Files:** `docs/ABILITIES-FORMS.md`, `docs/RESOURCES.md`, `module/form-token-core.mjs`.
