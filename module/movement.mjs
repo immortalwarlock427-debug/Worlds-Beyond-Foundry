@@ -1,6 +1,6 @@
 // Movement AP on the map. In a started combat, a character's own turn charges AP for
 // the movement Foundry measures (heavy armor and difficult-terrain Regions included).
-// Rules math is in movement-core.mjs. Opt-outs: three world settings, the sheet's
+// Rules math is in movement-core.mjs. Opt-outs: world settings, the sheet's
 // Movement / AP and Square cost overrides, and the GM's Displace movement, which is free.
 import { apAvailable, apSpendPlan } from "./ap.mjs";
 import { queuedAction } from "./action-support.mjs";
@@ -30,6 +30,10 @@ const SETTINGS = {
     hint:
       "In combat, moving a character's token on its own turn spends AP at its Movement / AP rate. " +
       "Unused feet carry over for the rest of the turn; undoing a move refunds it. Moves off-turn and the GM's Displace moves stay free."
+  },
+  warnOffTurnMovement: {
+    name: "Warn players before off-turn movement",
+    hint: "During combat, ask a player before moving their token on another combatant's turn. The player can cancel or move anyway."
   },
   heavyArmorSquares: {
     name: "Heavy armor slows movement",
@@ -73,11 +77,12 @@ function refreshActors() {
 // The token's own turn in a started combat, or null when movement is free. Searches
 // the combats directly: TokenDocument#combatant reads the combat tracker, which is
 // briefly empty while it re-renders after an actor change (seen live on 14.365).
+const matchesToken = (combatant, token) => !!combatant && combatant.tokenId === token.id && combatant.sceneId === token.parent?.id;
+
 function currentTurn(tokenDocument) {
-  const sceneId = tokenDocument?.parent?.id;
   for (const combat of game.combats ?? []) {
     const current = combat.started ? combat.combatant : null;
-    if (current?.tokenId === tokenDocument.id && current.sceneId === sceneId) return `${combat.id}:${combat.round}:${combat.turn}`;
+    if (matchesToken(current, tokenDocument)) return `${combat.id}:${combat.round}:${combat.turn}`;
   }
   return null;
 }
@@ -184,6 +189,34 @@ export function registerMovement() {
   const Document = CONFIG.Token.documentClass;
   CONFIG.Token.documentClass = class WorldsBeyondTokenDocument extends Document {
     #undoneFrom = null;
+    #approvedOffTurnMove = null;
+
+    async #confirmOffTurnMove(movement) {
+      if (game.user.isGM || !movementSetting("warnOffTurnMovement") || currentTurn(this)) return true;
+      const combat = game.combats?.find(
+        encounter => encounter.started && encounter.combatant && encounter.combatants.some(entry => matchesToken(entry, this))
+      );
+      if (!combat) return true;
+      const origin = movement.origin ?? this;
+      const translated = [...movement.passed.waypoints, ...movement.pending.waypoints].some(point =>
+        ["x", "y", "elevation", "level"].some(key => point[key] != null && point[key] !== origin[key])
+      );
+      if (!translated) return true;
+
+      // Foundry may split one drag into several movement operations with a shared root ID.
+      const moveId = movement.chain?.[0] ?? movement.id;
+      const turn = `${combat.id}:${combat.round}:${combat.turn}:${combat.combatant.id}`;
+      if (moveId && this.#approvedOffTurnMove?.id === moveId && this.#approvedOffTurnMove.turn === turn) return true;
+      const accepted = await foundry.applications.api.DialogV2.confirm({
+        window: { title: "It's not your turn" },
+        content: "<p>It's not your turn. Move this token anyway?</p>",
+        yes: { label: "Move anyway", type: "button" },
+        no: { label: "Cancel", type: "submit", default: true },
+        rejectClose: false
+      });
+      if (accepted === true) this.#approvedOffTurnMove = { id: moveId, turn };
+      return accepted === true;
+    }
 
     async _preUpdateMovement(movement, operation) {
       if ((await super._preUpdateMovement(movement, operation)) === false) return false;
@@ -204,6 +237,7 @@ export function registerMovement() {
           ui.notifications.warn(blocked);
           return false;
         }
+        if (!operation.worldsBeyondCorrection && !(await this.#confirmOffTurnMove(movement))) return false;
         if (!(await confirmProvoking(this, movement))) return false;
         if ((await payForMovement(this, movement)) === false) return false;
       } catch (error) {

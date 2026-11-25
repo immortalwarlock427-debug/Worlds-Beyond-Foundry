@@ -74,6 +74,10 @@ Tasks are ordered by dependency and campaign impact. Paths in the task descripti
 - **Acceptance criteria:** Record encounters for an Augmenter, Shinobi, INT caster and CHA/FTH support at levels 1, 5 and 10. Log workarounds, defects and unplayed cases, then identify any release blockers.
 - **Testing:** Play the prepared traps and fights in the development world. Retest failed encounters after assigned fixes and keep the result for each level.
 
+### Later polish — action sounds
+
+After the core system is polished, revisit sound effects for individual actions. The owner suggested a short metallic ting for Parry. Sound selection and the other actions to cover are deferred.
+
 ### Candidate for scope clarification
 
 The ability editor supports single targets, areas, configurable dimensions and map effects. WB-001 found no separate casting-distance field for single targets or placed circles. Confirm the intended distance and override behavior before scheduling implementation. Existing weapon reach and the radius of a placed effect are distinct settings.
