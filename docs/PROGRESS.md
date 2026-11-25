@@ -48,6 +48,8 @@ On Windows with Node v24.21.0, 110 focused tests passed at `bb46b6e` (exit 0, ze
 node --test tests/ap.test.mjs tests/attack-defense.test.mjs tests/attacks.test.mjs tests/dodge-actions.test.mjs tests/parry-actions.test.mjs tests/reaction-actions.test.mjs tests/strike-core.test.mjs tests/strike.test.mjs tests/token-attacks.test.mjs
 ```
 
+The owner reported that most of the live exchange appeared to work. Parry was not attempted. Individual Dodge, Block, AP, Health, manual-correction and reload results remain unscored.
+
 ## Next assignment
 
 Run the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene) in the development world. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.
