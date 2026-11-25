@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## November 25, 2026 — long rests
+
+- Long rest clears active conditions on the resting actor. The GM can opt out in world settings. Dead and the numeric Exhaustion tracker retain their existing rules.
+
 ## November 24, 2026 — workspace consolidation
 
 - Consolidated the planning records into the existing source repository and retained its Git history. The existing roadmap and desktop audit remain the release references.

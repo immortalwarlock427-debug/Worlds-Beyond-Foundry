@@ -60,6 +60,9 @@ export function preventPetrifiedUpdate(effect, changes, options = {}) {
 
 async function reconcileHealth(effect, options, userId, deleted = false) {
   const actor = parentActor(effect);
+  // During a long rest the queued Health refill handles waking. Rechecking the old
+  // Health here could recreate Unconscious between clearing markers and the refill.
+  if (options.worldsBeyondLongRest) return;
   const wasPetrified = deleted ? effect.statuses?.has("petrified") : options.worldsBeyondPetrifiedBefore?.includes(effect.uuid);
   if (
     !wasPetrified ||

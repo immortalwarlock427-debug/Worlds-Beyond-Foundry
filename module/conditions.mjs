@@ -21,7 +21,7 @@ import { requireActionCapacity } from "./condition-actions.mjs";
 import { defaultCheckMode, actorConditionRoll, conditionRollText, conditionControls, bindConditionCheck } from "./condition-rolls.mjs";
 import { checkMode } from "./rolls.mjs";
 import { rollCard } from "./roll-actions.mjs";
-import { removeConditionEffects } from "./condition-removal.mjs";
+import { activeConditionSource, removeConditionEffects } from "./condition-removal.mjs";
 import { wholeNumber } from "./number-display.mjs";
 
 const SCOPE = "worlds-beyond";
@@ -44,6 +44,14 @@ export function registerConditions() {
 }
 
 function registerSettings() {
+  game.settings.register(SCOPE, "clearConditionsOnLongRest", {
+    name: "Clear conditions on long rest",
+    hint: "A long rest clears the resting character’s active token conditions except Dead. Exhaustion follows its usual recovery.",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true
+  });
   game.settings.register(SCOPE, "automateConditions", {
     name: "Automate Bleeding and Burning",
     hint: "Bleeding and Burning deal their damage at the start of the creature's turn, weapons with Bleed start Bleeding on a damaging hit, and healing ends Bleeding. Off: track them by hand.",
@@ -87,9 +95,7 @@ async function endBleedingAfterHealing(actor, changes, options, userId) {
 }
 
 export const conditionEffects = (actor, id) =>
-  Array.from(actor.effects ?? []).filter(
-    effect => effect.statuses?.has(id) && !effect.disabled && !effect.isSuppressed && !effect.duration?.expired && effect.active !== false
-  );
+  Array.from(actor.effects ?? []).filter(effect => effect.statuses?.has(id) && activeConditionSource(effect));
 
 // Start a condition. `sourceLevel` is the level of the creature that caused it (Bleeding and
 // Burning scale with it). Bleeding doesn't stack, so an existing one is left alone.

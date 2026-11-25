@@ -1,5 +1,6 @@
 import { queuedAction, reversibleAction } from "./action-support.mjs";
 import { abilityRecoveryItems, turnRecoveryUpdates, hasTurnRecovery, newerRecoveryTurn } from "./recovery-core.mjs";
+import { clearLongRestConditions } from "./condition-removal.mjs";
 const SCOPE = "worlds-beyond";
 
 // Item resets compensate on failure. The actor update commits pool changes and
@@ -22,6 +23,8 @@ export async function recoverActor(actor, event, { updates = {}, combat, positio
           [combat.id]: { ...(previous ?? {}), session, started: true, ...(position ? { round: position.round, turn: position.turn } : {}) }
         };
       }
+      if (event === "longRest" && globalThis.game?.settings?.get?.(SCOPE, "clearConditionsOnLongRest") !== false)
+        await clearLongRestConditions(actor, change);
       const items = new Set(events.flatMap(event => abilityRecoveryItems(actor.items, event)));
       const changes = {
         ...(typeof updates === "function" ? updates() : updates),
