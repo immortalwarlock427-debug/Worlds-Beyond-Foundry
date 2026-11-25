@@ -32,6 +32,12 @@ On November 24, 2026 the full suite ran in the relocated Windows checkout, on `c
 
 There were no failing files to rerun. CI also uses `npm test` with Node 24 on Ubuntu. This run used Node's test runner locally and did not open Foundry. The desktop and multiplayer evidence remains outstanding.
 
+## WB-003 development world — November 25, 2026
+
+The active world is **Worlds Beyond — Development Testing** (`worlds-beyond-development-testing`). Its manifest and live GM settings agree on Foundry v14 build 365 and Worlds Beyond 0.69.0. The GM settings showed zero active modules. User Management listed one account, Gamemaster, with the Gamemaster role.
+
+The GM opened the new square-grid **WB-003 Test Scene**. It contains two disposable characters. **WB-003 A** has a friendly, actor-linked token. **WB-003 B** has a hostile, unlinked token. The GM client returned both link flags and displayed both tokens. Opening A from the map showed 12/12 Health, 15/15 AP and 1/1 reactions. The scene remained paused. No combat was run.
+
 ## Next assignment
 
-WB-003 needs the owner to designate a disposable development world, an active GM and a player-role session. Identify disposable actors, a linked token and an unlinked copy before the [desktop audit](CHARACTER-SHEET-AUDIT.md). The sheet and combined combat play-through remain unsigned.
+Finish WB-003 by assigning A to a standard Player and opening the scene from a separate player-role session. Verify that the player can open and control A and lacks owner controls on B. The player check and desktop sign-off are pending.

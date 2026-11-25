@@ -22,7 +22,7 @@ Tasks are ordered by dependency and campaign impact. Paths in the task descripti
 
 ### WB-003 — Identify a safe two-client test environment
 
-- **Priority / status / assignment:** High · Waiting for world identification · Needs owner decision on world selection. Setup checks can be delegated.
+- **Priority / status / assignment:** High · In progress · World, GM and test tokens verified. Player account and second-client permission check pending.
 - **Objective:** Identify the development world and roles for campaign-safe verification.
 - **Dependencies:** Owner designation of a disposable world, GM access and a player-role session.
 - **Files:** `system.json`, `docs/CHARACTER-SHEET-AUDIT.md`.
