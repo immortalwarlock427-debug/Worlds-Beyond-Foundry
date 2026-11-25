@@ -84,6 +84,20 @@ Start the encounter on B's turn. The GM selects B and Alt-clicks A. On an ordina
 
 For each row record the attack and defense totals, raw damage, armor and Block applied, and expected versus observed Health loss. Compare the public result card and A's Health and reactions between GM and player. On the GM client record B's token AP before and after and verify its sidebar actor retained its original AP. Reload both clients after the last exchange. Make one deliberate Health correction on A, confirm both clients show it after refresh, then restore the prior value. Stop at the first mismatch and record the side, action and values.
 
+### WB-005 movement, positioning and opportunity attacks
+
+Use the unpaused WB-003 Test Scene with the GM and player connected. Start combat on the player-owned A's turn. Use a 5-ft square grid, clear terrain, ordinary walking, equal starting elevations and a fresh turn. Equip both tokens with ordinary 5-ft melee weapons without Reach or Bulwark. Give each a reaction. For easy AP arithmetic use 5 ft/AP on disposable A, normal armor, no Surge or Command AP and no movement conditions. Leave movement AP, collision, range checks and opportunity warnings enabled.
+
+| Check | What to try and what to record |
+| --- | --- |
+| Ally passage and AP | Set B to Ally (green). Starting adjacent, try to stop on B. A should stay put and spend 0 AP. Walk two squares straight through B onto an empty square. A should spend 2 AP. |
+| Enemy and reach | Switch B back to Enemy (red). Try walking through B; A should stay put with the same AP. Target B with a normal melee attack at 5 ft, then at 10 ft. At 5 ft the target is in reach. At 10 ft the attack should ask for confirmation. Cancel before rolling. |
+| Stay or move | Start adjacent with B armed and ready. Move A away from B to 10 ft. Choose **Stay**; A should stay put with the same AP and B should keep its reaction. Repeat and choose **Move anyway**, then have the GM choose **Let them go** for B. A pays for the step and B keeps its reaction. |
+| Take the attack | Return A to the adjacent square and repeat the departure. This time choose **Attack with**, leave **Spend a reaction** ticked and roll. B spends one reaction and zero AP. The mover gets no defense prompt. Compare position, AP, reactions and the result card on both clients, then refresh. |
+| Elevation fix (updated build) | With B at ground level, plan one move with a waypoint in B's square at 0 ft and the next in a clear square at 10 ft elevation. The ground-level enemy should block the move before AP is spent. Raise only B to 10 ft and repeat the same route. A should pass underneath B and finish in the clear square. |
+
+Record the first mismatch with the step, client, AP and reactions before/after. Use fresh turns or GM Displace between attempts when needed. Keep Parry as a separate WB-004 ordinary-attack check.
+
 ## Report and sign-off
 
 For each failure send: actor or token copy, tab/button, values before/after, expected result and any warning/screenshot. A short report such as “0.38.24, B Character, Command: 17 stayed 17 after receiving 2” is enough. You can stop at the first repeatable defect; do not keep spending real resources to reproduce it.

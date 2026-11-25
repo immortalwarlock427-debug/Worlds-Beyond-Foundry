@@ -7,7 +7,7 @@ import { spacesBetween, weaponReach } from "./opportunity-core.mjs";
 // their square (Notion, Oct 2026). Enemies block. `others` are the other tokens:
 // { name, footprint, enemy, downed }.
 export function movementBlock(path, others = []) {
-  const overlaps = (a, b) => spacesBetween(a, b) === 0;
+  const overlaps = (a, b) => (a.elevation ?? 0) === (b.elevation ?? 0) && spacesBetween(a, b) === 0;
   for (const position of path ?? []) {
     const enemy = others.find(other => other.enemy && !other.downed && overlaps(position, other.footprint));
     if (enemy) return { kind: "through", name: enemy.name };

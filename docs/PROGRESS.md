@@ -58,6 +58,12 @@ The full Windows regression suite passed all 757 tests with `npm test` (exit 0, 
 
 Desktop sign-off is pending. Once the change is installed for testing, give a disposable unlinked token Prone, Burning and Exhaustion 5. With Exhaustion automation on, long rest from its sheet and reopen it on both clients. Expect both conditions to clear, Exhaustion to read 3 and the base actor to retain its original state. Check Dead separately on a disposable actor.
 
+## WB-005 movement and positioning — November 25, 2026
+
+Three new adapter regressions failed on the long-rest revision `a9e9c9d`. Collision checked the whole route at its final elevation. A ground-level enemy could be crossed before climbing, an elevated enemy could block a ground-level crossing, and a landing could ignore an occupied square after an omitted waypoint elevation. Collision now compares each waypoint and occupant at the same elevation and carries the last specified height forward.
+
+On the corrected branch `codex/wb-005-movement-collision`, 105 focused tests passed (movement, condition movement, positioning, opportunity rules/readiness, token attacks and action handlers). The full `npm test` suite passed 760/760 with zero failures, skips, cancellations or todos. Tests used Node and Foundry test doubles. A read-only comparison found the installed 0.69.0 movement and opportunity modules matched their checkout counterparts; the positioning and long-rest fixes are local. Desktop and two-client results are pending.
+
 ## Next assignment
 
-Run the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene) in the development world. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.
+Run the [WB-005 movement checks](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks) in the development world. The elevation and long-rest checks need the updated build. Finish Parry as part of the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene) in the development world. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.

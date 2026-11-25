@@ -40,7 +40,7 @@ Tasks are ordered by dependency and campaign impact. Paths in the task descripti
 
 ### WB-005 — Verify positioning and opportunity prompts
 
-- **Priority / status / assignment:** High · Ready for assignment.
+- **Priority / status / assignment:** High · In progress · Automated positioning checks passed; [two-client checks pending](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks).
 - **Objective:** Check AP movement, ally occupancy, weapon reach and opportunity confirmation in one test scene.
 - **Dependencies:** WB-001 and WB-003, marked allies and enemies, and a weapon with known reach.
 - **Files:** `docs/COMBAT.md`, `module/movement-core.mjs`, `tests/opportunity-core.test.mjs`.
