@@ -99,6 +99,14 @@ Use the unpaused WB-003 Test Scene with the GM and player connected. Start comba
 
 Record the first mismatch with the step, client, AP and reactions before/after. Use fresh turns or GM Displace between attempts when needed. Keep Parry as a separate WB-004 ordinary-attack check.
 
+### WB-006 form placement and resource overrides
+
+Enable **Tokens block movement** in the disposable development world. Give A a form with a distinct portrait, 2×2 token size, a visible transition (for example 1.5 seconds) and a resource maximum of 200. Start with a 1×1 token and a resource at 40/100. Note A's starting AP and form uses.
+
+- **Cramped.** At the top-left edge of the playable scene, place two linked copies of A in squares 1 and 3 of the top row, leaving square 2 empty. Place a visible blocker of the same elevation in square 4. Keep the row below clear. Activate the form. Both 2×2 copies would need square 2. Expect a warning, two original-size tokens, the base portrait, 40/100 and the original AP and uses.
+- **Clear.** Move the blocker away and retry. Both copies should grow beside each other. Check the portrait and 40/200, then manually change the current value to 35. Refresh both clients and check 35/200. Choose Base; expect the original portrait, both tokens back to 1×1 and 35/100.
+- **Unlinked.** Activate the form from an unlinked copy's token sheet in open space. Check size, portrait and resource on that copy, then reload and choose Base. The sidebar actor and its linked copies should keep their previous values.
+
 ## Report and sign-off
 
 For each failure send: actor or token copy, tab/button, values before/after, expected result and any warning/screenshot. A short report such as “0.38.24, B Character, Command: 17 stayed 17 after receiving 2” is enough. You can stop at the first repeatable defect; do not keep spending real resources to reproduce it.

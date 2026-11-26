@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## Animated form placement
+
+- When linked copies transform together, each checks the space the others already occupy, even while their size change is animating.
+
 ## November 25, 2026 — off-turn confirmation
 
 - Players moving a combatant out of turn can cancel or confirm the move. The GM can disable the warning in world settings.

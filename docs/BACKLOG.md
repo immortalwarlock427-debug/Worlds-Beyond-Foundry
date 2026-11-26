@@ -49,7 +49,7 @@ Tasks are ordered by dependency and campaign impact. Paths in the task descripti
 
 ### WB-006 — Verify form changes and resource overrides
 
-- **Priority / status / assignment:** Normal · Ready when the test form and resource are configured.
+- **Priority / status / assignment:** Normal · In progress · Automated form and resource checks passed. [Development-world sign-off](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides) needs a configured disposable form.
 - **Objective:** Follow one transformation through activation, reload and reversion on disposable tokens.
 - **Dependencies:** WB-001, WB-003 and a test form with a larger footprint, portrait and resource maximum.
 - **Files:** `docs/ABILITIES-FORMS.md`, `docs/RESOURCES.md`, `module/form-token-core.mjs`.
