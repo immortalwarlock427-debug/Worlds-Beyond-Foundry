@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## November 26, 2026 — rules review
+
+- Documented the source and current Foundry result for each of the [four pending combat rulings](DECISIONS.md#wb-007-source-comparison-november-26-2026).
+
 ## Animated form placement
 
 - When linked copies transform together, each checks the space the others already occupy, even while their size change is animating.
