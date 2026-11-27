@@ -84,6 +84,12 @@ Start the encounter on B's turn. The GM selects B and Alt-clicks A. On an ordina
 
 For each row record the attack and defense totals, raw damage, armor and Block applied, and expected versus observed Health loss. Compare the public result card and A's Health and reactions between GM and player. On the GM client record B's token AP before and after and verify its sidebar actor retained its original AP. Reload both clients after the last exchange. Make one deliberate Health correction on A, confirm both clients show it after refresh, then restore the prior value. Stop at the first mismatch and record the side, action and values.
 
+#### Parry in two started encounters
+
+After the ordinary WB-004 check, use the same linked A as a combatant in two disposable started encounters in **Worlds Beyond — Development Testing**. On both clients select the second encounter. Have A spend Parry in that encounter, leave the first encounter's Parry unused, and manually restore one reaction without advancing the round. The sheet should show Parry used. Have B land an ordinary hit against A and record whether the player's automatic defense prompt still offers Parry. The terminal reproduction offered it.
+
+For the reverse check, reset A's Parry use in the second encounter using the sheet, select the first encounter and spend Parry there. Restore one reaction, select the second encounter again on both clients and repeat the hit. The sheet should show Parry available. The terminal reproduction omitted it from the prompt. Record the encounter, round, sheet state and offered buttons for each attempt.
+
 ### WB-005 movement, positioning and opportunity attacks
 
 Use the unpaused WB-003 Test Scene with the GM and player connected. Start combat on the player-owned A's turn. Use a 5-ft square grid, clear terrain, ordinary walking, equal starting elevations and a fresh turn. Equip both tokens with ordinary 5-ft melee weapons without Reach or Bulwark. Give each a reaction. For easy AP arithmetic use 5 ft/AP on disposable A, normal armor, no Surge or Command AP and no movement conditions. Leave movement AP, collision, range checks and opportunity warnings enabled.
