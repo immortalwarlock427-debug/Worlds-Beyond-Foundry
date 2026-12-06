@@ -58,7 +58,7 @@ Tasks are ordered by dependency and campaign impact. Paths in the task descripti
 
 ### WB-007 — Resolve condition and defense rule discrepancies
 
-- **Priority / status / assignment:** Normal · Awaiting rule-source comparison · Needs owner decision on unresolved rulings. Evidence gathering can be delegated.
+- **Priority / status / assignment:** Normal · Source comparison complete · Four [boundary cases](DECISIONS.md#wb-007-source-comparison-november-26-2026) await owner rulings.
 - **Objective:** Reconcile the master plan’s conditions and exhaustion items with current behavior and the four pending rulings in the decisions record.
 - **Dependencies:** Applicable approved rules or owner rulings. WB-001 supplies implementation references.
 - **Files:** `docs/ROADMAP.md`, `docs/COMBAT.md`, `module/exhaustion-core.mjs`, `tests/exhaustion-core.test.mjs`.

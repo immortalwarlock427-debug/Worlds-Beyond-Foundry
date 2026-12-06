@@ -76,6 +76,16 @@ A regression test reproduced two linked copies of one actor claiming the same sq
 
 The five form, resource and positioning test files passed all 69 tests. The full Windows suite passed 765/765 with no failures, skips, cancellations or todos. With owner approval, commit `d932e38` was installed for review (system 0.69.0). All 321 original files matched the backup `Foundry-backups/worlds-beyond-pre-d932e38-20261125-231138-179603`. Six package files changed and all 321 installed files matched the tested commit byte for byte. All 69 focused tests also passed from the installed package. The two-client form check is pending.
 
+## WB-007 rules comparison — November 26, 2026
+
+Compared the Notion condition, exhaustion, death and defense entries with the current implementation at `411312a`. The [decision record](DECISIONS.md#wb-007-source-comparison-november-26-2026) gives one playable example per open ruling. All four remain open.
+
+Windows, Node v24.21.0, npm 11.19.0. The following focused run passed 92/92. The full `npm test` run passed 765/765. Both exited 0 with zero failures, cancellations, skips or todos. The tests exercised rules and Foundry adapters using test doubles. Desktop and multiplayer sign-off remains pending.
+
+```powershell
+node --test tests/conditions-core.test.mjs tests/turn-damage.test.mjs tests/bleeding-healing.test.mjs tests/unconscious.test.mjs tests/death-core.test.mjs tests/exhaustion-core.test.mjs tests/condition-rolls-core.test.mjs tests/condition-movement.test.mjs tests/strike-core.test.mjs
+```
+
 ## Next assignment
 
 Run the [WB-006 form and resource checks](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides) after restarting Foundry and refreshing both clients. The remaining [WB-005 movement checks](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks) can be run in the development world. The installed review build includes the elevation and long-rest changes. Finish Parry as part of the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene) in the development world. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.
