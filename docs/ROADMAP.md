@@ -4,6 +4,29 @@
 
 Use Notion → D&D → Game Systems as the rules authority. Consult the original Worlds Beyond website for UI behavior. Port Foundry-free rules, rebuild native sheets/chat, and use Foundry's canvas, combat tracker, Items and Active Effects. Keep the sheet editable and trust-based. Desktop is the priority; phone-specific work is deferred.
 
+## Campaign milestones
+
+The first 12 weeks target a complete core combat loop and a solo beta. The campaign goal is a full session without system workarounds. Use the [backlog](BACKLOG.md) for assignments and [progress](PROGRESS.md) for dated evidence.
+
+| Milestone | Completion criteria |
+| --- | --- |
+| 1. Audit the existing system | Inspect the system manifest, character sheet, actor and item data, combat code and tests. Identify the supported Foundry version. Produce a prioritized backlog of bugs, unfinished features, quality-of-life improvements and later ideas. |
+| 2. Finish the sheet and combat loop | A player can run a normal turn from the sheet and map, spend AP on movement and attacks, resolve Dodge, Block or Parry, apply Armor Rating and damage, and see the same result as the GM. |
+| 3. Close rules gaps | Obtain rulings on bleeding, burning, unconsciousness and the exhaustion rework. Implement and test each approved rule against its recorded decision. |
+| 4. Run the solo beta | Run a tower of traps and enemies at levels 1, 5 and 10 using an Augmenter, a Shinobi, an INT caster and a CHA/FTH support character. Record workarounds and defects so the encounters can be rerun after fixes. |
+| 5. Integrate Weavecasting later | Once the base system is stable and the component data and calculator rules are available, build the spell builder using those sources. The final plan aligns Weavecasting with Worlds Beyond AP. Preserve its own health and mana formulas and revisit rules profiles only if a concrete need emerges. |
+
+## Release milestones
+
+| Stage | Evidence |
+| --- | --- |
+| Alpha | The core sheet and combat systems work in the development world. |
+| Beta | Full mock encounters have been run and their results recorded. |
+| Release candidate | Major bugs are fixed and documentation is complete. |
+| 1.0 | The system is ready for regular campaign sessions. |
+
+Source: *Master Development Plan (Revised)*, November 24, 2026, pp. 4, 8–9 and 13. The final amendments on p. 13 update the earlier AP and testing guidance.
+
 ## Current gate: final character-sheet audit
 
 The sheet and the combat features below are implemented. The [desktop audit and combined combat play-through](CHARACTER-SHEET-AUDIT.md) are the next step. Passing tests and earlier GM spot-checks do not sign them off. Pause speculative fixes and optional integrations until the play-through identifies what needs attention.
@@ -19,7 +42,7 @@ Implemented scope:
 
 Latest decisions: combat equip/stow costs cover weapons, shields and armor; spells use an Active preset with 11 AP and INT/FTH choice. Equipment changes outside combat remain free. See [equipment](EQUIPMENT.md) and [abilities](ABILITIES-FORMS.md).
 
-Roman's queued token-image optimization was completed through the live Form editor on 2026-11-03: Monstrous now points to `worlds/echoes-of-the-end-ver-1/tokens/roman-solvaris-monstrous.webp`. Closing/reopening retained the path. The existing 2×2, scale 1.15 and current 1.25-second transition were preserved. The 105,408-byte image was opened and inspected. Activation/animation is left for the user audit; the PNG and legacy macro remain.
+Roman's queued token-image optimization was completed through the live Form editor on 2026-11-03: Monstrous now uses the optimized WebP token image. Closing/reopening retained the path. The existing 2×2, scale 1.15 and current 1.25-second transition were preserved. The 105,408-byte image was opened and inspected. Activation/animation is left for the user audit; the PNG and legacy macro remain.
 
 Day/night fade (requested 2026-11-04, outside the gate because it changes no character data): every scene darkness change fades over a world setting, **Day and night fade (seconds)**, default 10 and at most 60. This covers Calendaria time jumps (which otherwise snap for jumps of an hour or more), Foundry's Day/Night buttons and Scene settings edits. 0 hands fades back to Foundry and other modules. Code: `module/darkness-fade-core.mjs` and `module/darkness-fade.mjs`.
 
@@ -44,10 +67,7 @@ The major sheet and combat systems above have implementations. The current seque
 
 ### Pending rulings
 
-- **Advantage and disadvantage:** how should they combine when both apply? The current default cancels them to Normal; dice remain editable.
-- **Prone and exhaustion:** should the movement penalties stack to ×4 (400%)? The default uses the larger penalty, ×2 (200%), with an explicit setting to multiply.
-- **Half Health:** at exhaustion level 8, should a halved maximum round up or down? Keep the documented current calculation and the maximum override until decided.
-- **Opportunity interception:** can an ally within reach Parry or Block an opportunity attack aimed at someone else? The target cannot use those defenses, and automatic resolution currently offers no ally interception.
+The [decisions record](DECISIONS.md#rules-awaiting-reconciliation) holds the outstanding rulings and current defaults. Track the rule-source comparison under WB-007.
 
 Keep manual milestone outcomes and unusual abilities manual unless further automation is requested.
 
@@ -61,4 +81,4 @@ Keep manual milestone outcomes and unusual abilities manual unless further autom
 
 [Sheet](SHEET.md) · [Resources](RESOURCES.md) · [Equipment](EQUIPMENT.md) · [Abilities/forms](ABILITIES-FORMS.md) · [Combat](COMBAT.md)
 
-These consolidate the earlier per-PR notes and their detailed regression cases. Version-specific counts and observations in those reference sections are historical; release status is tracked only here and in the audit.
+These consolidate the earlier per-PR notes and their detailed regression cases. Version-specific counts and observations in those reference sections are historical; see [progress](PROGRESS.md) for dated results and the desktop audit for sign-off.

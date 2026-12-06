@@ -46,7 +46,7 @@ Before changing sheet presentation or interaction, consult the website's current
 
 The user's Foundry runs from `%LOCALAPPDATA%\FoundryVTT\Data\systems\worlds-beyond`. It is a plain copy, not a git clone.
 
-The user's latest explicit preference is to install the exact tested commit whenever Codex opens or updates a PR, so they can test before merging. This authorizes Codex branch installation and supersedes the earlier merged-main-only preference. First back up and verify the current system, preserve unrelated files, and never touch world/actor data or program binaries. Verify installed files against that commit and report the PR/version and backup location. Ask the user to restart Foundry and refresh player browsers. The user tests and merges; never merge automatically.
+When Codex opens or updates a PR that changes the installable system, install its exact tested commit for owner review. Documentation-only changes are exempt from installation. Before a system install, back up the existing package under the sibling `Foundry-backups` directory beside the primary checkout and verify the backup. Preserve unrelated files. Never write to world or actor data or program binaries during installation. Verify the installed files against the tested commit and report the PR, system version and backup location. Ask the user to restart Foundry and refresh player browsers. The user tests and merges.
 
 Automated pull-request checks run `npm test` (the same `node --test` suite) on Node 24, with no dependencies or build step. The workflow also checks pushes to main; it has read-only repository permissions. Passing CI does not replace the live Foundry sheet audit.
 
@@ -55,3 +55,15 @@ Automated pull-request checks run `npm test` (the same `node --test` suite) on N
 `module/migrations.mjs` registers the hidden world `schemaVersion` and runs from `ready` on the one active GM. Storage schema version is currently 0: the empty migration list makes no document or settings writes. Release version bumps do not change the storage version.
 
 Before adding a real migration, obtain the user's approval for renamed/removed model fields, require a verified world backup, add ordered idempotent steps and tests for old actors, embedded/unlinked-token actors, world items and relevant packs. Advance `schemaVersion` only after a step succeeds; a failed step must be safe to retry. Never decrease a saved schema version. This scaffold does not authorize migrations or automate world backups.
+
+## Project scope and approval
+
+Act as lead Foundry system developer, architect, technical reviewer and testing assistant. Prioritize a campaign-ready character sheet and core combat loop. Use native Foundry features and keep gameplay calculations separate from presentation where practical. The former website is frozen and can be consulted for interface references.
+
+Approved tabletop rules and dated owner decisions define gameplay. Record conflicts and distinguish approved, proposed and unresolved mechanics. Defer Weavecasting until core stability. Preserve base values, derived modifiers and deliberate manual overrides when automating play.
+
+At intake, inspect Git status, relevant records, existing implementations, dependencies and regression risks. Set acceptance criteria before changes. Extend existing systems, preserve unrelated work and existing data, and keep each change within the assignment. An explicitly assigned batch may contain up to three related ready tasks in dependency order. The plan limits concurrent implementation tasks to two and the owner review queue to three. Document blocked decisions and continue independent authorized work.
+
+Approved implementations, rule-preserving fixes, tests, documentation and small related architectural improvements can proceed independently. Obtain owner approval for changes to canonical rules or information, substantial redesigns, major dependencies, breaking character data changes, removal of major functionality, destructive or irreversible actions, changes to unrelated projects and edits to this file. Leave merges to the owner. Never expose credentials or secrets.
+
+For substantial work, update the [project records](README.md#project-records). Report changes and files, test commands and results, limitations, approval decisions and the next task. Check edge cases, console errors, permissions, GM/player synchronization and persistence where relevant. Use a designated disposable development world for gameplay testing. Never test destructive changes in the live campaign. Distinguish source inspection, automated results, manual observations and owner sign-off. A task is complete when its acceptance criteria are met, relevant tests have run or their limits are recorded, regressions have been considered and records are current.

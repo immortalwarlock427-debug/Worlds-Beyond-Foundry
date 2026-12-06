@@ -1,0 +1,15 @@
+# Testing Worlds Beyond
+
+## Supported environment
+
+Foundry VTT v14 build 365 (`14.365`) is the target. The WB-001 source and installed manifests declared system version `0.69.0`, minimum `14` and verified `14.365`. Use Node 24 or later with npm for the dependency-free regression suite. There is no build step.
+
+## Automated regressions
+
+From the source root record the revision, branch and working-tree status, followed by `node --version` and `npm --version`. Run `npm test` and capture the exit code immediately (`$LASTEXITCODE` in PowerShell). The [package script](../package.json) invokes `node --test`. The [CI workflow](../.github/workflows/tests.yml) runs the same suite on Ubuntu with Node 24 for pull requests and pushes to main.
+
+Report tests, passes, failures, skips, cancellations, todos and the names and diagnostics of failures. Rerun each failing file with `node --test tests/<filename>.test.mjs` and retain the original suite result. Check Git status afterward. Record results and environment limits in [progress](PROGRESS.md).
+
+## Desktop and multiplayer
+
+Follow the [desktop sheet and combat audit](CHARACTER-SHEET-AUDIT.md) in the owner-designated disposable development world. Record the world, Foundry build, system version, enabled modules and automation settings. Use distinct GM and player sessions with a player-owned actor, a linked token and an unlinked copy. Compare the approved expected result, starting and ending values, permissions and persistence after reload. Record console errors and the first reproducible failure. Keep manual evidence and untested cases distinct from automated results. Record defects in the [backlog](BACKLOG.md) and reserve beta sign-off for the [tower encounters](ROADMAP.md#campaign-milestones).
