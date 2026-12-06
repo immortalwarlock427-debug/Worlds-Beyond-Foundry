@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## November 27, 2026 — combat audit
+
+- Recorded a [Parry prompt defect across two started encounters](PROGRESS.md#wb-004-parry-across-encounters--november-27-2026) and added a two-client check to WB-004.
+
 ## November 26, 2026 — rules review
 
 - Documented the source and current Foundry result for each of the [four pending combat rulings](DECISIONS.md#wb-007-source-comparison-november-26-2026).

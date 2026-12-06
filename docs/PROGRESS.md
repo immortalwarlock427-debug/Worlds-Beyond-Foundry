@@ -86,6 +86,21 @@ Windows, Node v24.21.0, npm 11.19.0. The following focused run passed 92/92. The
 node --test tests/conditions-core.test.mjs tests/turn-damage.test.mjs tests/bleeding-healing.test.mjs tests/unconscious.test.mjs tests/death-core.test.mjs tests/exhaustion-core.test.mjs tests/condition-rolls-core.test.mjs tests/condition-movement.test.mjs tests/strike-core.test.mjs
 ```
 
+## WB-004 Parry across encounters — November 27, 2026
+
+At `24153ad`, a terminal probe used the GM/player fixture in `tests/strike.test.mjs`. An armed defender with effective DEX 21 and two reactions belonged to two started encounters, the first at round 1 and the viewed one at round 3. For each fresh fixture the GM began an ordinary hit with `beginStrike`, then the owning player opened `showDefensePrompt` with the emitted snapshot. The comparison used the actual dialog buttons and the sheet's `parryState`.
+
+| Parry already spent this round in | Sheet allows paid Parry | Automatic prompt offers Parry |
+| --- | --- | --- |
+| Neither encounter | Yes | Yes |
+| First encounter only | Yes | No |
+| Viewed encounter only | No | Yes |
+| Both encounters | No | No |
+
+In `module/strike.mjs`, `parrySituation` reads the first matching started encounter. In `module/reaction-actions.mjs`, the sheet and paid roll prefer the viewed encounter containing the actor. The extra button can therefore offer a roll the spending check will reject. The probe inspected the offered buttons without spending a reaction.
+
+On Windows with Node v24.21.0 and npm 11.19.0, the existing `npm test` suite passed 765/765 (exit 0, zero failed, skipped, cancelled or todo). The four diagnostic cases above ran separately with Foundry test doubles. The [desktop reproduction](CHARACTER-SHEET-AUDIT.md#parry-in-two-started-encounters) awaits owner verification. No rules decision or release change was made.
+
 ## Next assignment
 
 Run the [WB-006 form and resource checks](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides) after restarting Foundry and refreshing both clients. The remaining [WB-005 movement checks](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks) can be run in the development world. The installed review build includes the elevation and long-rest changes. Finish Parry as part of the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene) in the development world. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.

@@ -37,6 +37,7 @@ Tasks are ordered by dependency and campaign impact. Paths in the task descripti
 - **Files:** `docs/COMBAT.md`, `docs/CHARACTER-SHEET-AUDIT.md`, `tests/attack-defense.test.mjs`.
 - **Acceptance criteria:** Record the expected and observed attack, reaction, Armor Rating, damage, AP and Health. Identify the first failed step or record a pass for each defense exercised.
 - **Testing:** Repeat with Dodge, Block and Parry. Compare chat and actor values on both clients, then reload. Check one manual correction on a disposable actor.
+- **Open defect in automatic Parry:** When the same defender belongs to two started encounters, the prompt can read the round-use flag from the other encounter. [Four-case reproduction](PROGRESS.md#wb-004-parry-across-encounters--november-27-2026). A fix should make the automatic offer and the paid sheet roll use the same encounter, preserve independent round uses and retain manual corrections.
 
 ### WB-005 — Verify positioning and opportunity prompts
 
