@@ -1,5 +1,10 @@
 # Worlds Beyond project changelog
 
+## December 6, 2026 — version 0.70.0
+
+- The system now reports 0.70.0. This covers the long-rest condition clearing, waypoint-elevation collision, off-turn confirmation and animated form placement changes, which were installed for review under 0.69.0.
+- Claude audited the installed package and the development world. All 765 automated tests passed, every character tab and all 70 world items opened without console errors, and no invalid documents were found. Details are in [progress](PROGRESS.md#december-6-2026--installed-package-audit-and-version-0700).
+
 ## December 6, 2026 — form audit
 
 - Recorded a [cross-scene Base restoration defect](PROGRESS.md#wb-006-inherited-tokens-across-scenes--december-6-2026) for linked tokens placed during a form and added a two-client reproduction to WB-006.
