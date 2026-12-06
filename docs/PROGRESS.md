@@ -48,7 +48,9 @@ On Windows with Node v24.21.0, 110 focused tests passed at `bb46b6e` (exit 0, ze
 node --test tests/ap.test.mjs tests/attack-defense.test.mjs tests/attacks.test.mjs tests/dodge-actions.test.mjs tests/parry-actions.test.mjs tests/reaction-actions.test.mjs tests/strike-core.test.mjs tests/strike.test.mjs tests/token-attacks.test.mjs
 ```
 
-The owner reported that most of the live exchange appeared to work. Parry was not attempted. Individual Dodge, Block, AP, Health, manual-correction and reload results remain unscored.
+The owner reported that most of the live exchange appeared to work. Individual Dodge, Block, AP, Health, manual-correction and reload results remain unscored.
+
+On December 6, 2026 the owner reported that Parry works in the development world. The chat log holds one live Parry from November 25 at 12:39 PM: WB-003 B's Battleaxe attack totaled 18, WB-003 A parried with 19 (1d20 + 4), and no damage was applied. A failed Parry, the reload comparison and the [two-encounter case](#wb-004-parry-across-encounters--november-27-2026) remain unscored.
 
 ## Long-rest conditions — November 25, 2026
 
@@ -114,6 +116,18 @@ Both runs restored the base portrait, left the unlinked control at 1×1 and prod
 
 Windows, Node v24.21.0. The full `npm test` suite passed 765/765, exit 0, with zero failures, skips, cancellations or todos. The two-case probe ran separately with test doubles. Live persistence and GM/player agreement await the [WB-006 desktop check](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides).
 
+## December 6, 2026 — installed package audit and version 0.70.0
+
+Claude audited the installed package at `%LOCALAPPDATA%\FoundryVTT\Data\systems\worlds-beyond` and the development world from a second GM session (Player4). The code was only inspected. The changes were the world cleanup and version bump below.
+
+- **Installed files:** the installed modules, templates, styles and tests match `411312a` (`codex/wb-006-form-placement`) after line-ending normalization.
+- **Automated:** all 765 tests passed (Node 22 in Claude's workspace; CI uses Node 24). Every module passed a syntax check, every relative import resolves to an existing export, and every template the code renders exists.
+- **Live (Foundry 14.365, GM session):** no invalid actors, items, scenes, journals, messages or combats. Both characters' sheets rendered every tab, and all 70 world items plus the embedded items opened without console errors. Turn-start automation (turn refills, condition ticks, bleeding out, recovery) runs only on the active GM, so a second GM session does not repeat it.
+- **Server log:** each login writes `Failed to parse URL from undefined` immediately before "No system update for Worlds Beyond is currently available." `system.json` has no `manifest` URL for Foundry's update check. The warning is harmless.
+- **Development world reset:** the owner ended the November 25 combat, restored WB-003 A to full Health and AP with Exhaustion 0, and set permissions: WB Test Player 2 owns WB-003 A (assigned character) and WB Test Player owns WB-003 B. Claude removed A's disabled Dead effect and its stale movement ledger from the deleted combat.
+- **Version:** with the owner's approval, `system.json` moved from 0.69.0 to 0.70.0 to cover the changes installed since 0.69.0. The installed copy was updated first; its previous `system.json`, `CHANGELOG.md`, `PROGRESS.md` and `BACKLOG.md` were backed up to `Data\worlds-beyond-backups\0.69.0-before-0.70.0`.
+- **Foundry:** stable build 14.371 is available. The project still targets and has only been tested on 14.365.
+
 ## Next assignment
 
-Run the [WB-006 form and resource checks](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides) after restarting Foundry and refreshing both clients. The remaining [WB-005 movement checks](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks) can be run in the development world. The installed review build includes the elevation and long-rest changes. Finish Parry as part of the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene) in the development world. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.
+Run the [WB-006 form and resource checks](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides) after restarting Foundry and refreshing both clients. The remaining [WB-005 movement checks](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks) can be run in the development world. The installed review build includes the elevation and long-rest changes. Parry has an owner-reported live success under the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene); Dodge, Block and the two-encounter Parry case remain. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.

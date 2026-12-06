@@ -31,7 +31,7 @@ Tasks are ordered by dependency and campaign impact. Paths in the task descripti
 
 ### WB-004 — Verify one complete combat exchange
 
-- **Priority / status / assignment:** High · In progress · Focused automated tests passed. Live two-client exchange pending.
+- **Priority / status / assignment:** High · In progress · Focused automated tests passed. The owner reported a live Parry success on December 6, 2026. Dodge, Block and the two-client comparison are pending.
 - **Objective:** Verify a targeted attack from sheet input to persisted AP and Health.
 - **Dependencies:** WB-001, WB-003 and approved combat values for the chosen actors.
 - **Files:** `docs/COMBAT.md`, `docs/CHARACTER-SHEET-AUDIT.md`, `tests/attack-defense.test.mjs`.
