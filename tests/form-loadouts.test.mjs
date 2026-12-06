@@ -283,6 +283,55 @@ test("animated tokens are checked against stored values, not mid-animation displ
   assert.equal(token._source.texture.scaleY, 0.8);
 });
 
+test("two linked animated tokens cannot claim the same space and a refused form can be retried", async () => {
+  const f = fixture();
+  const {
+    tokens: [left, right, unlinked]
+  } = tokenFixture(f);
+  const rect = { x: 0, y: 0, width: 300, height: 200 };
+  const scene = {
+    id: "scene",
+    grid: {
+      size: 100,
+      getOffset: ({ x, y }) => ({ i: Math.floor(y / 100), j: Math.floor(x / 100) }),
+      getTopLeftPoint: ({ i, j }) => ({ x: j * 100, y: i * 100 })
+    },
+    dimensions: { sceneRect: rect },
+    tokens: [left, right]
+  };
+  for (const [token, x] of [
+    [left, 0],
+    [right, 200]
+  ]) {
+    Object.assign(token, { parent: scene, x, y: 0 });
+    token._source = { x, y: 0, width: 1, height: 1, texture: { ...token.texture } };
+    token.update = async (changes, options) => {
+      apply(token._source, changes);
+      if (!options.animate) apply(token, changes);
+      return token;
+    };
+  }
+  await assert.rejects(useAbility(f.actor, f.first.id), /enough space/);
+  assert.equal(f.first.system.effectsActive, false);
+  assert.equal(f.first.system.uses.spent, 1);
+  assert.equal(f.actor.system.ap.value, 17);
+  assert.equal(f.actor.img, "base.png");
+  assert.equal(f.actor.prototypeToken.width, 1);
+  assert.equal(left._source.width, 1);
+  assert.equal(right._source.width, 1);
+
+  rect.width = 400;
+  await useAbility(f.actor, f.first.id);
+  assert.equal(left._source.width, 2);
+  assert.equal(right._source.width, 2);
+  assert.equal(right._source.x, left._source.x + 200);
+  assert.equal(unlinked.width, 1);
+  await returnToBase(f.actor);
+  assert.equal(left._source.width, 1);
+  assert.equal(right._source.width, 1);
+  assert.equal(f.actor.img, "base.png");
+});
+
 test("unlinked token actors keep their own form receipt while the sidebar actor is transformed", async () => {
   const f = fixture(),
     t = tokenFixture(f);

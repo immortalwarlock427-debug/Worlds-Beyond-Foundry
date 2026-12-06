@@ -145,8 +145,11 @@ export function sizeChangePlacement(token, data, updates) {
   if (width <= data.width && height <= data.height) return null; // Shrinking always fits inside the old space.
   const current = footprint(scene, data);
   const planned = footprint(scene, { x: updates.x ?? data.x, y: updates.y ?? data.y, width, height });
+  // Another linked token may already have committed its new size while its animation still shows the old footprint.
   const others = scene.tokens
-    .filter(other => other.id !== token.id && !other.hidden && (other.elevation ?? 0) === (data.elevation ?? 0))
+    .filter(other => other.id !== token.id && !other.hidden)
+    .map(other => other._source ?? other)
+    .filter(other => (other.elevation ?? 0) === (data.elevation ?? 0))
     .map(other => footprint(scene, other));
   const rect = scene.dimensions?.sceneRect;
   let bounds = null;
