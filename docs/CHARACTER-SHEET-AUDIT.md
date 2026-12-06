@@ -90,6 +90,7 @@ Use the unpaused WB-003 Test Scene with the GM and player connected. Start comba
 
 | Check | What to try and what to record |
 | --- | --- |
+| Off-turn confirmation (updated build) | Give B the turn. As the player, drag A one clear square away from enemies. Choose **Cancel**, then try closing the popup. Both clients should show A in its original square with the original AP. Repeat and choose **Move anyway**. Both clients should see A move once with the same AP. On A's own turn the same move should use normal movement AP without the off-turn popup. Also check GM repositioning and moving after the encounter ends. |
 | Ally passage and AP | Set B to Ally (green). Starting adjacent, try to stop on B. A should stay put and spend 0 AP. Walk two squares straight through B onto an empty square. A should spend 2 AP. |
 | Enemy and reach | Switch B back to Enemy (red). Try walking through B; A should stay put with the same AP. Target B with a normal melee attack at 5 ft, then at 10 ft. At 5 ft the target is in reach. At 10 ft the attack should ask for confirmation. Cancel before rolling. |
 | Stay or move | Start adjacent with B armed and ready. Move A away from B to 10 ft. Choose **Stay**; A should stay put with the same AP and B should keep its reaction. Repeat and choose **Move anyway**, then have the GM choose **Let them go** for B. A pays for the step and B keeps its reaction. |

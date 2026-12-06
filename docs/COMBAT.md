@@ -342,11 +342,11 @@ Requested by the user on 2026-11-06 (roadmap step 2). Follows Notion Stats → A
 - A move that costs more AP than the character has is stopped with a message saying what it needs. Nothing is spent.
 - The ruler shows the cost while dragging, for example `30 ft · 1 AP + 1 Surge`, or `60 ft · 12 AP (8 left)` when it can't be afforded.
 - Undoing a move (Ctrl+Z or Foundry's movement undo) refunds what that move spent, including Surge and Command AP.
-- Moves off the character's turn are free and don't count: being shoved, the GM repositioning a token, or moving into a Parry.
+- When a player moves a participating token on another combatant's turn, **It's not your turn** offers **Cancel** (the default) and **Move anyway**. Closing the popup cancels. Confirming permits that move and still checks collision, conditions and opportunities. Off-turn movement costs no movement AP. GM movement, movement outside combat and moving on the token's own turn bypass this prompt.
 
 ### Opt-outs
 
-- World settings, all on by default: **Movement costs AP**, **Heavy armor slows movement** and **Surge gives free movement AP**.
+- World settings, all on by default: **Movement costs AP**, **Heavy armor slows movement**, **Surge gives free movement AP** and **Warn players before off-turn movement**. The warning can be toggled independently of AP charging.
 - The sheet's **Movement / AP** override sets the rate; **Square cost (ft)** under Adjust values replaces the automatic 5 or 10 ft per square for one character.
 - The GM's **Displace** movement action (token HUD) is free, for a one-off move that shouldn't cost anything.
 

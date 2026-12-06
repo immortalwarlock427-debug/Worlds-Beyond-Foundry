@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## November 25, 2026 — off-turn confirmation
+
+- Players moving a combatant out of turn can cancel or confirm the move. The GM can disable the warning in world settings.
+
 ## November 25, 2026 — movement
 
 - Routes that change height now check token collisions at each waypoint's elevation. A climb later in the route no longer lets a token pass through a ground-level enemy or makes an elevated enemy block that crossing.

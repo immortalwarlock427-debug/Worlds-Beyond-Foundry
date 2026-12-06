@@ -64,6 +64,12 @@ Three new adapter regressions failed on the long-rest revision `a9e9c9d`. Collis
 
 On the corrected branch `codex/wb-005-movement-collision`, 105 focused tests passed (movement, condition movement, positioning, opportunity rules/readiness, token attacks and action handlers). The full `npm test` suite passed 760/760 with zero failures, skips, cancellations or todos. Tests used Node and Foundry test doubles. A read-only comparison found the installed 0.69.0 movement and opportunity modules matched their checkout counterparts; the positioning and long-rest fixes are local. Desktop and two-client results are pending.
 
+## Player off-turn movement — November 25, 2026
+
+The owner reported that the checks they tried worked and flagged player movement outside the token's turn. The specific cases and before/after values were not recorded. The requested confirmation now runs before opportunity prompts and movement payment. Four new movement-preflight tests cover cancellation, dismissal, deliberate movement, split drags, turn and scene identity, exemptions and the world setting. The full Windows suite passed all 764 tests with no failures, skips, cancellations or todos.
+
+With owner approval, commit `d5ef5e5` was installed for review on November 25, 2026 (manifest 0.69.0). The pre-install backup `Foundry-backups/worlds-beyond-pre-d5ef5e5-20261125-225348-488842` matched all 315 original files. All 321 installed files matched the tested commit byte for byte. The four off-turn regressions also passed directly from the installed package. Restart Foundry and refresh both clients before the player/GM check. The backlog records action sounds as later polish.
+
 ## Next assignment
 
-Run the [WB-005 movement checks](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks) in the development world. The elevation and long-rest checks need the updated build. Finish Parry as part of the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene) in the development world. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.
+Run the [WB-005 movement checks](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks) in the development world. The installed review build includes the elevation and long-rest changes. Finish Parry as part of the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene) in the development world. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.
