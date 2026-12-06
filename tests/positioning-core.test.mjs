@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { movementBlock, blockMessage, attackRange, rangeStatus, rangeText, dialogBeside } from "../module/positioning-core.mjs";
 import { weaponReach, automaticReach } from "../module/opportunity-core.mjs";
 
+import { collisionBlock } from "../module/positioning.mjs";
+
 const at = (i, j, w = 1, h = 1) => ({ i, j, w, h });
 const other = (name, footprint, { enemy = false, downed = false } = {}) => ({ name, footprint, enemy, downed });
 const weapon = system => ({
@@ -23,6 +25,33 @@ test("enemies block the way; allies and downed enemies can be passed but not end
   assert.equal(movementBlock([at(6, 6), at(7, 6)], [other("Ogre", at(7, 6, 2, 2), { enemy: true })])?.kind, "through");
   assert.match(blockMessage({ kind: "through", name: "Orc" }), /enemy in the way/);
   assert.match(blockMessage({ kind: "end", name: "Bram" }), /can't end your move in Bram's space/);
+});
+
+function routeWithOccupant(elevation, disposition = -1) {
+  globalThis.CONFIG = { Token: { movement: { actions: { blink: { teleport: true } } } } };
+  const scene = {
+    grid: { getOffset: ({ x, y }) => ({ i: Math.floor(y / 100), j: Math.floor(x / 100) }) },
+    tokens: [{ id: "other", name: "Guard", x: 100, y: 0, elevation, disposition }]
+  };
+  return { id: "mover", parent: scene, disposition: 1, elevation: 0, width: 1, height: 1 };
+}
+
+const step = (x, elevation) => ({ x, y: 0, elevation });
+
+test("climbing after crossing an enemy's square still checks the ground-level crossing", () => {
+  assert.match(collisionBlock(routeWithOccupant(0), [step(100, 0), step(200, 10)]), /Guard is an enemy/);
+});
+
+test("an enemy at the destination elevation does not block an earlier ground-level square", () => {
+  assert.equal(collisionBlock(routeWithOccupant(10), [step(100, 0), step(200, 10)]), null);
+});
+
+test("occupied landings use the last elevation when the next waypoint omits it", () => {
+  const ally = routeWithOccupant(10, 1);
+  assert.match(collisionBlock(ally, [step(0, 10), step(100)]), /end your move in Guard/);
+  assert.equal(collisionBlock(ally, [step(0, 10), step(100, 0)]), null);
+  assert.equal(collisionBlock(ally, [step(100, 10), step(200)]), null);
+  assert.match(collisionBlock(ally, [step(0, 10), { ...step(100), action: "blink" }]), /end your move in Guard/);
 });
 
 test("a weapon's Reach field overrides the automatic 5 or 10 ft", () => {

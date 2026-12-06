@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## November 25, 2026 — movement
+
+- Routes that change height now check token collisions at each waypoint's elevation. A climb later in the route no longer lets a token pass through a ground-level enemy or makes an elevated enemy block that crossing.
+
 ## November 25, 2026 — long rests
 
 - Long rest clears active conditions on the resting actor. The GM can opt out in world settings. Dead and the numeric Exhaustion tracker retain their existing rules.

@@ -97,17 +97,20 @@ export function collisionBlock(token, waypoints) {
   if (moved.length !== waypoints.length) return null;
   const teleport = waypoints.some(waypoint => actions[waypoint.action]?.teleport);
   const sized = position => ({ ...position, width: position.width ?? token.width, height: position.height ?? token.height });
-  const path = (teleport ? [waypoints.at(-1)] : waypoints).map(position => footprint(scene, sized(position)));
-  const elevation = waypoints.at(-1).elevation ?? token.elevation;
+  let elevation = token.elevation ?? 0;
+  const path = waypoints.map(position => {
+    elevation = position.elevation ?? elevation;
+    return { ...footprint(scene, sized(position)), elevation };
+  });
   const others = scene.tokens
-    .filter(other => other.id !== token.id && !other.hidden && (other.elevation ?? 0) === (elevation ?? 0))
+    .filter(other => other.id !== token.id && !other.hidden)
     .map(other => ({
       name: other.name,
-      footprint: footprint(scene, other),
+      footprint: { ...footprint(scene, other), elevation: other.elevation ?? 0 },
       enemy: opposed(token.disposition, other.disposition),
       downed: downed(other.actor)
     }));
-  const block = movementBlock(path, others);
+  const block = movementBlock(teleport ? path.slice(-1) : path, others);
   return block && blockMessage(block);
 }
 
