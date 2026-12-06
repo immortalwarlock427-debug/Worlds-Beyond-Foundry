@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## December 6, 2026 — form audit
+
+- Recorded a [cross-scene Base restoration defect](PROGRESS.md#wb-006-inherited-tokens-across-scenes--december-6-2026) for linked tokens placed during a form and added a two-client reproduction to WB-006.
+
 ## November 27, 2026 — combat audit
 
 - Recorded a [Parry prompt defect across two started encounters](PROGRESS.md#wb-004-parry-across-encounters--november-27-2026) and added a two-client check to WB-004.
