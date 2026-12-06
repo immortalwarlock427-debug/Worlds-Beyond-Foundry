@@ -56,6 +56,7 @@ Tasks are ordered by dependency and campaign impact. Paths in the task descripti
 - **Files:** `docs/ABILITIES-FORMS.md`, `docs/RESOURCES.md`, `module/form-token-core.mjs`.
 - **Acceptance criteria:** Record token size, portrait, form-specific maximum and manual value before, during and after transformation. Identify any divergence between clients or unintended change to the base actor.
 - **Testing:** Exercise a clear space and a cramped space. Repeat on linked and unlinked tokens, reload, then revert. Compare the observed outcome with the documented rule.
+- **Open defect:** A linked token placed from the transformed prototype can keep its form size and art when the actor returns to Base from another scene. Confirm the [two-case fixture result](PROGRESS.md#wb-006-inherited-tokens-across-scenes--december-6-2026) in the development world. A fix should restore inherited form fields while preserving deliberate token edits and unlinked copies.
 
 ### WB-007 — Resolve condition and defense rule discrepancies
 

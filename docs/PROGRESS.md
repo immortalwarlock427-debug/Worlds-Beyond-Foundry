@@ -101,6 +101,19 @@ In `module/strike.mjs`, `parrySituation` reads the first matching started encoun
 
 On Windows with Node v24.21.0 and npm 11.19.0, the existing `npm test` suite passed 765/765 (exit 0, zero failed, skipped, cancelled or todo). The four diagnostic cases above ran separately with Foundry test doubles. The [desktop reproduction](CHARACTER-SHEET-AUDIT.md#parry-in-two-started-encounters) awaits owner verification. No rules decision or release change was made.
 
+## WB-006 inherited tokens across scenes — December 6, 2026
+
+At `0840ffd`, a Node probe used `fixture()` and `tokenFixture()` from `tests/form-loadouts.test.mjs`. It exercised `useAbility` followed by `returnToBase`. After entry, a new linked token took an exact copy of the transformed prototype. In both runs the actor retained its form receipt and the dependent-token lookup included the original and new linked copies. Only the current canvas differed at Base.
+
+| Scene viewed at Base | Original linked token | New linked token | Prototype |
+| --- | --- | --- | --- |
+| Scene containing both copies | 1×1, original art | 1×1, base prototype art | 1×1 |
+| Different scene, with neither copy visible | 1×1, original art | **2×2, form art** | 1×1 |
+
+Both runs restored the base portrait, left the unlinked control at 1×1 and produced no fixture errors. The form entry cost 3 AP and one use in each run. In `module/form-tokens.mjs`, the off-scene lookup includes only tokens already in the saved receipt. A linked copy placed after entry has no entry there, so Base skips it before checking whether it inherited the transformed prototype. Foundry scopes the active-token lookup to the current canvas. [Foundry v14 Actor API](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html#getactivetokens)
+
+Windows, Node v24.21.0. The full `npm test` suite passed 765/765, exit 0, with zero failures, skips, cancellations or todos. The two-case probe ran separately with test doubles. Live persistence and GM/player agreement await the [WB-006 desktop check](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides).
+
 ## Next assignment
 
 Run the [WB-006 form and resource checks](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides) after restarting Foundry and refreshing both clients. The remaining [WB-005 movement checks](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks) can be run in the development world. The installed review build includes the elevation and long-rest changes. Finish Parry as part of the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene) in the development world. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.
