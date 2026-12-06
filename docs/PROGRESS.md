@@ -50,6 +50,14 @@ node --test tests/ap.test.mjs tests/attack-defense.test.mjs tests/attacks.test.m
 
 The owner reported that most of the live exchange appeared to work. Parry was not attempted. Individual Dodge, Block, AP, Health, manual-correction and reload results remain unscored.
 
+## Long-rest conditions — November 25, 2026
+
+The sheet's Long Rest action clears active conditions stored on the resting actor, including an unlinked token's actor. Dead remains and the existing Exhaustion rule still recovers two levels when enabled. Effects granted by equipment follow the equipment's own rules. The GM can turn off **Clear conditions on long rest** in world settings.
+
+The full Windows regression suite passed all 757 tests with `npm test` (exit 0, zero failures, skips, cancellations or todos). The new tests cover combined status sources, owner permission, the GM setting and recovery after a failed rest. The change is local to `codex/long-rest-conditions`.
+
+Desktop sign-off is pending. Once the change is installed for testing, give a disposable unlinked token Prone, Burning and Exhaustion 5. With Exhaustion automation on, long rest from its sheet and reopen it on both clients. Expect both conditions to clear, Exhaustion to read 3 and the base actor to retain its original state. Check Dead separately on a disposable actor.
+
 ## Next assignment
 
 Run the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene) in the development world. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.

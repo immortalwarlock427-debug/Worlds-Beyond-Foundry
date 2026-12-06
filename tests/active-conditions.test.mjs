@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { conditionEffects, sourceOf, removeCondition, resolveBleedingCheck } from "../module/conditions.mjs";
+import { longRest } from "../module/roll-actions.mjs";
 import { resolveGrappleEscape } from "../module/condition-movement.mjs";
 
 function fixture() {
@@ -114,4 +115,94 @@ test("an old Escape or Wonder result ignores a suppressed grapple while another 
   assert.equal(await resolveGrappleEscape(f.actor, context, { total: 20 }), 0);
   assert.deepEqual([...f.effects.get("old").statuses], ["grappled", "poison"]);
   assert.equal(f.effects.has("new"), true);
+});
+
+function restFixture() {
+  const f = fixture();
+  const { actor } = f;
+  actor.isOwner = true;
+  actor.type = "character";
+  actor.system.exhaustion = 5;
+  actor.update = async updates => {
+    for (const [path, value] of Object.entries(updates)) {
+      const [root, field, key] = path.split(".");
+      if (key) (actor[root][field] ??= {})[key] = value;
+      else actor[root][field] = value;
+    }
+    return actor;
+  };
+  globalThis.foundry = { utils: { getProperty: (object, path) => path.split(".").reduce((o, k) => o?.[k], object) } };
+  globalThis.game = { user: { isGM: false }, settings: { get: (_scope, key) => key === "automateExhaustion" } };
+  return f;
+}
+
+test("sheet long rest clears all active token conditions while retaining Dead, other sources and exhaustion recovery", async () => {
+  const { actor, effects, calls, add } = restFixture();
+  actor.isToken = true;
+  actor.uuid = "Scene.rest.Token.copy.Actor.hero";
+  const base = fixture();
+  base.add("base-burn", ["burning"]);
+  const gearEffect = { statuses: new Set(["invisible"]) };
+  actor.items = [{ type: "weapon", effects: [gearEffect] }];
+  add("mixed", ["poison", "dead", "prone"]);
+  add("burn", ["burning", "custom-condition"]);
+  add("burn2", ["burning"]);
+  add("dead", ["dead"]);
+  add("bonus", []);
+  add("composite", ["blind"], { system: { changes: [{ key: "system.bonuses.armor", value: 2 }] } });
+  for (const [i, state] of inactiveStates.entries()) add("inactive" + i, ["burning"], state);
+  game.settings.get = (_scope, key) => ["clearConditionsOnLongRest", "automateExhaustion"].includes(key);
+  await longRest(actor);
+  assert.deepEqual(calls.deleted, ["burn", "burn2"]);
+  assert.deepEqual([...effects.get("mixed").statuses], ["dead"]);
+  assert.deepEqual([...effects.get("dead").statuses], ["dead"]);
+  assert.equal(effects.get("composite").statuses.size, 0);
+  assert.equal(effects.get("composite").system.changes[0].value, 2);
+  assert.ok(effects.has("bonus") && base.effects.has("base-burn") && gearEffect.statuses.has("invisible"));
+  for (const i of inactiveStates.keys()) assert.ok(effects.has("inactive" + i));
+  assert.equal(actor.system.exhaustion, 3);
+});
+
+test("long-rest opt-out preserves conditions and a non-owner cannot clear them", async () => {
+  const { actor, effects, add } = restFixture();
+  add("burn", ["burning"]);
+  await longRest(actor);
+  assert.ok(effects.has("burn"));
+  assert.equal(actor.system.exhaustion, 3);
+  actor.isOwner = false;
+  game.settings.get = () => true;
+  await longRest(actor);
+  assert.ok(effects.has("burn"));
+  assert.equal(actor.system.exhaustion, 3);
+});
+
+test("a partial condition deletion restores removed markers and composite statuses without consuming the rest", async () => {
+  const { actor, effects, add } = restFixture();
+  game.settings.get = (_scope, key) => ["clearConditionsOnLongRest", "automateExhaustion"].includes(key);
+  add("mixed", ["dead", "bleeding"]);
+  add("burn", ["burning"]);
+  add("prone", ["prone"]);
+  const normalDelete = actor.deleteEmbeddedDocuments;
+  actor.deleteEmbeddedDocuments = async (_type, ids) => {
+    effects.delete(ids[0]);
+  };
+  await assert.rejects(longRest(actor), /condition was not removed/);
+  assert.deepEqual([...effects.get("mixed").statuses], ["dead", "bleeding"]);
+  assert.ok(effects.has("burn") && effects.has("prone"));
+  assert.equal(actor.system.exhaustion, 5);
+  actor.deleteEmbeddedDocuments = normalDelete;
+  await longRest(actor);
+  assert.deepEqual([...effects.get("mixed").statuses], ["dead"]);
+  assert.ok(!effects.has("burn") && !effects.has("prone"));
+  assert.equal(actor.system.exhaustion, 3);
+});
+
+test("a refused resource refill restores cleared conditions and does not reduce exhaustion", async () => {
+  const { actor, effects, add } = restFixture();
+  game.settings.get = (_scope, key) => ["clearConditionsOnLongRest", "automateExhaustion"].includes(key);
+  add("stun", ["stun"]);
+  actor.update = async () => null;
+  await assert.rejects(longRest(actor), /Recovery was cancelled or not retained/);
+  assert.deepEqual([...effects.get("stun").statuses], ["stun"]);
+  assert.equal(actor.system.exhaustion, 5);
 });

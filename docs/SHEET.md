@@ -405,7 +405,9 @@ The website's [js/app.js](https://github.com/immortalwarlock427-debug/Worlds-Bey
 <a id="rolls-behavior-and-data"></a>
 ### Behavior and data
 
-- **Long rest** restores all currently implemented resource pools: Health, AP, reactions and Wonder. As clarified by the user, this is a full refill, not a Wonder-only action. It sets Health damage to zero and the other pools to `null` (full at their current maximum), preserving maximum overrides, stats and used-result history. Resources introduced in later roadmap steps must join this action.
+- **Long rest** clears active actor-owned token conditions except Dead. The GM can switch off **Clear conditions on long rest** in world settings. Ongoing Item sources retain their effects. Exhaustion recovers two levels with exhaustion automation enabled. Short rests do not perform this cleanup.
+
+**Long rest** restores all currently implemented resource pools: Health, AP, reactions and Wonder. As clarified by the user, this is a full refill, not a Wonder-only action. It sets Health damage to zero and the other pools to `null` (full at their current maximum), preserving maximum overrides, stats and used-result history. Resources introduced in later roadmap steps must join this action.
 
 - Existing character fields are unchanged. New `system.wonder.value` starts at `null` (full), `maxOverride` at `null` (automatic), and `max` is derived and not persisted. Old characters acquire defaults on load. A spent value, including zero, survives unrelated edits and reloads. Blank current/refill restores full; blank max override restores the rule. Manual corrections remain unrestricted, including negative or above-max values.
 - Click a stat abbreviation, choose check/save and dice, then Roll. Closing the dialog does nothing. Public, GM, blind and self roll modes use Foundry v14's `messageMode` API.

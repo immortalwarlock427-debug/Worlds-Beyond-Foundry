@@ -10,6 +10,10 @@ These project decisions come from the owner’s supplied [instructions](../AGENT
 | Worlds Beyond is the base framework. Weavecasting is moving onto its AP framework. | The final amendment resolves the earlier AP-mapping dependency. Integration follows core stability. Reuse component definitions, allow project-specific values, and defer rules profiles until a concrete difference warrants one. |
 | Development is scoped and reviewable. | The plan caps concurrent implementation tasks at two and the owner review queue at three. Bounded batches may contain up to three related ready tasks. |
 
+## Long-rest conditions
+
+On November 25, 2026 the owner approved clearing active conditions on a long rest, explicitly retaining death and the established two-level Exhaustion recovery. The rule applies to the resting character. The world setting **Clear conditions on long rest** defaults on.
+
 ## Workspace decision
 
 On November 24, 2026 the owner approved the source repository as the primary development workspace and the consolidation of the planning records here. The original folders remain historical copies. Documentation-only changes are exempt from Foundry installation. The existing verified backup and tested-commit workflow applies to system changes.

@@ -218,6 +218,8 @@ test("deletion recovery runs on the initiator only, respects other Petrified sou
   actor.statuses.clear();
   await calls.hooks.deleteActiveEffect(stone, {}, "other-client");
   assert.deepEqual(calls.created, []);
+  await calls.hooks.deleteActiveEffect(stone, { worldsBeyondLongRest: true }, "tester");
+  assert.deepEqual(calls.created, [], "rest is about to refill Health");
   calls.settings.automateDeath = false;
   await calls.hooks.deleteActiveEffect(stone, {}, "tester");
   assert.deepEqual(calls.created, []);
