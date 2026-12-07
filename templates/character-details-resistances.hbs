@@ -1,0 +1,8 @@
+  <section class="wb-resistances" aria-label="Resistances and immunities">
+    <div class="wb-section-heading">
+      {{#if editable}}<button type="button" data-action="resistances"><i class="fa-solid fa-pen" aria-hidden="true"></i> Edit resistances &amp; immunities</button>{{/if}}
+    </div>
+    <ul class="wb-resistance-list">
+      {{#each resistances}}<li>{{this}}</li>{{/each}}{{#each immunities}}<li class="wb-immunity" data-tooltip="Immune">Immune: {{this}}</li>{{/each}}{{#unless resistances.length}}{{#unless immunities.length}}<li class="wb-resistance-empty">None recorded</li>{{/unless}}{{/unless}}
+    </ul>
+  </section>

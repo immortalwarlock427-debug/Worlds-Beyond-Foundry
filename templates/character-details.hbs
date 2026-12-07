@@ -1,17 +1,49 @@
-  <section
-    class="tab wb-sheet-panel {{tabs.details.cssClass}}"
-    data-group="sheet"
-    data-tab="details"
-    data-record-tab
-    aria-label="Character controls and detailed values"
-  >
-  <header class="wb-record-heading"><div><span class="wb-eyebrow">The character ledger</span><h2>Details</h2></div><button
-    type="button"
-    class="wb-record-seal"
-    data-action="overviewEdit"
-    aria-label="Open Adjust values"
-    data-tooltip="Adjust values"
-  ><i class="fa-solid fa-sliders"></i></button></header>
-  {{> "systems/worlds-beyond/templates/character-details-resources.hbs"}}
-  {{> "systems/worlds-beyond/templates/character-details-values.hbs"}}
+<section class="tab wb-sheet-panel wb-ledger {{tabs.details.cssClass}}" data-group="sheet" data-tab="details" data-record-tab aria-label="Character details">
+  <aside class="wb-ledger-rail">
+    <div class="wb-eyebrow">The character ledger</div>
+    <nav aria-label="Ledger sections">
+      {{#each ledger.sections}}
+      <button type="button" data-action="ledgerSection" data-section="{{key}}" aria-current="{{#if active}}page{{else}}false{{/if}}">
+        <i class="fa-solid fa-{{icon}}" aria-hidden="true"></i>
+        <span><b>{{label}}</b><small{{#if edited}} class="is-edited"{{/if}}>{{status}}</small></span>
+      </button>
+      {{/each}}
+    </nav>
+    <div class="wb-ledger-rest">
+      <button
+        type="button"
+        data-action="command"
+        data-tooltip="Spend 5 own AP to give an ally up to 5 Command AP"
+        {{#unless editable}}disabled{{/unless}}
+      >Command</button>
+      <button type="button" data-action="shortRest" {{#unless editable}}disabled{{/unless}}>Short rest</button>
+      <button type="button" data-action="longRest" data-tooltip="Recover resources and hit dice. Clear active conditions if enabled." {{#unless editable}}disabled{{/unless}}>Long rest</button>
+    </div>
+  </aside>
+  <section class="wb-ledger-pane" aria-label="{{ledger.current.label}}">
+    <header class="wb-ledger-heading">
+      <div><span class="wb-eyebrow">Section {{ledger.current.number}} of 8</span><h2 tabindex="-1">{{ledger.current.label}}</h2></div>
+      {{#if (eq ledger.current.key "attributes")}}
+      <div class="wb-stat-tools">
+        <button type="button" data-action="milestones" data-tooltip="Milestone rules and current unlocks">Milestones</button>
+        <button
+          type="button"
+          data-action="statSetup"
+          data-mode="generation"
+          data-tooltip="Generate or assign scores"
+          {{#unless editable}}disabled{{/unless}}
+        >Roll &amp; assign</button>
+        <button
+          type="button"
+          data-action="statSetup"
+          data-mode="advancement"
+          data-tooltip="Assign earned stat points"
+          {{#unless editable}}disabled{{/unless}}
+        >Stat points{{#if unspentStatPoints}} <span class="wb-badge">{{unspentStatPoints}} left</span>{{/if}}</button>
+      </div>
+      {{/if}}
+    </header>
+    <div class="wb-ledger-content">{{> (lookup ledger.current "template")}}</div>
+    {{#if ledger.next}}<footer><button type="button" data-action="ledgerSection" data-section="{{ledger.next.key}}">Next: {{ledger.next.label}} ›</button></footer>{{/if}}
   </section>
+</section>

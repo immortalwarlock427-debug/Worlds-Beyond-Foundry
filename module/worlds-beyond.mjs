@@ -1,3 +1,4 @@
+import { detailsLedger, ledgerTemplates, sectionForField } from "./details-ledger.mjs";
 import { STATS, statModifier, milestonesReached } from "./stats.mjs";
 import { coreNumbers, numberOr, healthFromDamage, damageFromHealth } from "./core-numbers.mjs";
 import { CharacterActor } from "./character-actor.mjs";
@@ -376,20 +377,24 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
           ui.notifications.error(error.message);
         }
       },
-      overviewEdit: function (event, target) {
-        this.changeTab("details", "sheet");
+      ledgerSection: async function (event, target) {
+        this._ledgerSection = target.dataset.section;
+        await this.render({ parts: ["details"] });
+        this.element.querySelector(".wb-ledger-heading h2")?.focus();
+      },
+      overviewEdit: async function (event, target) {
         const field = target.dataset.field;
-        if (!field) {
-          const section = this.element.querySelector('details[data-sync="adjust-values"]');
-          if (section) {
-            section.open = true;
-            section.scrollIntoView({ block: "start" });
-          }
-          return;
+        this._ledgerSection = sectionForField(field);
+        this.changeTab("details", "sheet");
+        await this.render({ parts: ["details"] });
+        const pane = this.element.querySelector(".wb-ledger-pane");
+        const input = Array.from(pane.querySelectorAll("[name]")).find(input => input.name === field);
+        if (input) {
+          const disclosure = input.closest("details");
+          if (disclosure) disclosure.open = true;
+          input.scrollIntoView({ block: "nearest" });
         }
-        const input = Array.from(this.element.querySelectorAll("[name]")).find(input => input.name === field);
-        input?.scrollIntoView({ block: "center" });
-        if (this.isEditable) input?.focus();
+        (input && this.isEditable ? input : pane.querySelector("h2"))?.focus();
       },
       formView: async function (event, target) {
         const key = target.dataset.view === "resources" ? "_showAllFormResources" : "_showAllFormAbilities";
@@ -423,11 +428,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     character: { template: `systems/${SYSTEM_ID}/templates/character-overview.hbs`, scrollable: [""] },
     details: {
       template: `systems/${SYSTEM_ID}/templates/character-details.hbs`,
-      scrollable: [""],
-      templates: [
-        `systems/${SYSTEM_ID}/templates/character-details-resources.hbs`,
-        `systems/${SYSTEM_ID}/templates/character-details-values.hbs`
-      ]
+      scrollable: ["", ".wb-ledger-pane", ".wb-ledger-rail"],
+      templates: ledgerTemplates
     },
     equipment: { template: `systems/${SYSTEM_ID}/templates/character-equipment.hbs`, scrollable: [""] },
     abilities: { template: `systems/${SYSTEM_ID}/templates/character-abilities.hbs`, scrollable: [""] },
@@ -452,7 +454,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const context = await super._prepareContext(options);
     const system = this.actor.system;
     const equipment = equipmentRows(this.actor.items ?? [], system.carrying?.perItem);
-    return Object.assign(
+    Object.assign(
       context,
       prepareCharacterSheetContext({
         actor: this.actor,
@@ -467,6 +469,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       }),
       { milestoneActions: milestoneActionRows(this.actor), dying: dyingContext(this.actor), exhaustion: exhaustionContext(this.actor) }
     );
+    context.ledger = detailsLedger(context, this._ledgerSection);
+    return context;
   }
 
   _processFormData(event, form, formData) {
@@ -543,7 +547,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     // Native read-only actor sheets disable form buttons; rule references are
     // still viewable and never submit a document update.
     for (const button of this.element.querySelectorAll(
-      '[data-action="milestones"], [data-action="formView"], [data-action="overviewEdit"], .wb-sheet-tabs [data-action="tab"], [data-action="viewTab"], .wb-favorite-name'
+      '[data-action="milestones"], [data-action="formView"], [data-action="ledgerSection"], [data-action="overviewEdit"], .wb-sheet-tabs [data-action="tab"], [data-action="viewTab"], .wb-favorite-name'
     ))
       button.disabled = false;
     if (this.isEditable)

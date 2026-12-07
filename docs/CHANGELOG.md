@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## Indexed Details ledger (0.72.0)
+
+- Details groups character edits into eight indexed sections, with source lines on archetype cards and overrides beside the values they replace. Character shortcuts open the corresponding editor. Block, Dodge and Parry are available on Character.
+
 ## December 6, 2026 — wider portrait frame
 
 - New portrait frame from the owner. Its arched window is 52% of the frame's width (45% before), and its ribbons cross below the window instead of over the portrait.

@@ -1,0 +1,39 @@
+<div class="wb-ledger-cards">
+  {{#each ledger.archetypes}}
+  <section class="wb-archetype">
+    <header class="wb-archetype-head"><img src="{{icon}}" alt=""><h3>{{name}}</h3></header>
+    {{#each stats as |stat|}}
+    <div class="wb-ledger-stat">
+      <button type="button" class="wb-folio-mod" data-action="rollStat" data-stat="{{stat.key}}" aria-label="Roll {{stat.label}}" data-tooltip="Check or save" {{#unless @root.editable}}disabled{{/unless}}>
+        <strong>{{stat.modLabel}}</strong><small>Roll</small>
+      </button>
+      <div class="wb-ledger-stat-name"><b>{{stat.abbr}}</b> {{stat.label}}
+        <small>{{#if stat.manual}}Edited from {{stat.defaultValue}}{{else}}Base {{stat.baseValue}}{{/if}}{{#if stat.ledgerSource}} · {{stat.ledgerSource}}{{/if}}</small>
+        <span class="wb-ledger-pips">{{#each stat.pips}}
+          <button type="button" data-action="milestones" data-stat="{{stat.key}}" data-threshold="{{score}}" class="wb-folio-pip {{#if lit}}is-lit{{/if}}" aria-label="{{name}}, {{score}}, {{status}}" data-tooltip="{{name}}">{{score}}</button>
+        {{/each}}</span>
+      </div>
+      <label class="wb-ledger-score"><span>Score</span>
+          <input
+            class="wb-score {{#if stat.manual}}is-manual{{/if}} {{#if stat.adjusted}}is-adjusted{{/if}}"
+            type="number"
+            name="statScores.{{stat.key}}"
+            data-stat-score="{{stat.key}}"
+            data-base="{{stat.baseValue}}"
+            data-default="{{stat.defaultValue}}"
+            data-effective="{{stat.value}}"
+            data-manual="{{stat.manual}}"
+            data-adjusted="{{stat.adjusted}}"
+            value="{{stat.value}}"
+            step="1"
+            aria-label="{{stat.label}} score; edit base score"
+            data-tooltip="Edit base score · clear to reset"
+            {{#unless @root.editable}}disabled{{/unless}}
+          >
+      </label>
+    </div>
+    {{/each}}
+  </section>
+  {{/each}}
+</div>
+<ul class="wb-folio-legend"><li>Gear / effect</li><li class="is-manual">Edited</li><li class="is-both">Both</li><li class="is-milestone">Milestone reached</li></ul>

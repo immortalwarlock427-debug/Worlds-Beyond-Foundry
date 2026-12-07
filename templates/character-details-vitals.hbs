@@ -1,0 +1,60 @@
+  <section class="wb-resources" aria-label="Resources">
+    {{#each resources as |resource|}}
+    <div class="wb-resource wb-resource-{{resource.key}}">
+      <label class="wb-resource-label">
+        <span class="wb-eyebrow">{{resource.label}}</span>
+        <span
+          class="wb-resource-values"
+          {{#if resource.sources}}data-tooltip="{{resource.sources}}"{{/if}}
+        >
+          <input
+            type="number"
+            name="{{resource.inputName}}"
+            value="{{resource.value}}"
+            step="1"
+            aria-label="Current {{resource.label}}"
+            {{#unless @root.editable}}disabled{{/unless}}
+          >
+          <span class="wb-resource-max" aria-label="Maximum {{resource.label}}">/ {{resource.max}}</span>
+        </span>
+        {{#if resource.command}}<small
+          class="wb-command-pool"
+          data-tooltip="Already included in the total above. Command AP spends first on your turn; the maximum shown is your normal AP cap."
+        >Includes {{resource.command}} Command AP{{#if resource.commandPending}} · your turn{{/if}}</small>{{/if}}
+      </label>
+      <label class="wb-override-label"><span>{{resource.label}} maximum</span><input
+        type="number"
+        name="system.{{resource.key}}.maxOverride"
+        value="{{resource.maxOverride}}"
+        placeholder="Auto {{resource.automatic}}"
+        step="1"
+        aria-label="{{resource.label}} maximum override; clear for automatic"
+        {{#unless @root.editable}}disabled{{/unless}}
+      ></label>
+    </div>
+    {{/each}}
+  </section>
+    <p class="wb-hit-dice-count">Hit dice <strong>{{hitDice.remaining}} / {{hitDice.max}}</strong></p>
+<div class="wb-adjust-grid">
+      <label class="wb-override-label"><span>Hit dice spent</span><input
+        type="number"
+        name="system.hitDice.spent"
+        value="{{hitDice.spent}}"
+        min="0"
+        step="1"
+        {{#unless editable}}disabled{{/unless}}
+      ></label>
+      <label class="wb-equipment-check" data-tooltip="Healing consumables may raise Health above its normal maximum."><input
+        type="checkbox"
+        name="system.health.allowOverflow"
+        {{#if system.health.allowOverflow}}checked{{/if}}
+        {{#unless editable}}disabled{{/unless}}
+      > Allow Health over maximum</label>
+      <label class="wb-override-label"><span>Command AP correction</span><input
+        type="number"
+        name="system.command.value"
+        value="{{commandPool.value}}"
+        step="1"
+        {{#unless editable}}disabled{{/unless}}
+      ></label>
+</div>
