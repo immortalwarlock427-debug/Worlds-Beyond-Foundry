@@ -15,10 +15,10 @@ const shield = (id, equipped = false) => ({ id, name: id, type: "shield", system
 const armor = (id, piece, equipped = false) => ({ id, name: id, type: "armor", system: { equipped, piece, armorType: "light", armorRating: 1 } });
 const accessory = (id, slot, equipped = false) => ({ id, name: id, type: "accessory", system: { equipped, slot }, effects: [] });
 
-test("the doll has every website body slot plus Strapped, five per side", () => {
+test("the folio orders all ten worn slots by row, five per side", () => {
   assert.deepEqual(
     DOLL_SLOTS.map(slot => slot.key),
-    ["helmet", "amulet", "arms", "strapped", "chest", "belt", "ringRight", "ringLeft", "pants", "legs"]
+    ["helmet", "amulet", "chest", "strapped", "arms", "belt", "ringRight", "ringLeft", "pants", "legs"]
   );
   assert.equal(DOLL_SLOTS.filter(slot => slot.side === "left").length, 5);
 });

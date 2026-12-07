@@ -1,5 +1,9 @@
 # Testing Worlds Beyond
 
+## Equipment folio, 0.73.0
+
+The [progress record](PROGRESS.md#equipment-folio--december-6-2026) lists the automated regression and native GM preview results. The [Equipment folio checklist](CHARACTER-SHEET-AUDIT.md#equipment-folio) covers the remaining player, persistence and combat checks.
+
 ## Supported environment
 
 Foundry VTT v14 build 365 (`14.365`) is the target. The WB-001 source and installed manifests declared system version `0.69.0`, minimum `14` and verified `14.365`. Use Node 24 or later with npm for the dependency-free regression suite. There is no build step.

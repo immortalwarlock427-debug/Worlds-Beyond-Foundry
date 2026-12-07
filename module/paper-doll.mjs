@@ -7,9 +7,9 @@ import { itemList, heldWeapon, ACCESSORY_SLOTS } from "./loadout.mjs";
 export const DOLL_SLOTS = Object.freeze([
   { key: "helmet", label: "Head", side: "left", row: 1, kind: "armor", piece: "helmet" },
   { key: "amulet", label: "Amulet", side: "right", row: 1, kind: "accessory", slot: "amulet" },
-  { key: "arms", label: "Arm guards", side: "left", row: 2, kind: "armor", piece: "arms" },
+  { key: "chest", label: "Chest", side: "left", row: 2, kind: "armor", piece: "chest" },
   { key: "strapped", label: "Strapped", side: "right", row: 2, kind: "strapped" },
-  { key: "chest", label: "Chest", side: "left", row: 3, kind: "armor", piece: "chest" },
+  { key: "arms", label: "Arm guards", side: "left", row: 3, kind: "armor", piece: "arms" },
   { key: "belt", label: "Belt", side: "right", row: 3, kind: "accessory", slot: "belt" },
   { key: "ringRight", label: "Right ring", side: "left", row: 4, kind: "accessory", slot: "ring", index: 0 },
   { key: "ringLeft", label: "Left ring", side: "right", row: 4, kind: "accessory", slot: "ring", index: 1 },

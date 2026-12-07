@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## Equipment folio (0.73.0)
+
+The Equipment tab uses the v9 figure with ten labeled worn slots, an Armor Rating summary, and side-by-side hand controls. The inventory groups carrying capacity, backpack, currency and native item actions beneath the diagram.
+
 ## Indexed Details ledger (0.72.0)
 
 - Roll hit dice from the Character card or Details → Vitals & rest. Choose the number of uses and add the VIT modifier to each die. Attribute roll buttons have larger circles and smaller modifier text.

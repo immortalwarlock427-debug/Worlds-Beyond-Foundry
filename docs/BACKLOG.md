@@ -2,6 +2,10 @@
 
 Tasks are ordered by dependency and campaign impact. Paths in the task descriptions are relative to the repository root. See [progress](PROGRESS.md) for dated evidence and the [desktop audit](CHARACTER-SHEET-AUDIT.md) for play-through steps.
 
+### Equipment folio review
+
+Layout A is implemented for owner review. Run the [Equipment folio checks](CHARACTER-SHEET-AUDIT.md#equipment-folio) on a disposable actor in the development world.
+
 ### WB-001 — Establish the source baseline
 
 - **Priority / status / assignment:** High · Complete · Evidence in [progress](PROGRESS.md#wb-001-source-baseline).
