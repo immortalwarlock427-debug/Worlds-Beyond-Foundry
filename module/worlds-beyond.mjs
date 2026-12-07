@@ -76,7 +76,7 @@ import { registerVfx } from "./vfx.mjs";
 import { isTargetedAbility, useTargetedAbility } from "./area-targeting.mjs";
 import { promptBlock, promptDodge, promptParry, decorateReactionMessage } from "./reaction-actions.mjs";
 import { promptStatCheck, longRest, decorateRollMessage, refreshWonderControls } from "./roll-actions.mjs";
-import { CHARACTER_DETAILS, prepareCharacterSheetContext } from "./character-context.mjs";
+import { CHARACTER_DETAILS, abilityCardView, prepareCharacterSheetContext } from "./character-context.mjs";
 import { promptShortRest } from "./rest-actions.mjs";
 import { configureResistances } from "./resistance-actions.mjs";
 
@@ -379,6 +379,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
           ui.notifications.error(error.message);
         }
       },
+      abilityFilter: async function (event, target) {
+        this._abilityFilter = target.dataset.filter;
+        await this.render({ parts: ["abilities"] });
+        this.element.querySelector('.wb-ability-filters [aria-pressed="true"]')?.focus({ preventScroll: true });
+      },
       ledgerSection: async function (event, target) {
         this._ledgerSection = target.dataset.section;
         await this.render({ parts: ["details"] });
@@ -471,6 +476,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       }),
       { milestoneActions: milestoneActionRows(this.actor), dying: dyingContext(this.actor), exhaustion: exhaustionContext(this.actor) }
     );
+    context.abilityCards = abilityCardView(context.abilityGroups, context.milestoneActions, this._abilityFilter);
+    this._abilityFilter = context.abilityCards.selected;
     context.ledger = detailsLedger(context, this._ledgerSection);
     return context;
   }
@@ -549,7 +556,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     // Native read-only actor sheets disable form buttons; rule references are
     // still viewable and never submit a document update.
     for (const button of this.element.querySelectorAll(
-      '[data-action="milestones"], [data-action="formView"], [data-action="ledgerSection"], [data-action="overviewEdit"], .wb-sheet-tabs [data-action="tab"], [data-action="viewTab"], .wb-favorite-name'
+      '[data-action="milestones"], [data-action="abilityFilter"], [data-action="formView"], [data-action="ledgerSection"], [data-action="overviewEdit"], .wb-sheet-tabs [data-action="tab"], [data-action="viewTab"], .wb-favorite-name'
     ))
       button.disabled = false;
     if (this.isEditable)

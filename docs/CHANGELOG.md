@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## Ability cards (0.74.0)
+
+Abilities uses the owner-selected two-column card layout, with category filters and a resource strip. Costs, timers, uses, form actions, saved abilities and milestone corrections use the existing records and controls. Narrow sheets show one card per row.
+
 ## Equipment coin display (0.73.2)
 
 The currency grid reads platinum, gold, silver, copper. The exchange rate and gold total use thousands separators, with copper visible to the hundredth of a gold coin.

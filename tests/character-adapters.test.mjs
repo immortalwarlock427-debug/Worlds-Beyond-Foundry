@@ -573,7 +573,7 @@ test("read-only actor sheets keep milestone reference buttons usable without ena
       if (selector === ".wb-vortex-streams") return [];
       assert.equal(
         selector,
-        '[data-action="milestones"], [data-action="formView"], [data-action="ledgerSection"], [data-action="overviewEdit"], .wb-sheet-tabs [data-action="tab"], [data-action="viewTab"], .wb-favorite-name'
+        '[data-action="milestones"], [data-action="abilityFilter"], [data-action="formView"], [data-action="ledgerSection"], [data-action="overviewEdit"], .wb-sheet-tabs [data-action="tab"], [data-action="viewTab"], .wb-favorite-name'
       );
       return [reference];
     }

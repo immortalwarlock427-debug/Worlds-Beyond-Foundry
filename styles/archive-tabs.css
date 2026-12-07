@@ -298,6 +298,45 @@
 @container (max-width: 470px) {
   .worlds-beyond.wb-character-sheet .wb-doll-hands { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Archive ability cards keep their game actions on the original item or effect. */
+.worlds-beyond.wb-character-sheet .wb-ability-pools {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+  background: #20152e; border: 1px solid var(--wb-rule); border-radius: 5px; overflow: hidden;
+}
+.worlds-beyond.wb-character-sheet .wb-ability-pools > div { display: flex; align-items: center; gap: 9px; padding: 7px 12px; min-width: 0; }
+.worlds-beyond.wb-character-sheet .wb-ability-pools img { width: 28px; height: 28px; object-fit: contain; border: 0; }
+.worlds-beyond.wb-character-sheet .wb-ability-pools span, .worlds-beyond.wb-character-sheet .wb-card-type {
+  color: var(--wb-brass); font: 650 10px/1.35 var(--wb-font-body); letter-spacing: .1em; text-transform: uppercase; overflow-wrap: anywhere;
+}
+.worlds-beyond.wb-character-sheet .wb-ability-pools strong { display: block; color: var(--wb-ink); font: 500 17px/1.3 var(--wb-font-display); letter-spacing: normal; }
+.worlds-beyond.wb-character-sheet .wb-ability-filters, .worlds-beyond.wb-character-sheet .wb-ability-form-controls { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0; }
+.worlds-beyond.wb-character-sheet .wb-abilities :is(.wb-ability-filters, .wb-ability-form-controls, .wb-equipment-actions) button {
+  width: auto; min-height: 30px; height: auto; padding: 4px 10px; line-height: 1.3;
+}
+.worlds-beyond.wb-character-sheet .wb-ability-filters button[aria-pressed="true"] { color: var(--wb-ink); background: #402953; border-color: #aa87ce; }
+.worlds-beyond.wb-character-sheet .wb-ability-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0; padding: 0; list-style: none; }
+.worlds-beyond.wb-character-sheet .wb-ability-card { display: flex; flex-direction: column; gap: 7px; min-width: 0; margin: 0; padding: 12px;
+  border: 1px solid #49345e; border-radius: 5px; background: linear-gradient(115deg, #2b1d3b, #20162e); }
+.worlds-beyond.wb-character-sheet .wb-ability-card.is-active { border-inline-start: 3px solid var(--wb-cyan); }
+.worlds-beyond.wb-character-sheet .wb-ability-card .wb-card-name {
+  display: flex; justify-content: flex-start; align-items: center; gap: 9px; width: 100%; min-width: 0; min-height: 38px;
+  padding: 0; background: transparent; border: 0; color: var(--wb-ink); font: 500 17px/1.25 var(--wb-font-display); text-align: left;
+}
+.worlds-beyond.wb-character-sheet .wb-card-name span { min-width: 0; overflow-wrap: anywhere; }
+.worlds-beyond.wb-character-sheet .wb-card-name .wb-item-icon { flex: 0 0 36px; width: 36px; height: 36px; object-fit: contain; border-radius: 5px; }
+.worlds-beyond.wb-character-sheet .wb-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap;
+  margin-top: auto; padding-top: 7px; border-top: 1px solid var(--wb-rule); }
+.worlds-beyond.wb-character-sheet .wb-card-cost { flex: 1 1 8em; min-width: 0; overflow-wrap: anywhere; font-size: 13px; color: var(--wb-muted); }
+.worlds-beyond.wb-character-sheet .wb-card-footer .wb-row-actions { flex-wrap: wrap; margin-inline-start: auto; }
+.worlds-beyond.wb-character-sheet .wb-ability-card .wb-ability-details { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.worlds-beyond.wb-character-sheet .wb-ability-card .wb-ability-details summary { min-height: 24px; padding: 3px 0; }
+@container (max-width: 650px) {
+  .worlds-beyond.wb-character-sheet .wb-ability-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.worlds-beyond.wb-character-sheet [data-record-tab] .wb-card-footer button { height: 32px; min-height: 32px; }
+
 /* Milestone actions on the Abilities tab */
 .worlds-beyond.wb-character-sheet [data-record-tab] .wb-milestone-icon { display: grid; place-items: center; color: var(--wb-brass); font-size: 20px; background: #C9B2F20E; }
 .worlds-beyond.wb-character-sheet [data-record-tab] .wb-milestone-action.is-spent .wb-milestone-icon { color: #A99BC6; background: transparent; }

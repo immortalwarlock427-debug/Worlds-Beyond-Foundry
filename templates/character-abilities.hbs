@@ -6,58 +6,46 @@
     aria-label="Abilities and forms"
   >
   <section class="wb-abilities wb-equipment" aria-label="Abilities">
-    <div class="wb-section-heading wb-record-heading"><div><span class="wb-eyebrow">Inscribed arts &amp; transformations</span><h2 class="wb-section-title">Abilities</h2></div>
+    <div class="wb-section-heading wb-record-heading">
+      <div><h2 class="wb-section-title">Abilities</h2></div>
       <div class="wb-equipment-actions">
-        {{#if hasForms}}<button
-          type="button"
-          data-action="ability"
-          data-operation="base"
-          aria-pressed="{{#unless hasActiveForm}}true{{else}}false{{/unless}}"
-          {{#unless editable}}disabled{{/unless}}
-        >{{baseFormName}}</button>{{/if}}
-        <button
-          type="button"
-          data-action="archiveAppearance"
-          title="Rename your base form, for example Human Form"
-          {{#unless editable}}disabled{{/unless}}
-        ><i
-          class="fa-solid fa-pen"
-          aria-hidden="true"
-        ></i> Rename base form</button>
-        {{#if hasHiddenFormAbilities}}<button
-          type="button"
-          data-action="formView"
-          data-view="abilities"
-          aria-pressed="{{showAllFormAbilities}}"
-        >{{#if showAllFormAbilities}}Form abilities{{else}}Show all{{/if}}</button>{{/if}}
         <button type="button" data-action="ability" data-operation="create" {{#unless editable}}disabled{{/unless}}>Add ability</button>
         <button type="button" data-action="ability" data-operation="spell" {{#unless editable}}disabled{{/unless}}>Add spell</button>
         <button type="button" data-action="ability" data-operation="create" data-kind="form" {{#unless editable}}disabled{{/unless}}>Add form</button>
       </div>
     </div>
-    {{#each abilityGroups}}
-    <section class="wb-equipment-group"><h3 class="wb-equipment-group-title">{{label}} <span>{{rows.length}}</span></h3>
-      <ul class="wb-equipment-list">
+    <div class="wb-ability-pools" aria-label="Available resources">
+      <div><img src="systems/worlds-beyond/icons/folio-ap.webp" alt=""><span>Action Points<strong>{{folio.ap.value}} / {{folio.ap.max}}</strong></span></div>
+      {{#each overviewPools}}<div><img src="systems/worlds-beyond/icons/folio-resource.webp" alt=""><span>{{label}}<strong>{{#if percent}}{{#if percentUnavailable}}{{value}} / {{max}}{{else}}{{inputValue}}%{{/if}}{{else}}{{value}} / {{max}}{{/if}}</strong></span></div>{{/each}}
+      <div><img src="systems/worlds-beyond/icons/folio-reactions.webp" alt=""><span>Reactions<strong>{{system.reactions.value}} / {{system.reactions.max}}</strong></span></div>
+    </div>
+    {{#if abilityCards.filters.length}}
+    <nav class="wb-ability-filters" aria-label="Filter ability cards">
+      {{#each abilityCards.filters}}<button type="button" data-action="abilityFilter" data-filter="{{label}}" aria-pressed="{{active}}">{{label}}</button>{{/each}}
+    </nav>
+    {{/if}}
+    <ul class="wb-ability-grid">
+      {{#each abilityCards.groups}}
         {{#each rows}}
         <li
-          class="wb-equipment-row {{#if effectsActive}}is-active{{/if}}"
+          class="wb-ability-card {{#if effectsActive}}is-active{{/if}}"
           data-ability-id="{{id}}"
           {{#if legacy}}data-effect-uuid="{{uuid}}"{{/if}}
         >
-          <img class="wb-item-icon" src="{{img}}" alt="" loading="lazy">
-          <div class="wb-item-main"><button
-            type="button"
-            class="wb-equipment-name"
+          <div class="wb-card-type">{{#if category}}{{category}}{{else}}{{kind}}{{/if}}{{#if effectsActive}} · Active now{{/if}}</div>
+          <button type="button" class="wb-card-name"
             data-action="{{#if legacy}}savedAbility{{else}}ability{{/if}}"
-            data-operation="edit"
-            aria-label="Open {{name}}: {{summary}}"
-            data-tooltip="{{summary}}"
-          >
-            <span class="wb-item-title">{{name}} {{#if category}}<span class="wb-quantity">{{category}}</span>{{/if}}</span>
-            <span class="wb-item-brief">{{summary}}</span>
-            {{#if timerSummary}}<span class="wb-status-time">{{timerSummary}}</span>{{/if}}
-          </button></div>
-          <div class="wb-row-actions">{{#if canUse}}<button
+            data-operation="edit" aria-label="Open {{name}}">
+            <img class="wb-item-icon" src="{{img}}" alt="" loading="lazy">
+            <span>{{name}}</span>
+          </button>
+          {{#if timerSummary}}<span class="wb-status-time">{{timerSummary}}</span>{{/if}}
+          {{#if hasDetails}}<details class="wb-disclosure wb-ability-details" data-sync="ability-{{id}}"><summary>Details</summary>
+            {{#if description}}<p class="wb-ability-text">{{description}}</p>{{/if}}
+            {{#if duration}}<p>Duration: {{duration}}</p>{{/if}}{{#if recovery}}<p>Uses recover: {{recovery}}</p>{{/if}}
+            {{#if notes}}<p class="wb-ability-text">{{notes}}</p>{{/if}}
+          </details>{{/if}}
+          <div class="wb-card-footer"><span class="wb-card-cost">{{summary}}</span><div class="wb-row-actions">{{#if canUse}}<button
             type="button"
             class="wb-row-use"
             data-action="{{#if legacy}}savedAbility{{else}}ability{{/if}}"
@@ -74,35 +62,18 @@
           ><i
             class="fa-solid fa-trash-can"
             aria-hidden="true"
-          ></i></button></div>
-          {{#if hasDetails}}<details class="wb-disclosure wb-ability-details" data-sync="ability-{{id}}"><summary>Details</summary>
-            {{#if description}}<p class="wb-ability-text">{{description}}</p>{{/if}}
-            {{#if duration}}<p>Duration: {{duration}}</p>{{/if}}{{#if recovery}}<p>Uses recover: {{recovery}}</p>{{/if}}
-            {{#if notes}}<p class="wb-ability-text">{{notes}}</p>{{/if}}
-          </details>{{/if}}
+          ></i></button></div></div>
         </li>
         {{/each}}
-      </ul>
-    </section>
-    {{else}}<p class="wb-empty">Add an ability or drop one from the Items directory.</p>{{/each}}
-    {{#if milestoneActions.length}}
-    <section class="wb-equipment-group wb-milestone-actions" aria-label="Milestone actions"><h3 class="wb-equipment-group-title">Milestones <span>{{milestoneActions.length}}</span></h3>
-      <ul class="wb-equipment-list">
-        {{#each milestoneActions}}
-        <li class="wb-equipment-row wb-milestone-action {{#unless ready}}is-spent{{/unless}}" data-milestone-action="{{id}}">
-          <span class="wb-item-icon wb-milestone-icon" aria-hidden="true">◆</span>
-          <div class="wb-item-main"><button
-            type="button"
-            class="wb-equipment-name"
-            data-action="milestones"
-            data-stat="{{stat}}"
-            data-threshold="{{threshold}}"
-            aria-label="Open the {{label}} rule"
-            data-tooltip="{{text}}"
-          >
-            <span class="wb-item-title">{{label}} <span class="wb-quantity">{{statLabel}} {{threshold}}</span></span>
-            <span class="wb-item-brief">{{usage}}{{#if attack}} · Declare in the attack dialog{{/if}}</span>
-          </button></div>
+      {{/each}}
+      {{#each abilityCards.milestones}}
+        <li class="wb-ability-card wb-milestone-action {{#unless ready}}is-spent{{/unless}}" data-milestone-action="{{id}}">
+          <div class="wb-card-type">{{statLabel}} {{threshold}} · Milestone</div>
+          <button type="button" class="wb-card-name" data-action="milestones"
+            data-stat="{{stat}}" data-threshold="{{threshold}}" aria-label="Open the {{label}} rule" data-tooltip="{{text}}">
+            <span class="wb-item-icon wb-milestone-icon" aria-hidden="true">◆</span><span>{{label}}</span>
+          </button>
+          <div class="wb-card-footer"><span class="wb-card-cost">{{usage}}{{#if attack}} · Declare in the attack dialog{{/if}}</span>
           <div class="wb-row-actions"><label class="wb-milestone-uses" data-tooltip="Uses left. Change it to correct the tracker."><input
             type="number"
             min="0"
@@ -126,12 +97,34 @@
             data-operation="use"
             {{#unless ready}}disabled{{/unless}}
             {{#unless @root.editable}}disabled{{/unless}}
-          >Use</button>{{/unless}}</div>
+          >Use</button>{{/unless}}</div></div>
         </li>
-        {{/each}}
-      </ul>
-    </section>
-    {{/if}}
+      {{/each}}
+    </ul>
+    {{#unless abilityCards.filters.length}}<p class="wb-empty">Add an ability or drop one from the Items directory.</p>{{/unless}}
+    <div class="wb-ability-form-controls">
+        {{#if hasForms}}<button
+          type="button"
+          data-action="ability"
+          data-operation="base"
+          aria-pressed="{{#unless hasActiveForm}}true{{else}}false{{/unless}}"
+          {{#unless editable}}disabled{{/unless}}
+        >{{baseFormName}}</button>{{/if}}
+        <button
+          type="button"
+          data-action="archiveAppearance"
+          title="Rename your base form, for example Human Form"
+          {{#unless editable}}disabled{{/unless}}
+        ><i
+          class="fa-solid fa-pen"
+          aria-hidden="true"
+        ></i> Rename base form</button>
+        {{#if hasHiddenFormAbilities}}<button
+          type="button"
+          data-action="formView"
+          data-view="abilities"
+          aria-pressed="{{showAllFormAbilities}}"
+        >{{#if showAllFormAbilities}}Current form abilities{{else}}Show all forms’ abilities{{/if}}</button>{{/if}}
+    </div>
   </section>
-
   </section>
