@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## December 6, 2026 — v9 fonts
+
+- The sheet uses Lora for headings, names and numbers, and Source Sans 3 for text and labels, matching the v9 Archive sheet. Marcellus SC and Alegreya Sans are removed. Small labels are now uppercase.
+
 ## December 6, 2026 — Character page polish
 
 - The portrait frame is wider than its column and runs behind the archetype panels, as on the v9 sheet. The portrait is larger.
