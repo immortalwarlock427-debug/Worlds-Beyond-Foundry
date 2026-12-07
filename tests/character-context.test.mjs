@@ -261,3 +261,21 @@ test("ability filters share the visible rows, isolate milestones and recover whe
   assert.equal(abilityCardView(groups, [], "Milestones").selected, "All");
   assert.deepEqual(abilityCardView([], []).filters, []);
 });
+
+test("Status register groups active sources once and removes empty sections on refresh", () => {
+  const f = fixture();
+  const equipment = { id: "ring", uuid: "Item.ring", documentName: "Item", type: "accessory", name: "Ring", system: { equipped: true } };
+  const effect = (id, extra) => ({ id, uuid: `ActiveEffect.${id}`, name: id, parent: f.actor, system: { changes: [] }, ...extra });
+  const prone = effect("prone", { statuses: new Set(["prone"]) });
+  const tonic = effect("tonic", { flags: { "worlds-beyond": { consumableUse: { id: "dose", name: "Tonic" } } } });
+  f.actor.effects.push(effect("plain"), tonic, prone, effect("ringA", { item: equipment }), effect("ringB", { item: equipment }));
+  const sections = f.render().statusSections;
+  assert.deepEqual(sections.map(section => section.label), ["Conditions", "Abilities & consumables", "Equipment", "Other effects"]);
+  assert.deepEqual(sections.map(section => section.rows.length), [1, 1, 1, 1]);
+  assert.equal(sections[0].rows[0].endAction.label, "Stand up");
+  assert.equal(sections[2].rows[0].canEnd, false);
+  prone.disabled = true;
+  assert.equal(f.render().statusSections.some(section => section.label === "Conditions"), false);
+  f.actor.effects.length = 0;
+  assert.deepEqual(f.render().statusSections, []);
+});
