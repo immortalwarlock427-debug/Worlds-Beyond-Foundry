@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## Verification on 0.77.0
+
+WB-006 regression coverage now checks that Equipment displays the correct armor after a form switch, manual stow, Base restoration and form re-entry.
+
 ## Archive entry (0.77.0)
 
 Notes groups Particulars beside a wider Chronicle. Backstory and Notes have tall, vertically resizable writing areas. Narrow sheets stack the panels.

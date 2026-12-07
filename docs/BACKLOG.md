@@ -4,7 +4,7 @@ Tasks are ordered by dependency and campaign impact. Paths in the task descripti
 
 ### Notes folio review
 
-The owner reports worn armor artwork works. Review the [Notes text and permissions checks](CHARACTER-SHEET-AUDIT.md#notes-folio) on the development build.
+The owner reports the Notes folio works. Saved-actor persistence and observer access remain on the [Notes checklist](CHARACTER-SHEET-AUDIT.md#notes-folio). The next live assignment is WB-006.
 
 ### Status register review
 

@@ -1,5 +1,9 @@
 # Testing Worlds Beyond
 
+## WB-006 form armor, 0.77.0
+
+The form-loadout regression exercises ability activation and return to Base with embedded Item doubles. It compares equipped slot IDs and artwork after each transition, including a manual helmet stow and a second activation. On December 7, 2026, Node v24.21.0 passed all 36 tests in `node --test tests/form-loadouts.test.mjs tests/paper-doll.test.mjs` and all 785 in `node --test`.
+
 ## Notes folio, 0.77.0
 
 All 784 Node tests passed. The character-context regression checks membership and order in both panels, preserves literal multiline text and verifies the source actor data stays untouched during preparation.

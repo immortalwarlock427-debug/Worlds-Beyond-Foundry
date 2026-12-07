@@ -114,6 +114,8 @@ Enable **Tokens block movement** in the disposable development world. Give A a f
 - **Unlinked.** Activate the form from an unlinked copy's token sheet in open space. Check size, portrait and resource on that copy, then reload and choose Base. The sidebar actor and its linked copies should keep their previous values.
 - **Linked token placed during the form.** In the development world, activate the 2×2 form on A, then drag A from the Actors sidebar into an open space on the same scene. Confirm the new token is linked and has the form art and size. Have the GM view another disposable scene and choose Base on A's sidebar sheet there. Return to the first scene and refresh both clients. Record the new token's size and art alongside the original's. Expect the new copy to use the 1×1 base prototype art. A fixture retained the 2×2 form art on this copy. Repeat with the GM staying on the first scene as a control.
 
+- **Worn armor across forms.** Give Base a light vest and save a form preset with heavy chest armor and a medium helmet. Enter the form, stow its helmet, then choose Base. Compare the restored vest and empty head slot on the GM and owning player sheets. Reopen the sheets and enter the form again. Both should show the heavy chest piece and an empty head slot.
+
 ## Status register
 
 - [ ] In the development world, open Status on an owning player and GM client. On a disposable character apply Prone and Frightened, link Frightened to a source, and check the source name on both clients.
