@@ -90,7 +90,7 @@
 .worlds-beyond.wb-character-sheet .wb-folio-toolbar button { width: 36px; height: 32px; min-height: 32px; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; color: var(--wb-accent); font-size: 12px; }
 .worlds-beyond.wb-character-sheet .wb-folio-toolbar button:hover { color: var(--wb-accent-strong); }
 .worlds-beyond.wb-character-sheet .wb-folio-frame { position: relative; width: 150%; margin: -4% -25% -2%; aspect-ratio: 1; isolation: isolate; }
-.worlds-beyond.wb-character-sheet .wb-folio-art { position: absolute; left: 27.8%; top: 9.6%; width: 45.1%; height: 74.2%; z-index: 0; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 50% 50% 0 0 / 30.4% 30.4% 0 0; background: radial-gradient(ellipse at 50% 35%, #3A2660, #1A1030); box-shadow: none; opacity: 1; }
+.worlds-beyond.wb-character-sheet .wb-folio-art { position: absolute; left: 23.1%; top: 10.1%; width: 52.2%; height: 71.2%; z-index: 0; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 50% 50% 0 0 / 32% 32% 0 0; background: radial-gradient(ellipse at 50% 35%, #3A2660, #1A1030); box-shadow: none; opacity: 1; }
 .worlds-beyond.wb-character-sheet .wb-folio-art img { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; object-position: 50% var(--wb-portrait-y, 35%); }
 .worlds-beyond.wb-character-sheet .wb-folio-ring { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; pointer-events: none; }
 .worlds-beyond.wb-character-sheet .wb-folio-legend { position: relative; z-index: 2; display: flex; gap: 12px; margin: 2px 0 0; padding: 0; list-style: none; color: var(--wb-faint); font: 11px var(--wb-font-body); }
@@ -211,4 +211,24 @@
   .worlds-beyond.wb-character-sheet .wb-favorite-grid { grid-template-columns: minmax(0, 1fr); }
   .worlds-beyond.wb-character-sheet .wb-overview-footer { flex-wrap: wrap; }
   .worlds-beyond.wb-character-sheet .wb-overview-status { flex-basis: 100%; }
+}
+
+/* Cut the inner corners where the two panels of each column meet so the ring shows through, as on the v9 sheet. */
+.worlds-beyond.wb-character-sheet .wb-folio-attributes { --wb-cut-x: 30px; --wb-cut-y: 70px; }
+.worlds-beyond.wb-character-sheet .wb-archetype { position: relative; }
+.worlds-beyond.wb-character-sheet .wb-archetype::after { content: ""; position: absolute; width: var(--wb-cut-x); height: var(--wb-cut-y); pointer-events: none; }
+.worlds-beyond.wb-character-sheet .is-left .wb-archetype:first-child { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--wb-cut-y)), calc(100% - var(--wb-cut-x)) 100%, 0 100%); }
+.worlds-beyond.wb-character-sheet .is-left .wb-archetype:first-child::after { right: 0; bottom: 0; background: linear-gradient(to bottom right, transparent calc(50% - 1px), var(--wb-line) calc(50% - 1px) calc(50% + 0.5px), transparent calc(50% + 0.5px)); }
+.worlds-beyond.wb-character-sheet .is-left .wb-archetype:last-child { clip-path: polygon(0 0, calc(100% - var(--wb-cut-x)) 0, 100% var(--wb-cut-y), 100% 100%, 0 100%); }
+.worlds-beyond.wb-character-sheet .is-left .wb-archetype:last-child::after { right: 0; top: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), var(--wb-line) calc(50% - 1px) calc(50% + 0.5px), transparent calc(50% + 0.5px)); }
+.worlds-beyond.wb-character-sheet .is-right .wb-archetype:first-child { clip-path: polygon(0 0, 100% 0, 100% 100%, var(--wb-cut-x) 100%, 0 calc(100% - var(--wb-cut-y))); }
+.worlds-beyond.wb-character-sheet .is-right .wb-archetype:first-child::after { left: 0; bottom: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), var(--wb-line) calc(50% - 1px) calc(50% + 0.5px), transparent calc(50% + 0.5px)); }
+.worlds-beyond.wb-character-sheet .is-right .wb-archetype:last-child { clip-path: polygon(var(--wb-cut-x) 0, 100% 0, 100% 100%, 0 100%, 0 var(--wb-cut-y)); }
+.worlds-beyond.wb-character-sheet .is-right .wb-archetype:last-child::after { left: 0; top: 0; background: linear-gradient(to bottom right, transparent calc(50% - 1px), var(--wb-line) calc(50% - 1px) calc(50% + 0.5px), transparent calc(50% + 0.5px)); }
+/* Keep the 21/28 markers clear of the cut corner. */
+.worlds-beyond.wb-character-sheet .is-left .wb-folio-stat { padding-right: 22px; }
+.worlds-beyond.wb-character-sheet .is-right .wb-folio-stat { padding-left: 22px; }
+@container (max-width: 760px) {
+  .worlds-beyond.wb-character-sheet .wb-archetype { clip-path: none !important; }
+  .worlds-beyond.wb-character-sheet .wb-archetype::after { display: none; }
 }
