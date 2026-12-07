@@ -395,6 +395,19 @@ export function abilitiesContext({ actor, system, effects, activeForm, showAllFo
   };
 }
 
+// Filters operate on the already form-filtered rows, including legacy saved abilities.
+export function abilityCardView(groups, milestones, requested = "All") {
+  const labels = groups.map(group => group.label);
+  if (milestones.length) labels.push("Milestones");
+  const selected = labels.includes(requested) ? requested : "All";
+  return {
+    selected,
+    filters: labels.length ? ["All", ...labels].map(label => ({ label, active: label === selected })) : [],
+    groups: selected === "All" ? groups : groups.filter(group => group.label === selected),
+    milestones: selected === "All" || selected === "Milestones" ? milestones : []
+  };
+}
+
 export function statusContext({ effects }) {
   return { activeStatuses: effects.statuses, hasForms: effects.hasForms, hasActiveForm: effects.hasActiveForm };
 }

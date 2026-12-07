@@ -48,6 +48,7 @@ export function abilityRecord(item, character) {
     .filter(Boolean)
     .join(" · ");
   const parts = [];
+  if (system.kind === "reaction") parts.push("1 reaction in combat");
   if (ap !== null) parts.push(`${wholeNumber(ap)} AP`);
   if (cost !== null && system.resourceId)
     parts.push(`${wholeNumber(cost)}${system.resourceUnit === "percent" ? "%" : ""} ${resource.label}`);

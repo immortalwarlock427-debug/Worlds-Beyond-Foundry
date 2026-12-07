@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 // Importing the presenters requires no Foundry runtime or app/document stubs.
-import { prepareCharacterSheetContext } from "../module/character-context.mjs";
+import { abilityCardView, prepareCharacterSheetContext } from "../module/character-context.mjs";
 import { detailsLedger, sectionForField } from "../module/details-ledger.mjs";
 import { STATS, statModifier } from "../module/stats.mjs";
 const resource = "resource00000001";
@@ -243,4 +243,21 @@ test("Character shortcuts route to the ledger section that owns each field", () 
     ["system.overrides.armorRating", "defenses"]
   ])
     assert.equal(sectionForField(field), section);
+});
+
+test("ability filters share the visible rows, isolate milestones and recover when the selected group disappears", () => {
+  const f = fixture();
+  f.ability("Ward", "active");
+  f.ability("Moon", "form");
+  const groups = f.render().abilityGroups;
+  const milestones = [{ id: "titans-might" }];
+  const all = abilityCardView(groups, milestones);
+  assert.deepEqual(all.filters.map(filter => filter.label), ["All", "Active", "Forms", "Milestones"]);
+  assert.deepEqual(all.groups, groups);
+  assert.deepEqual(abilityCardView(groups, milestones, "Forms").groups[0].rows.map(row => row.name), ["Moon"]);
+  assert.deepEqual(abilityCardView(groups, milestones, "Forms").milestones, []);
+  assert.deepEqual(abilityCardView(groups, milestones, "Milestones").groups, []);
+  assert.deepEqual(abilityCardView(groups, milestones, "Milestones").milestones, milestones);
+  assert.equal(abilityCardView(groups, [], "Milestones").selected, "All");
+  assert.deepEqual(abilityCardView([], []).filters, []);
 });

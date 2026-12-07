@@ -114,6 +114,12 @@ Enable **Tokens block movement** in the disposable development world. Give A a f
 - **Unlinked.** Activate the form from an unlinked copy's token sheet in open space. Check size, portrait and resource on that copy, then reload and choose Base. The sidebar actor and its linked copies should keep their previous values.
 - **Linked token placed during the form.** In the development world, activate the 2×2 form on A, then drag A from the Actors sidebar into an open space on the same scene. Confirm the new token is linked and has the form art and size. Have the GM view another disposable scene and choose Base on A's sidebar sheet there. Return to the first scene and refresh both clients. Record the new token's size and art alongside the original's. Expect the new copy to use the 1×1 base prototype art. A fixture retained the 2×2 form art on this copy. Repeat with the GM staying on the first scene as a control.
 
+## Ability cards
+
+- [ ] On a disposable character, filter to an active ability, open its Details and use it during test combat. Verify AP, any configured resource, and uses on both the GM and owning player sheets. Reload and compare balances. End a sustained ability.
+- [ ] Switch to a form and back to Base. Verify form-specific abilities, the option to show abilities from other forms, visible pools, and the saved form loadout. Check an unlocked milestone and its manual uses tracker.
+- [ ] As an observer, browse the card filters and rule references. Confirm that spending, creating and deleting remain disabled.
+
 ## Equipment folio
 
 - [ ] As an owning player in the development world, open Equipment on a disposable character at the usual window width. Equip and remove a carried armor piece. Check the labeled slot, corresponding diagram marker and Armor Rating on both the player and GM sheets.
