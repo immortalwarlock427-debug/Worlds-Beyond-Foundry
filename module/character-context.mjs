@@ -129,7 +129,7 @@ export function characterContext({ actor, system, effects, activeForm, appearanc
       meter: overviewFill(health),
       overflow: health.value > health.max,
       sources: [
-        health.maxOverride != null ? `Maximum override: ${health.maxOverride}` : "VIT × level",
+        health.maxOverride != null ? `Maximum override: ${health.maxOverride}` : "Max Health: VIT × level",
         health.maxOverride == null &&
         system.core?.automatic?.healthMax < (system.stats.vit.effective ?? system.stats.vit.value) * system.level
           ? "Exhaustion: half maximum (rounded down)"
@@ -151,7 +151,7 @@ export function characterContext({ actor, system, effects, activeForm, appearanc
         sources:
           system.ap.maxOverride != null
             ? `Maximum override: ${system.ap.maxOverride}`
-            : `15 AP + 2 per 5 levels${system.core?.apMax < 15 + 2 * Math.floor(system.level / 5) ? ` · Exhaustion −${exhaustionEffects(system.exhaustion).apReduction}` : ""}`,
+            : `Max AP: 15, +2 every 5 levels${system.core?.apMax < 15 + 2 * Math.floor(system.level / 5) ? ` · Exhaustion −${exhaustionEffects(system.exhaustion).apReduction}` : ""}`,
         command: system.command?.value ?? 0
       },
       {
@@ -162,7 +162,7 @@ export function characterContext({ actor, system, effects, activeForm, appearanc
         field: "system.reactions.value",
         icon: "shield-halved",
         sources: [
-          system.reactions.maxOverride != null ? `Maximum override: ${system.reactions.maxOverride}` : "1 reaction + AGL milestones",
+          system.reactions.maxOverride != null ? `Maximum override: ${system.reactions.maxOverride}` : "1, +1 at AGL 21 and +1 at AGL 28",
           statSources("agl")
         ]
           .filter(Boolean)
@@ -176,7 +176,7 @@ export function characterContext({ actor, system, effects, activeForm, appearanc
         field: "system.wonder.value",
         icon: "sparkles",
         sources: [
-          system.wonder.maxOverride != null ? `Maximum override: ${system.wonder.maxOverride}` : "Nonnegative FTH modifier",
+          system.wonder.maxOverride != null ? `Maximum override: ${system.wonder.maxOverride}` : "Equal to your FTH mod",
           statSources("fth")
         ]
           .filter(Boolean)

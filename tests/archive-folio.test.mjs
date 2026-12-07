@@ -98,3 +98,20 @@ test("use marks draw one mark per use and fall back to none for large pools", ()
   assert.deepEqual(useMarks(5, 30), []);
   assert.deepEqual(useMarks(0, 0), []);
 });
+
+test("stat hovers explain how the modifier is worked out", () => {
+  const { left, right } = archetypeGroups([
+    { key: "str", sources: "Ring +2" },
+    { key: "vit" },
+    { key: "dex" },
+    { key: "agl" },
+    { key: "int" },
+    { key: "wis" },
+    { key: "cha" },
+    { key: "fth" }
+  ]);
+  assert.equal(left[0].stats[0].tooltip, "Mod: (score − 12) ÷ 2, rounded down · Ring +2 · Click to roll");
+  assert.equal(left[1].stats[0].tooltip, "Mod: (score − 12) ÷ 2, rounded down · Click to roll");
+  assert.match(left[0].stats[1].tooltip, /^Mod: 9–11 −1 · 12 \+0 · 13–15 \+1/);
+  assert.match(right[1].stats[1].tooltip, /19–21 \+3, and so on · Click to roll$/);
+});
