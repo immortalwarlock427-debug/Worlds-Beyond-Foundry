@@ -10,6 +10,12 @@ These project decisions come from the owner’s supplied [instructions](../AGENT
 | Worlds Beyond is the base framework. Weavecasting is moving onto its AP framework. | The final amendment resolves the earlier AP-mapping dependency. Integration follows core stability. Reuse component definitions, allow project-specific values, and defer rules profiles until a concrete difference warrants one. |
 | Development is scoped and reviewable. | The plan caps concurrent implementation tasks at two and the owner review queue at three. Bounded batches may contain up to three related ready tasks. |
 
+## Character sheet look — December 6, 2026
+
+The owner chose the purple of the v9 Archive character sheet over the website's navy and brass. Each page is mocked up before it is built. For the Character page the owner chose the Night Folio mockup: four archetype panels (Tank, Elusive, Tactician, Leader) around the arched portrait. The Turn Ledger mockup is the fallback if the page holds too much.
+
+Score colors: untouched scores are cream (`#F3EBDD`), gear or effect adjustments teal (`#5FD0C0`), direct edits apricot (`#F2B583`), and edited scores that gear also adjusts rose (`#F08FB6`). Lit 21 and 28 milestone markers are purple (`#8F6FD0`).
+
 ## Player movement outside a combatant's turn
 
 On November 25, 2026 the owner requested a confirmation when players move out of turn. Cancel is the default. Move anyway permits exceptional movement under the existing off-turn AP rule.

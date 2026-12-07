@@ -4,7 +4,7 @@ For Claude, Codex and other assistants. This repository is the Worlds Beyond hom
 
 The Worlds Beyond website (`immortalwarlock427-debug/Worlds-Beyond`) is a separate project. Its rules code (for example `js/combat-core.js`) can be ported here, but don't edit that repository from this one.
 
-Before changing sheet presentation or interaction, consult the website's current UI source to match its behavior and palette. Show one stat score: effective at rest, base while editing. Earned level-up stat points are part of that base and keep its normal color. Gear/effect adjustments use teal, direct edits gold, and a manually edited score with a gear/effect adjustment purple. Notion remains the rules authority.
+Before changing sheet presentation or interaction, consult the v9 Archive character sheet and the approved page mockups for layout and palette. The former website's UI source remains a reference for behavior. Show one stat score: effective at rest, base while editing. Earned level-up stat points are part of that base and keep its normal color. Gear/effect adjustments use teal, direct edits apricot, and a manually edited score with a gear/effect adjustment rose. Lit 21 and 28 milestone markers are purple. Notion remains the rules authority.
 
 - **Trust-based character sheet:** players may customize and correct values. Don't add anti-cheat or unsolicited gameplay restrictions.
 - **Automate by default, allow opting out:** when a rule can be automated, apply the correct value by default so play feels like a video game (for example, heavy armor makes each square cost 10 ft of movement). Give every automation a way to switch it off or override it, such as a world setting, a per-action checkbox or a sheet override, so the GM can still make loose rulings when something comes up.
@@ -32,7 +32,7 @@ Before changing sheet presentation or interaction, consult the website's current
 - No build step. Foundry loads the files in this repository as they are.
 - Rules math lives in Foundry-free modules (like `module/stats.mjs`) so it can be tested with `node --test`. Sheets and Foundry hooks import from them and don't repeat the math.
 - Scope all CSS under `.worlds-beyond` so it can't restyle Foundry's own windows or other systems.
-- Match the Worlds Beyond website's dark theme: navy backgrounds, brass accents, Marcellus SC and Alegreya Sans.
+- Match the v9 Archive sheet in deep violet: violet backgrounds, lavender accents, Marcellus SC and Alegreya Sans.
 
 ## Testing
 

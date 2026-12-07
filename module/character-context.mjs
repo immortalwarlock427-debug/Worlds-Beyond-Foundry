@@ -17,6 +17,7 @@ import { hitDicePool } from "./rest-core.mjs";
 import { normalizeResistances } from "./resistances.mjs";
 import { DOLL_SLOTS, HAND_SLOTS, handAssignment, slotItems } from "./paper-doll.mjs";
 import { itemIcon } from "./item-icons.mjs";
+import { apTrack, archetypeGroups, exhaustionTrack, useMarks } from "./archive-folio.mjs";
 
 export const CHARACTER_DETAILS = [
   { key: "class", label: "Class", placeholder: "Class or path" },
@@ -202,7 +203,14 @@ export function characterContext({ actor, system, effects, activeForm, appearanc
       .slice(0, 3)
       .map(row => row.name)
       .join(" · "),
-    overviewStatusCount: effects.statuses.length
+    overviewStatusCount: effects.statuses.length,
+    folio: {
+      groups: archetypeGroups(wholeDisplay(rows)),
+      ap: apTrack(apTotal(system), system.ap.max),
+      exhaustion: exhaustionTrack(system.exhaustion),
+      reactionMarks: useMarks(system.reactions.value, system.reactions.max),
+      wonderMarks: useMarks(system.wonder.value, system.wonder.max)
+    }
   };
 }
 
