@@ -141,6 +141,10 @@ The owner chose the v9 Archive purple and the Night Folio mockup for the Charact
 
 On owner request: the v9-style frame overlap, class resources beside Health with Exhaustion moved to the small cards, and short hover reminders (stat modifier formulas; AP "Max AP: 15, +2 every 5 levels"; Wonder "Equal to your FTH mod"; Reactions "1, +1 at AGL 21 and +1 at AGL 28"). `node --test` passed 774/774. Installed for review with the originals backed up to `Data\worlds-beyond-backups\0.71.0-before-character-polish`. In the development world the page rendered without console errors at 900 px. The resource card was previewed with an unsaved local Ki pool. Font replacement awaits the owner's choice.
 
+## v9 fonts — December 6, 2026
+
+With the owner's approval, Claude downloaded Lora (v37) and Source Sans 3 (v20) from Google Fonts in the development world's browser and copied them into `fonts/`. Each family ships as its unmodified `latin` and `latin-ext` WOFF2 files, normal and italic, with their OFL license texts from the google/fonts repository. The `@font-face` rules declare Google's `unicode-range` for each file. Marcellus SC, Alegreya Sans and Alegreya Sans SC were removed along with their licenses, and `.wb-eyebrow` labels are uppercase to keep their small-caps look.
+
 ## Next assignment
 
 Run the [WB-006 form and resource checks](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides) after restarting Foundry and refreshing both clients. The remaining [WB-005 movement checks](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks) can be run in the development world. The installed review build includes the elevation and long-rest changes. Parry has an owner-reported live success under the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene); Dodge, Block and the two-encounter Parry case remain. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.

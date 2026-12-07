@@ -6,7 +6,7 @@
   --wb-brass: #C9B2F2; --wb-accent: #C9B2F2; --wb-accent-strong: #E3D6FF; --wb-violet: #8F6FD0;
   --wb-rule: #3B2A5C; --wb-track: #2C2045; --wb-blood: #E46B86;
   --wb-cyan: #B79CF0; --wb-rose: #D46A9D;
-  --wb-font-display: "Marcellus SC", "Palatino Linotype", Georgia, serif;
+  --wb-font-display: "Lora", "Palatino Linotype", Georgia, serif;
   border-color: #4D3A73; border-radius: 10px;
 }
 .worlds-beyond.wb-character-sheet .window-content { background: var(--wb-sheet); }

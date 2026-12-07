@@ -16,6 +16,8 @@ The owner chose the purple of the v9 Archive character sheet over the website's 
 
 Score colors: untouched scores are cream (`#F3EBDD`), gear or effect adjustments teal (`#5FD0C0`), direct edits apricot (`#F2B583`), and edited scores that gear also adjusts rose (`#F08FB6`). Lit 21 and 28 milestone markers are purple (`#8F6FD0`).
 
+Fonts: the owner approved switching to the v9 fonts, Lora and Source Sans 3, downloaded from Google Fonts. They replace Marcellus SC and Alegreya Sans, whose numerals read as letters (10 looked like IO).
+
 ## Player movement outside a combatant's turn
 
 On November 25, 2026 the owner requested a confirmation when players move out of turn. Cancel is the default. Move anyway permits exceptional movement under the existing off-turn AP rule.
