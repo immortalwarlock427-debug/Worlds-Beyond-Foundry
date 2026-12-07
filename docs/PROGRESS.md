@@ -173,6 +173,10 @@ Platinum and gold occupy the first row, with silver and copper below. The gold t
 
 The owner selected layout C for the Abilities tab. Category filters and the resource strip reflect each character’s visible abilities and pools. The full suite covers filter fallback, saved effects, form visibility and milestone actions. In a Foundry 14.365 GM session in the development world, a local unsaved sample character showed seven cards with six filters, including a legacy form. The selected filter survived a rerender. Descriptions, costs and the milestone tracker rendered at desktop and narrow widths. The [desktop audit](CHARACTER-SHEET-AUDIT.md#ability-cards) lists remaining player and GM checks.
 
+## Status register — December 7, 2026
+
+The owner selected Status design A. The sheet groups existing active sources and keeps the source link, condition actions, manual End, and equipment editor on their original handlers. The full Node suite passed 782 tests. The register regression covers mixed sources, coalesced equipment bonuses, disappearing sections, and the empty state. Player and GM checks are in the [Status register audit](CHARACTER-SHEET-AUDIT.md#status-register).
+
 ## Next assignment
 
 Run the [WB-006 form and resource checks](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides) after restarting Foundry and refreshing both clients. The remaining [WB-005 movement checks](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks) can be run in the development world. The installed review build includes the elevation and long-rest changes. Parry has an owner-reported live success under the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene); Dodge, Block and the two-encounter Parry case remain. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.

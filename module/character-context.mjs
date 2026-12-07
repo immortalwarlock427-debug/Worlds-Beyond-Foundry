@@ -408,8 +408,20 @@ export function abilityCardView(groups, milestones, requested = "All") {
   };
 }
 
+const STATUS_SECTIONS = [
+  { label: "Conditions", kinds: ["Condition"] },
+  { label: "Abilities & consumables", kinds: ["Ability", "Form", "Consumable"] },
+  { label: "Equipment", kinds: ["Equipment"] },
+  { label: "Other effects", kinds: ["Effect"] }
+];
+
 export function statusContext({ effects }) {
-  return { activeStatuses: effects.statuses, hasForms: effects.hasForms, hasActiveForm: effects.hasActiveForm };
+  const activeStatuses = effects.statuses;
+  const statusSections = STATUS_SECTIONS.map(({ label, kinds }) => ({
+    label,
+    rows: activeStatuses.filter(row => kinds.includes(row.kind))
+  })).filter(section => section.rows.length);
+  return { activeStatuses, statusSections, hasForms: effects.hasForms, hasActiveForm: effects.hasActiveForm };
 }
 
 export function notesContext({ source, isGM }) {

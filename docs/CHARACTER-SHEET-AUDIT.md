@@ -114,6 +114,12 @@ Enable **Tokens block movement** in the disposable development world. Give A a f
 - **Unlinked.** Activate the form from an unlinked copy's token sheet in open space. Check size, portrait and resource on that copy, then reload and choose Base. The sidebar actor and its linked copies should keep their previous values.
 - **Linked token placed during the form.** In the development world, activate the 2×2 form on A, then drag A from the Actors sidebar into an open space on the same scene. Confirm the new token is linked and has the form art and size. Have the GM view another disposable scene and choose Base on A's sidebar sheet there. Return to the first scene and refresh both clients. Record the new token's size and art alongside the original's. Expect the new copy to use the 1×1 base prototype art. A fixture retained the 2×2 form art on this copy. Repeat with the GM staying on the first scene as a control.
 
+## Status register
+
+- [ ] In the development world, open Status on an owning player and GM client. On a disposable character apply Prone and Frightened, link Frightened to a source, and check the source name on both clients.
+- [ ] Use Stand up in test combat and verify its AP cost, removal of Prone and updated count. End the last condition and confirm its section disappears while the other sources remain.
+- [ ] Check a timed ability or consumable and an equipped bonus together. Open the equipment source and confirm the row has no End button. As an observer, verify that condition and End controls are disabled.
+
 ## Ability cards
 
 - [ ] On a disposable character, filter to an active ability, open its Details and use it during test combat. Verify AP, any configured resource, and uses on both the GM and owning player sheets. Reload and compare balances. End a sustained ability.
