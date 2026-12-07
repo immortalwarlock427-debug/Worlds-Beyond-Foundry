@@ -58,7 +58,7 @@
 .worlds-beyond .wb-ledger-rest button:first-child { grid-column: 1 / -1; }
 .worlds-beyond .wb-ledger-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
 .worlds-beyond .wb-ledger-heading h2 { border: 0; margin: 4px 0 0; font: 25px/1.2 var(--wb-font-display); color: var(--wb-ink); }
-.worlds-beyond.wb-character-sheet .wb-ledger .wb-stat-tools > button,
+.worlds-beyond.wb-character-sheet .wb-ledger .wb-ledger-heading .wb-stat-tools > button,
 .worlds-beyond .wb-ledger-rest button,
 .worlds-beyond .wb-ledger-pane footer button {
   min-height: 32px; height: auto; width: auto; margin: 0; padding: 4px 9px;
@@ -86,7 +86,7 @@
 .worlds-beyond .wb-ledger .wb-core-color-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
 .worlds-beyond .wb-ledger .wb-resources .wb-override-label,
 .worlds-beyond .wb-ledger .wb-core .wb-override-label { margin-top: 8px; }
-@container (max-width: 820px) {
+@container (max-width: 740px) {
   .worlds-beyond.wb-character-sheet .wb-ledger.active { display: flex; flex-direction: column; overflow-y: auto; }
   .worlds-beyond .wb-ledger-rail, .worlds-beyond .wb-ledger-pane { flex: none; overflow: visible; padding: 12px; }
   .worlds-beyond .wb-ledger-rail { border-right: 0; border-bottom: 1px solid var(--wb-line); }
