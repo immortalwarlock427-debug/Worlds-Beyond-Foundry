@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## Silver and copper (0.73.1)
+
+Equipment tracks silver and copper separately and includes both in the gold total. Existing characters retain their gold and platinum.
+
 ## Equipment folio (0.73.0)
 
 The Equipment tab uses the v9 figure with ten labeled worn slots, an Armor Rating summary, and side-by-side hand controls. The inventory groups carrying capacity, backpack, currency and native item actions beneath the diagram.

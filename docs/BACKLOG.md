@@ -4,7 +4,7 @@ Tasks are ordered by dependency and campaign impact. Paths in the task descripti
 
 ### Equipment folio review
 
-Layout A is implemented for owner review. Run the [Equipment folio checks](CHARACTER-SHEET-AUDIT.md#equipment-folio) on a disposable actor in the development world.
+Layout A and four-denomination currency are implemented for owner review. Run the [Equipment folio checks](CHARACTER-SHEET-AUDIT.md#equipment-folio) on a disposable actor in the development world.
 
 ### WB-001 — Establish the source baseline
 
