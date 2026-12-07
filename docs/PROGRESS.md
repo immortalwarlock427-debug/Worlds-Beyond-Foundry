@@ -128,6 +128,15 @@ Claude audited the installed package at `%LOCALAPPDATA%\FoundryVTT\Data\systems\
 - **Version:** with the owner's approval, `system.json` moved from 0.69.0 to 0.70.0 to cover the changes installed since 0.69.0. The installed copy was updated first; its previous `system.json`, `CHANGELOG.md`, `PROGRESS.md` and `BACKLOG.md` were backed up to `Data\worlds-beyond-backups\0.69.0-before-0.70.0`.
 - **Foundry:** stable build 14.371 is available. The project still targets and has only been tested on 14.365.
 
+## Archive Folio character page — December 6, 2026
+
+The owner chose the v9 Archive purple and the Night Folio mockup for the Character page. Branch `claude/character-page-v9` rebuilds that page and recolors the shared sheet styles. The data model is unchanged. Every existing control keeps its action and field.
+
+- **New:** `module/archive-folio.mjs` builds the archetype groups, the AP track (pips to 23 with Lv 5/10/15/20 marks, Command AP shown above the maximum) and the Exhaustion track. Eight tests in `tests/archive-folio.test.mjs` cover it. Artwork from the v9 sheet (frame, logo, archetype and stat icons) is recolored for the dark background and stored as WebP under `icons/`.
+- **Fonts:** the sheet keeps Marcellus SC and Alegreya Sans. The Lora and Source Sans 3 files inside the v9 HTML are Latin-1 subsets without the em dash or minus sign. Source Sans also carries a Reserved Font Name, so a subset can't ship under that name.
+- **Automated:** `node --test` passed 773/773 on Node 22 in Claude's workspace.
+- **Installed for review:** the changed files were installed into the development world on December 6. The originals are backed up to `Data\worlds-beyond-backups\0.70.0-before-character-folio`. In a GM session at 900 px and 640 px wide, every character tab rendered without console errors. The Health, AP, Exhaustion, Reactions and defense controls still open the matching Details field. The player view and a reload on a second client were not checked. The new version shows after Foundry restarts.
+
 ## Next assignment
 
 Run the [WB-006 form and resource checks](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides) after restarting Foundry and refreshing both clients. The remaining [WB-005 movement checks](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks) can be run in the development world. The installed review build includes the elevation and long-rest changes. Parry has an owner-reported live success under the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene); Dodge, Block and the two-encounter Parry case remain. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.

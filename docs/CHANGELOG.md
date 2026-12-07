@@ -1,5 +1,10 @@
 # Worlds Beyond project changelog
 
+## December 6, 2026 — Archive Folio character page (0.71.0)
+
+- The sheet uses the v9 Archive purple. The Character page groups the eight stats into Tank, Elusive, Tactician and Leader panels around an arched portrait frame. It adds an AP track with level markers and cost chips, an Exhaustion track and formula hints on the defenses.
+- Score colors: teal for gear, apricot for direct edits, rose for both. Lit 21 and 28 milestone markers are purple.
+
 ## December 6, 2026 — version 0.70.0
 
 - The system now reports 0.70.0. This covers the long-rest condition clearing, waypoint-elevation collision, off-turn confirmation and animated form placement changes, which were installed for review under 0.69.0.
