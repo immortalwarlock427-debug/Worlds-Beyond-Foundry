@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 // Importing the presenters requires no Foundry runtime or app/document stubs.
 import { prepareCharacterSheetContext } from "../module/character-context.mjs";
+import { detailsLedger, sectionForField } from "../module/details-ledger.mjs";
 import { STATS, statModifier } from "../module/stats.mjs";
 const resource = "resource00000001";
 const freeze = value => {
@@ -91,14 +92,14 @@ test("sheet presenters preserve earned bases, adjustments, reset scores and lite
   freeze(f.system);
   freeze(f.source);
   const view = f.render(),
-    str = view.groups[0].rows.find(row => row.key === "str");
+    str = view.folio.groups.left[0].stats.find(row => row.key === "str");
   assert.equal(str.baseValue, 21);
   assert.equal(str.value, 23);
   assert.equal(str.defaultValue, 20);
   assert.equal(str.manual, true);
   assert.equal(str.adjusted, true);
   assert.equal(str.pips[0].lit, true);
-  assert.match(view.groups[0].rows.find(row => row.key === "agl").sources, /Armor: −2/);
+  assert.match(view.folio.groups.left[1].stats.find(row => row.key === "agl").sources, /Armor: −2/);
   assert.equal(view.overviewClass, "Arcanist");
   assert.equal(view.characterDetails.find(row => row.key === "class").value, "  Arcanist  ");
   assert.equal(view.characterDetails.find(row => row.key === "notes").value, "First line\n120.4 <literal>");
@@ -189,4 +190,40 @@ test("zero overrides and blank identity remain intentional while equipment prese
   assert.equal(view.equipment[0].quantity, 1);
   assert.equal(equipment[0].quantity, 1.5);
   assert.equal(view.equipmentGroups[0].rows[0].id, "sword");
+});
+
+test("Details ledger summarizes stored overrides and keeps all eight stats in archetype order", () => {
+  const f = fixture();
+  f.system.overrides.armorRating = 0;
+  f.system.health.barColors = { start: "#ABC" };
+  const view = { ...f.render(), exhaustion: { level: 0 } };
+  const ledger = detailsLedger(view, "defenses");
+  assert.equal(ledger.sections.length, 8);
+  assert.equal(ledger.current.number, 4);
+  assert.equal(ledger.current.status, "1 value edited");
+  assert.equal(ledger.next.key, "exhaustion");
+  assert.equal(ledger.sections.find(s => s.key === "colors").status, "1 custom bar");
+  assert.deepEqual(
+    ledger.archetypes.map(g => g.stats.map(s => s.key)),
+    [
+      ["str", "vit"],
+      ["dex", "agl"],
+      ["int", "wis"],
+      ["cha", "fth"]
+    ]
+  );
+  assert.equal(detailsLedger(view, "missing").current.key, "attributes");
+  assert.equal(detailsLedger(view, "help").next, undefined);
+});
+
+test("Character shortcuts route to the ledger section that owns each field", () => {
+  for (const [field, section] of [
+    ["statScores.str", "attributes"],
+    ["healthCurrent", "vitals"],
+    ["system.reactions.value", "vitals"],
+    ["resourceValues.blood", "resources"],
+    ["system.exhaustion", "exhaustion"],
+    ["system.overrides.armorRating", "defenses"]
+  ])
+    assert.equal(sectionForField(field), section);
 });

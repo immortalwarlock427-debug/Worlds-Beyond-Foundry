@@ -210,19 +210,52 @@
         </div>
         <ol class="wb-folio-exhaustion-track" aria-hidden="true">{{#each folio.exhaustion}}<li class="{{#if lit}}is-lit{{/if}}">{{n}}</li>{{/each}}</ol>
       </div>
-      <div class="wb-folio-card wb-folio-pool" tabindex="0" data-tooltip="Hit dice left for short rests · refill on a long rest">
-        <span class="wb-folio-card-head"><img src="systems/worlds-beyond/icons/folio-hitdie.webp" alt=""><span class="wb-eyebrow">Hit die</span></span>
+      <button
+        type="button"
+        class="wb-folio-card wb-folio-pool"
+        data-action="shortRest"
+        data-tooltip="Choose hit dice to roll for healing"
+        {{#unless editable}}disabled{{/unless}}
+      >
+        <span class="wb-folio-card-head"><img src="systems/worlds-beyond/icons/folio-hitdie.webp" alt=""><span class="wb-eyebrow">Roll hit dice</span></span>
         <span class="wb-folio-number">{{#if system.core.hitDie}}{{system.core.hitDie}}{{else}}—{{/if}}</span>
         <small class="wb-folio-hint">{{hitDice.remaining}} / {{hitDice.max}} left</small>
-      </div>
+      </button>
     </section>
 
     <section class="wb-folio-defenses" aria-label="Defenses and movement">
-      <button type="button" class="wb-folio-card" data-action="overviewEdit" data-tooltip="{{overviewBreakdowns.armorRating}}"><span class="wb-folio-card-head"><img src="systems/worlds-beyond/icons/folio-armor.webp" alt=""><span class="wb-eyebrow">Armor Rating</span></span><strong class="wb-folio-number">{{system.core.armorRating}}</strong><small class="wb-folio-hint">VIT mod + armor</small></button>
-      <button type="button" class="wb-folio-card" data-action="overviewEdit" data-tooltip="{{overviewBreakdowns.evasion}}"><span class="wb-folio-card-head"><img src="systems/worlds-beyond/icons/folio-evasion.webp" alt=""><span class="wb-eyebrow">Natural Evasion</span></span><strong class="wb-folio-number">{{system.core.evasion}}</strong><small class="wb-folio-hint">12 + AGL mod + light armor</small></button>
-      <button type="button" class="wb-folio-card" data-action="overviewEdit" data-tooltip="{{overviewBreakdowns.movement}}"><span class="wb-folio-card-head"><img src="systems/worlds-beyond/icons/folio-movement.webp" alt=""><span class="wb-eyebrow">Move per AP</span></span><strong class="wb-folio-number">{{system.core.movement}} <small>ft</small></strong><small class="wb-folio-hint">5 ft × (1 + AGL mod)</small></button>
+      <button type="button" class="wb-folio-card" data-action="overviewEdit" data-field="system.overrides.armorRating" data-tooltip="{{overviewBreakdowns.armorRating}}"><span class="wb-folio-card-head"><img src="systems/worlds-beyond/icons/folio-armor.webp" alt=""><span class="wb-eyebrow">Armor Rating</span></span><strong class="wb-folio-number">{{system.core.armorRating}}</strong><small class="wb-folio-hint">VIT mod + armor</small></button>
+      <button type="button" class="wb-folio-card" data-action="overviewEdit" data-field="system.overrides.evasion" data-tooltip="{{overviewBreakdowns.evasion}}"><span class="wb-folio-card-head"><img src="systems/worlds-beyond/icons/folio-evasion.webp" alt=""><span class="wb-eyebrow">Natural Evasion</span></span><strong class="wb-folio-number">{{system.core.evasion}}</strong><small class="wb-folio-hint">12 + AGL mod + light armor</small></button>
+      <button type="button" class="wb-folio-card" data-action="overviewEdit" data-field="system.overrides.movement" data-tooltip="{{overviewBreakdowns.movement}}"><span class="wb-folio-card-head"><img src="systems/worlds-beyond/icons/folio-movement.webp" alt=""><span class="wb-eyebrow">Move per AP</span></span><strong class="wb-folio-number">{{system.core.movement}} <small>ft</small></strong><small class="wb-folio-hint">5 ft × (1 + AGL mod)</small></button>
       <div class="wb-folio-card" tabindex="0" data-tooltip="{{overviewBreakdowns.initiative}}"><span class="wb-folio-card-head"><img src="systems/worlds-beyond/icons/folio-initiative.webp" alt=""><span class="wb-eyebrow">Initiative</span></span><strong class="wb-folio-number">{{overviewInitiative}}</strong><small class="wb-folio-hint">1d20 + WIS mod</small></div>
     </section>
+
+  <section class="wb-defenses" aria-label="Defenses">
+    <h2 class="wb-section-title">Defenses <span>1 reaction</span></h2>
+    <div class="wb-defense-actions">
+      <button
+        type="button"
+        class="wb-block-action"
+        data-action="block"
+        data-tooltip="Reduce incoming damage"
+        {{#unless editable}}disabled{{/unless}}
+      >Block <small>{{block.formula}} {{block.strMod}}</small></button>
+      <button
+        type="button"
+        class="wb-dodge-action"
+        data-action="dodge"
+        data-tooltip="Avoid an attack or make an area save"
+        {{#unless editable}}disabled{{/unless}}
+      >Dodge <small>d20 {{dodgeMod}}</small></button>
+      <button
+        type="button"
+        class="wb-parry-action"
+        data-action="parry"
+        data-tooltip="DEX 21 · once per round"
+        {{#unless editable}}disabled{{/unless}}
+      >Parry <small>d20 {{parryMod}}</small></button>
+    </div>
+  </section>
 
     {{#if resistances.length}}<div class="wb-folio-card wb-folio-resists">
       <img src="systems/worlds-beyond/icons/folio-resist.webp" alt="">

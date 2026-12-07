@@ -26,7 +26,7 @@ The Character tab is now a play overview inspired by the user's circular-artwork
 
 The shared identity header shows Class and Race only when their Notes fields contain text. Form appears once the actor has a native or saved legacy form definition; it shows the named Base while untransformed and the active form otherwise. Separators appear only between visible labels. Clearing Race or deleting the last form removes its header label without deleting appearance settings. Hit die has its own padded caption row below the lowest stat medallion.
 
-The previous complete Character controls remain together under **Details**, with the same input names, stat editing behavior, settings, corrections, roll setup, defenses and help. No editor or saved field was removed. The original Equipment/Abilities/Status/Notes views remain separate. The sheet opens at 880 × 900, adapts at narrower widths and keeps navigation above a scrolling panel.
+The **Details** tab opens an indexed ledger. Choose one of eight sections in the rail. Attributes groups the eight stats by archetype. Each modifier rolls, each score edits its base, and the source line identifies adjustments. Vitals and defenses place overrides beside their values. Command and both rest actions sit below the index. Block, Dodge and Parry are on Character. No editor or saved field was removed. The original Equipment/Abilities/Status/Notes views remain separate. The sheet opens at 880 × 900, adapts at narrower widths and keeps navigation above a scrolling panel.
 
 The polish pass treats this as a connected celestial record: a dark void vortex behind the portrait, a gold spine linking resource fragments, convergence lines into the four numbered favorite seals, and utilities within that same foundation. Each stat places its 21/28 diamonds to the left/right of the number, with separate abbreviation and modifier rows. Native button layout is explicitly reset so labels and meters cannot collapse horizontally. Health uses a segmented rose meter; AP/reactions/Wonder use gold/cyan/amethyst meters with one segment per maximum point up to 24 (a continuous meter for larger/fractional maxima). Custom pools retain luminous cyan and overflow accents. The original native window title is visually quieter but remains present for identification and window controls.
 
@@ -48,7 +48,7 @@ An optional future texture has its own `.wb-vortex-texture` layer behind the por
 <a id="character-overview-quick-interactions"></a>
 ### Quick interactions
 
-- Click a circular stat to open the existing check/save dialog. Teal means adjusted, gold means manually edited and purple means both. Milestone diamonds remain visible; the toolbar opens the complete milestone reference. **Edit attributes** goes directly to Details and focuses the stat editor. Effective/base/reset behavior is unchanged.
+- Click a circular stat to open the existing check/save dialog. Teal means adjusted, apricot means manually edited and rose means both. Milestone diamonds remain visible; the toolbar opens the complete milestone reference. **Edit attributes** goes directly to Details and focuses the stat editor. Effective/base/reset behavior is unchanged.
 - Click Health, AP/reactions/Wonder or a resource card to open Details and focus its existing editor. The overview has no duplicate numeric inputs, so a form save cannot accidentally overwrite a different displayed copy. Owner edits use the original expenditure/whole-number handling. Observers can navigate to read-only details.
 - **Favorite abilities → Choose** assigns four slots. Empty slots can also open the chooser. Favorites store references to owned native Ability Items or saved legacy ability/form UUIDs. Names open their source; Use/End calls the same activation/payment handlers as the Abilities list. Passive records offer Open. Compact summaries use current costs; full summaries are available on hover. Deleted sources show a replaceable placeholder rather than selecting another similarly named ability.
 - Favorites remain shared across forms and are explicit shortcuts, even when a form's ability-list filter hides that definition. Changing favorites spends nothing and does not create/copy an ability. Newly loaded characters have four empty slots and no automatic preference writes.
@@ -84,7 +84,7 @@ The connected-fragment/favorite follow-up preserves all named form controls and 
 <a id="sheet-tabs-native-template-parts"></a>
 ### Native template parts
 
-CharacterSheet uses seven ApplicationV2 parts: `header` (identity and navigation), `character`, `details`, `equipment`, `abilities`, `status` and `notes`. Each tab owns its root scroll position with `scrollable: [""]`. Details preloads two static Handlebars partials for resources and values/help. All nine files are directly under `templates/` and below 12 KB after expanding attribute lists for readability; no build step is added.
+CharacterSheet uses seven ApplicationV2 parts: `header` (identity and navigation), `character`, `details`, `equipment`, `abilities`, `status` and `notes`. Each tab owns its root scroll position with `scrollable: [""]`. Details preloads eight section partials and renders the selected section. The rail and pane preserve their scroll positions on refresh.
 
 The existing `wb-body` layout class moves to Foundry's window-content container using `window.contentClasses`. A display-contents heading wrapper supplies the one root element required by native part rendering while keeping header/navigation geometry unchanged. All original tab classes, action attributes and field names remain. The former monolithic `character-sheet.hbs` is no longer loaded.
 
@@ -110,7 +110,7 @@ The character sheet now uses Foundry v14's native ApplicationV2 tabs:
 | Tab | Contents |
 | --- | --- |
 | Character | Circular portrait/stat overview, vitals/resources, defenses/movement/initiative and four favorite abilities |
-| Details | Original resource controls, long rest, core numbers, defenses, stats/milestones, Adjust values and rules help |
+| Details | Eight ledger sections, resource and defense corrections, stats/milestones, Command, rests and rules help |
 | Equipment | Inventory, backpack, equipment rows, Add item and equipment help |
 | Abilities | Ability records, forms, Use/End controls and Base form |
 | Status | Currently active ability/form/equipment/native status sources only; End or open the source |

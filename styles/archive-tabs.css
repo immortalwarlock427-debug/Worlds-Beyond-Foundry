@@ -1,3 +1,5 @@
+@import url("./details-ledger.css");
+
 /* The remaining ledger pages share the overview's Infinite Archive language.
    Scope stops at character tabs; document editors, chat and Foundry are untouched. */
 .worlds-beyond.wb-character-sheet [data-record-tab] {

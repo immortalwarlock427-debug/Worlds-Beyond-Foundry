@@ -1,75 +1,5 @@
-  <section class="wb-resources" aria-label="Resources">
-    {{#each resources as |resource|}}
-    <div class="wb-resource wb-resource-{{resource.key}}">
-      <label class="wb-resource-label">
-        <span class="wb-eyebrow">{{resource.label}}</span>
-        <span
-          class="wb-resource-values"
-          {{#if resource.sources}}data-tooltip="{{resource.sources}}"{{/if}}
-        >
-          <input
-            type="number"
-            name="{{resource.inputName}}"
-            value="{{resource.value}}"
-            step="1"
-            aria-label="Current {{resource.label}}"
-            {{#unless @root.editable}}disabled{{/unless}}
-          >
-          <span class="wb-resource-max" aria-label="Maximum {{resource.label}}">/ {{resource.max}}</span>
-        </span>
-        {{#if resource.command}}<small
-          class="wb-command-pool"
-          data-tooltip="Already included in the total above. Command AP spends first on your turn; the maximum shown is your normal AP cap."
-        >Includes {{resource.command}} Command AP{{#if resource.commandPending}} · your turn{{/if}}</small>{{/if}}
-      </label>
-    </div>
-    {{/each}}
-  </section>
-
-  <div class="wb-wonder-rest">
-    <p class="wb-hit-dice-count">Hit dice <strong>{{hitDice.remaining}} / {{hitDice.max}}</strong></p>
-    <button
-      type="button"
-      data-action="command"
-      data-tooltip="Spend 5 own AP to give an ally up to 5 Command AP"
-      {{#unless editable}}disabled{{/unless}}
-    >Command</button>
-    <button type="button" data-action="shortRest" {{#unless editable}}disabled{{/unless}}>Short rest</button>
-    <button type="button" data-action="longRest" data-tooltip="Recover resources and hit dice. Clear active conditions if enabled." {{#unless editable}}disabled{{/unless}}>Long rest</button>
-  </div>
-
-  <details class="wb-disclosure wb-core-bar-colors" data-sync="core-bar-colors"><summary>Core bar colors</summary>
-    <div class="wb-core-color-grid">{{#each resources}}<fieldset><legend>{{label}}</legend><div class="wb-bar-color-fields">
-      <label>Color (hex)<input
-        type="text"
-        name="system.{{key}}.barColors.start"
-        value="{{barColors.start}}"
-        placeholder="Theme default"
-        maxlength="7"
-        pattern="#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})"
-        title="Hex color such as #6FD6FF or #ABC. Clear for the default."
-        autocomplete="off"
-        spellcheck="false"
-        {{#unless @root.editable}}disabled{{/unless}}
-      ></label>
-      <label>Gradient end (optional)<input
-        type="text"
-        name="system.{{key}}.barColors.end"
-        value="{{barColors.end}}"
-        placeholder="Solid color"
-        maxlength="7"
-        pattern="#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})"
-        title="A second hex color blends left to right with the first."
-        autocomplete="off"
-        spellcheck="false"
-        {{#unless @root.editable}}disabled{{/unless}}
-      ></label>
-    </div></fieldset>{{/each}}</div>
-  </details>
-
   <section class="wb-extra-resources" aria-label="Magic and custom resources">
     <div class="wb-section-heading">
-      <h2 class="wb-section-title">Resources</h2>
       {{#if hasHiddenFormResources}}<button
         type="button"
         data-action="formView"
@@ -207,7 +137,7 @@
               type="number"
               name="{{path}}.maxOverride"
               value="{{maxOverride}}"
-              placeholder="Default {{automatic}}"
+              placeholder="Auto {{automatic}}"
               min="0"
               step="1"
               {{#unless @root.editable}}disabled{{/unless}}
@@ -223,7 +153,7 @@
               type="number"
               name="{{path}}.minOverride"
               value="{{minOverride}}"
-              placeholder="Default 0"
+              placeholder="Auto 0"
               step="1"
               {{#unless @root.editable}}disabled{{/unless}}
             ></label>

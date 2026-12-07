@@ -208,7 +208,7 @@ test("sheet shows effective stats and colors changes while editing only persiste
   sheet.isEditable = true;
   useSource(sheet.actor.system, { stats: source });
   const context = await sheet._prepareContext({});
-  const rows = context.groups.flatMap(group => group.rows);
+  const rows = context.ledger.archetypes.flatMap(group => group.stats);
   const agl = rows.find(row => row.key === "agl");
   assert.equal(agl.value, 9);
   assert.equal(agl.baseValue, 12);
@@ -256,7 +256,7 @@ test("earned points belong to the normal editable base; only gear/effects add th
     }
   };
   useSource(sheet.actor.system, source);
-  const rows = (await sheet._prepareContext({})).groups.flatMap(group => group.rows);
+  const rows = (await sheet._prepareContext({})).ledger.archetypes.flatMap(group => group.stats);
   for (const [key, base, adjusted, manual] of [
     ["str", 21, false, false],
     ["dex", 22, false, true],
@@ -573,7 +573,7 @@ test("read-only actor sheets keep milestone reference buttons usable without ena
       if (selector === ".wb-vortex-streams") return [];
       assert.equal(
         selector,
-        '[data-action="milestones"], [data-action="formView"], [data-action="overviewEdit"], .wb-sheet-tabs [data-action="tab"], [data-action="viewTab"], .wb-favorite-name'
+        '[data-action="milestones"], [data-action="formView"], [data-action="ledgerSection"], [data-action="overviewEdit"], .wb-sheet-tabs [data-action="tab"], [data-action="viewTab"], .wb-favorite-name'
       );
       return [reference];
     }
@@ -632,7 +632,7 @@ test("native tab context keeps the selected view across actor refreshes for owne
       assert.deepEqual(Object.keys(context.tabs), ["character", "details", "equipment", "abilities", "status", "notes"]);
       assert.equal(Object.values(context.tabs).filter(row => row.active).length, 1);
       assert.equal(context.tabs[tab].active, true);
-      assert.equal(context.groups[0].rows.find(row => row.key === "str").value, 21);
+      assert.equal(context.folio.groups.left[0].stats.find(row => row.key === "str").value, 21);
       assert.equal(source.stats.str.value, 12);
     }
   }

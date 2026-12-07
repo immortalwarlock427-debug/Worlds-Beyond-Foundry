@@ -19,6 +19,8 @@ import { DOLL_SLOTS, HAND_SLOTS, handAssignment, slotItems } from "./paper-doll.
 import { itemIcon } from "./item-icons.mjs";
 import { apTrack, archetypeGroups, exhaustionTrack, useMarks } from "./archive-folio.mjs";
 
+import { wonderPool } from "./rolls.mjs";
+
 export const CHARACTER_DETAILS = [
   { key: "class", label: "Class", placeholder: "Class or path" },
   { key: "race", label: "Race", placeholder: "Race or ancestry" },
@@ -37,11 +39,13 @@ function attributeRows({ system, source, statSources }) {
       increase = increases[def.key];
     const baseValue = stored.value + increase,
       value = stat.effective ?? stat.value;
+    const sources = statSources(def.key);
     return {
       ...def,
       value,
       baseValue,
-      sources: statSources(def.key),
+      sources,
+      ledgerSource: sources || (value !== baseValue ? `Adjustment ${formatModifier(value - baseValue)}` : ""),
       defaultValue: (stored.resetValue ?? (stored.manual ? 12 : stored.value)) + increase,
       adjusted: value !== baseValue,
       manual: !!stored.manual,
@@ -250,7 +254,11 @@ export function detailsContext(state) {
       },
       { key: "reactions", label: "Reactions", inputName: "system.reactions.value", ...system.reactions, sources: statSources("agl") },
       { key: "wonder", label: "Wonder", inputName: "system.wonder.value", ...system.wonder, sources: statSources("fth") }
-    ]).map(pool => ({ ...pool, ...barColorContext(pool) })),
+    ]).map(pool => ({
+      ...pool,
+      automatic: pool.key === "wonder" ? wonderPool(system.stats.fth.value).max : system.core.automatic[pool.key + "Max"],
+      ...barColorContext(pool)
+    })),
     defyFate: system.stats.fth.value >= 21,
     worn: wholeDisplay(system.equipment),
     block: system.block && { ...system.block, strMod: formatModifier(system.stats.str?.mod ?? 0) },
@@ -273,11 +281,7 @@ export function detailsContext(state) {
           .filter(Boolean)
           .join(" · ")
       })
-    ),
-    groups: wholeDisplay([
-      { title: "Physical", rows: rows.filter(row => row.group === "physical") },
-      { title: "Mental", rows: rows.filter(row => row.group === "mental") }
-    ])
+    )
   };
 }
 

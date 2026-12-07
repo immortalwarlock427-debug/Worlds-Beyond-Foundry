@@ -1,0 +1,26 @@
+    <div class="wb-core-color-grid">{{#each resources}}<fieldset><legend>{{label}}</legend><div class="wb-bar-color-fields">
+      <label>Color (hex)<input
+        type="text"
+        name="system.{{key}}.barColors.start"
+        value="{{barColors.start}}"
+        placeholder="Theme default"
+        maxlength="7"
+        pattern="#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})"
+        title="Hex color such as #6FD6FF or #ABC. Clear for the default."
+        autocomplete="off"
+        spellcheck="false"
+        {{#unless @root.editable}}disabled{{/unless}}
+      ></label>
+      <label>Gradient end (optional)<input
+        type="text"
+        name="system.{{key}}.barColors.end"
+        value="{{barColors.end}}"
+        placeholder="Solid color"
+        maxlength="7"
+        pattern="#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})"
+        title="A second hex color blends left to right with the first."
+        autocomplete="off"
+        spellcheck="false"
+        {{#unless @root.editable}}disabled{{/unless}}
+      ></label>
+    </div></fieldset>{{/each}}</div>
