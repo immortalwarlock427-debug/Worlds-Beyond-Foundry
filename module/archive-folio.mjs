@@ -29,7 +29,10 @@ export function archetypeGroups(rows) {
   const groups = ARCHETYPES.map(group => ({
     ...group,
     icon: icon(`archetype-${group.key}`),
-    stats: group.stats.map(key => byKey.get(key)).filter(Boolean)
+    stats: group.stats
+      .map(key => byKey.get(key))
+      .filter(Boolean)
+      .map(row => ({ ...row, tooltip: statTooltip(row) }))
   }));
   return { left: groups.filter(group => group.side === "left"), right: groups.filter(group => group.side === "right") };
 }
@@ -66,4 +69,15 @@ export function useMarks(value, max, limit = 12) {
     lit: index < current,
     bonus: index >= total
   }));
+}
+
+// Short hover reminder of how a stat's modifier is worked out.
+export function modifierHint(key) {
+  return key === "str" || key === "dex"
+    ? "Mod: (score − 12) ÷ 2, rounded down"
+    : "Mod: 9–11 −1 · 12 +0 · 13–15 +1 · 16–18 +2 · 19–21 +3, and so on";
+}
+
+export function statTooltip(row) {
+  return [modifierHint(row?.key), row?.sources, "Click to roll"].filter(Boolean).join(" · ");
 }
