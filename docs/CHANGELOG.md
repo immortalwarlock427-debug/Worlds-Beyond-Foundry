@@ -1,5 +1,10 @@
 # Worlds Beyond project changelog
 
+## December 6, 2026 — wider portrait frame
+
+- New portrait frame from the owner. Its arched window is 52% of the frame's width (45% before), and its ribbons cross below the window instead of over the portrait.
+- The inner corners where each column's two archetype panels meet are cut diagonally so the ring shows through, as on the v9 sheet.
+
 ## December 6, 2026 — v9 fonts
 
 - The sheet uses Lora for headings, names and numbers, and Source Sans 3 for text and labels, matching the v9 Archive sheet. Marcellus SC and Alegreya Sans are removed. Small labels are now uppercase.
