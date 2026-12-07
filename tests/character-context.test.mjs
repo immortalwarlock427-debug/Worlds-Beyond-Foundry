@@ -86,13 +86,21 @@ test("Equipment shows all four coin balances and their combined gold value witho
     pc: 2,
     sc: 4,
     cc: 7,
-    total: 3500.47,
-    goldPerPlatinum: 1000,
+    totalLabel: "3,500.47",
+    goldPerPlatinumLabel: "1,000",
     silverPerGold: 10,
     copperPerSilver: 10
   });
   assert.deepEqual(f.system.currency, { gc: 1500, pc: 2, sc: 4, cc: 7 });
   assert.equal(view.resources.find(row => row.key === "ap").value, 14);
+});
+
+test("Equipment displays a mixed purse and copper-only change in gold", () => {
+  const f = fixture();
+  f.system.currency = { pc: 1, sc: 3, cc: 7 };
+  assert.equal(f.render().currency.totalLabel, "1,000.37");
+  f.system.currency = { cc: 5 };
+  assert.equal(f.render().currency.totalLabel, "0.05");
 });
 
 test("sheet presenters preserve earned bases, adjustments, reset scores and literal notes without writing frozen data", () => {

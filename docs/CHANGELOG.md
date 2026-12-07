@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## Equipment coin display (0.73.2)
+
+The currency grid reads platinum, gold, silver, copper. The exchange rate and gold total use thousands separators, with copper visible to the hundredth of a gold coin.
+
 ## Silver and copper (0.73.1)
 
 Equipment tracks silver and copper separately and includes both in the gold total. Existing characters retain their gold and platinum.

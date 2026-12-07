@@ -165,6 +165,10 @@ All 778 regressions passed. Headless Chrome opened a browser-local candidate in 
 
 The owner requested the two remaining v9 coin balances. Equipment now reads and writes silver and copper on the actor. The gold total combines all four denominations using the rates in Economy & Pricing. All 779 Node tests passed, including legacy balances, a single copper, mixed denominations, and coin counts above an exchange threshold. Cross-client sign-off is in the [Equipment folio audit](CHARACTER-SHEET-AUDIT.md#equipment-folio).
 
+## Equipment coin display — December 6, 2026
+
+Platinum and gold occupy the first row, with silver and copper below. The gold total and platinum exchange rate use grouped thousands. The full Node suite passed 780 tests, including the displayed 1,000.37 gc and 0.05 gc examples. Existing inventory tests cover positive and negative STR modifiers, the six-slot backpack bonus and a manual capacity override.
+
 ## Next assignment
 
 Run the [WB-006 form and resource checks](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides) after restarting Foundry and refreshing both clients. The remaining [WB-005 movement checks](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks) can be run in the development world. The installed review build includes the elevation and long-rest changes. Parry has an owner-reported live success under the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene); Dodge, Block and the two-encounter Parry case remain. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.

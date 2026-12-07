@@ -353,6 +353,8 @@ export function paperDollContext(items, system = {}, equipment = {}) {
   };
 }
 
+const goldFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+
 export function equipmentContext({ actor, system, equipment, equipmentGroups }) {
   return {
     doll: paperDollContext(actor?.items, system, system.equipment),
@@ -366,8 +368,8 @@ export function equipmentContext({ actor, system, equipment, equipmentGroups }) 
       cc: system.currency?.cc ?? 0,
       silverPerGold: SILVER_PER_GOLD,
       copperPerSilver: COPPER_PER_SILVER,
-      total: currencyTotal(system.currency),
-      goldPerPlatinum: GOLD_PER_PLATINUM
+      totalLabel: goldFormat.format(currencyTotal(system.currency)),
+      goldPerPlatinumLabel: goldFormat.format(GOLD_PER_PLATINUM)
     }
   };
 }

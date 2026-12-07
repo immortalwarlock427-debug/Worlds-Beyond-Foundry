@@ -118,7 +118,7 @@ Enable **Tokens block movement** in the disposable development world. Give A a f
 
 - [ ] As an owning player in the development world, open Equipment on a disposable character at the usual window width. Equip and remove a carried armor piece. Check the labeled slot, corresponding diagram marker and Armor Rating on both the player and GM sheets.
 - [ ] Equip a two-handed weapon. Check both hand labels, open and cancel Attack, then stow it. Check inventory capacity and the backpack and coin controls. Refresh both clients and confirm the resulting loadout and balances.
-- [ ] With 1 platinum, 2 gold, 3 silver and 7 copper on a disposable character, expect 1002.37 gc. Refresh the GM and owning player clients and verify all four counts. Clear copper and confirm the total drops to 1002.3 gc.
+- [ ] With 1 platinum, 2 gold, 3 silver and 7 copper on a disposable character, expect 1,002.37 gc. Refresh the GM and owning player clients and verify all four counts. Clear copper and confirm the total drops to 1,002.3 gc.
 - [ ] During a test combat, draw and stow a weapon with a known AP cost. Compare the charge with the existing equip rule. As an observer, confirm that viewing a loadout leaves editing controls disabled.
 
 ## Report and sign-off
