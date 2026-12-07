@@ -4,6 +4,7 @@ These project decisions come from the owner’s supplied [instructions](../AGENT
 
 | Settled decision | Consequence for this project |
 | --- | --- |
+| December 6, 2026. The owner selected Equipment layout A. | Use the supplied v9 figure between ten worn slots, followed by both hands and full-width inventory. |
 | Foundry is the VTT. The former website is frozen. | Extend Foundry’s sheets, tokens, combat tracker and chat. Rely on native accounts, permissions, saves and synchronization. |
 | Automate approved calculations by default and preserve manual control. | Record whether a value is derived or deliberately overridden when investigating discrepancies. |
 | Pin the supported build and separate development and campaign worlds. | Use the version in AGENTS.md and two clients with distinct GM and player roles for custom combat, movement, transformations and resources. |

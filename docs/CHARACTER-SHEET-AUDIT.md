@@ -114,6 +114,12 @@ Enable **Tokens block movement** in the disposable development world. Give A a f
 - **Unlinked.** Activate the form from an unlinked copy's token sheet in open space. Check size, portrait and resource on that copy, then reload and choose Base. The sidebar actor and its linked copies should keep their previous values.
 - **Linked token placed during the form.** In the development world, activate the 2×2 form on A, then drag A from the Actors sidebar into an open space on the same scene. Confirm the new token is linked and has the form art and size. Have the GM view another disposable scene and choose Base on A's sidebar sheet there. Return to the first scene and refresh both clients. Record the new token's size and art alongside the original's. Expect the new copy to use the 1×1 base prototype art. A fixture retained the 2×2 form art on this copy. Repeat with the GM staying on the first scene as a control.
 
+## Equipment folio
+
+- [ ] As an owning player in the development world, open Equipment on a disposable character at the usual window width. Equip and remove a carried armor piece. Check the labeled slot, corresponding diagram marker and Armor Rating on both the player and GM sheets.
+- [ ] Equip a two-handed weapon. Check both hand labels, open and cancel Attack, then stow it. Check inventory capacity and the backpack and coin controls. Refresh both clients and confirm the resulting loadout and balances.
+- [ ] During a test combat, draw and stow a weapon with a known AP cost. Compare the charge with the existing equip rule. As an observer, confirm that viewing a loadout leaves editing controls disabled.
+
 ## Report and sign-off
 
 For each failure send: actor or token copy, tab/button, values before/after, expected result and any warning/screenshot. A short report such as “0.38.24, B Character, Command: 17 stayed 17 after receiving 2” is enough. You can stop at the first repeatable defect; do not keep spending real resources to reproduce it.

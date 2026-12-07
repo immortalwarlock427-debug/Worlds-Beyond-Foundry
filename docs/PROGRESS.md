@@ -155,6 +155,12 @@ The v9 Details design groups edits into eight sections. Each sheet remembers its
 
 On Windows with Node 24, all 776 tests passed. Headless Chrome rendered all eight sections with editable and observer fixture data at 880, 680 and 480 px. In a separate GM session in **Worlds Beyond — Development Testing**, a browser-local preview loaded the candidate modules, templates and CSS. On disposable WB-003 A, the GM opened every section, followed the Armor Rating shortcut to its input, retained the selected section across a sheet render, and resized from 880 to 680 px without horizontal overflow. A bar-color edit persisted across a browser reload and was restored to the original value. The preview reported zero page errors. Live player-role checks and owner visual sign-off remain open.
 
+## Equipment folio — December 6, 2026
+
+The owner chose layout A, with the supplied figure between the worn slots and inventory below. The sheet uses the same 900 px WebP as the approved preview. Slot keys, embedded Items, actor fields, action handlers and equip costs carry forward from 0.72.0. No migration is required.
+
+All 778 regressions passed. Headless Chrome opened a browser-local candidate in Foundry 14.365, in Worlds Beyond — Development Testing. On WB-003 A the ten markers, slots, hands and inventory stayed in order at sheet widths of 880, 680 and 500 px without horizontal overflow. The GM opened and dismissed the Head, Strapped, Main hand and Off hand pickers and saw all six Add item actions. The session reported zero page errors. Player equipment changes, persistence, combat AP and owner visual sign-off are queued in the [desktop audit](CHARACTER-SHEET-AUDIT.md#equipment-folio).
+
 ## Next assignment
 
 Run the [WB-006 form and resource checks](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides) after restarting Foundry and refreshing both clients. The remaining [WB-005 movement checks](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks) can be run in the development world. The installed review build includes the elevation and long-rest changes. Parry has an owner-reported live success under the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene); Dodge, Block and the two-encounter Parry case remain. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.
