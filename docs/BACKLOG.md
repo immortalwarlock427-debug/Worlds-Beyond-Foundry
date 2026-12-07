@@ -4,6 +4,8 @@ Tasks are ordered by dependency and campaign impact. Paths in the task descripti
 
 ### Status register review
 
+The owner reports the register works. The next Equipment review is the [mixed armor swap and reload](CHARACTER-SHEET-AUDIT.md#equipment-folio).
+
 Layout A is ready for the [two-client condition and timer checks](CHARACTER-SHEET-AUDIT.md#status-register).
 
 ### Abilities card review

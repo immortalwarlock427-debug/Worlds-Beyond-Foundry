@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { DOLL_SLOTS, handAssignment, slotItems, slotChoices, slotPlan, freeEquipmentChange } from "../module/paper-doll.mjs";
 import { stowedConflicts, wornGear } from "../module/loadout.mjs";
 import { carriedSlots } from "../module/equipment-core.mjs";
@@ -14,6 +15,35 @@ const weapon = (id, properties = {}, equipped = false, signature = {}) => ({
 const shield = (id, equipped = false) => ({ id, name: id, type: "shield", system: { equipped, blockDie: "1d8", armorRating: 1 } });
 const armor = (id, piece, equipped = false) => ({ id, name: id, type: "armor", system: { equipped, piece, armorType: "light", armorRating: 1 } });
 const accessory = (id, slot, equipped = false) => ({ id, name: id, type: "accessory", system: { equipped, slot }, effects: [] });
+
+test("each supported armor slot and weight has mounted artwork in back-to-front order", () => {
+  const pieces = ["pants", "legs", "chest", "arms", "helmet"];
+  for (const weight of ["light", "medium", "heavy"]) {
+    const items = pieces.map(piece => armor(piece, piece, true)).reverse();
+    for (const item of items) item.system.armorType = weight;
+    const layers = paperDollContext(items).armorLayers;
+    assert.deepEqual(
+      layers,
+      pieces.map(piece => `systems/worlds-beyond/icons/armor-layers/${piece}-${weight}.webp`)
+    );
+    for (const layer of layers) assert.ok(existsSync(new URL(layer.replace("systems/worlds-beyond/", "../"), import.meta.url)));
+  }
+});
+
+test("armor art follows the displayed item through mixed loadouts, duplicates and stowing", () => {
+  const vest = armor("vest", "chest", true);
+  const plate = armor("plate", "chest", true);
+  plate.system.armorType = "heavy";
+  const hood = armor("hood", "helmet", true);
+  const items = [vest, plate, hood, accessory("belt", "belt", true)];
+  const layers = () => paperDollContext(items).armorLayers.map(path => path.split("/").pop());
+  assert.deepEqual(layers(), ["chest-light.webp", "helmet-light.webp"]);
+  vest.system.equipped = false;
+  assert.deepEqual(layers(), ["chest-heavy.webp", "helmet-light.webp"]);
+  hood.system.armorType = "custom";
+  plate.system.equipped = false;
+  assert.deepEqual(layers(), []);
+});
 
 test("the folio orders all ten worn slots by row, five per side", () => {
   assert.deepEqual(

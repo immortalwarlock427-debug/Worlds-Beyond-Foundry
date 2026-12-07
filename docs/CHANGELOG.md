@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## Worn armor artwork (0.76.0)
+
+The Equipment mannequin wears the selected light, medium or heavy artwork independently for each of its five armor slots.
+
 ## Status register (0.75.0)
 
 Status lists active conditions, abilities and consumables, and equipment in compact groups. Additional effects have their own section. Each row shows its source and summary, with available timers and actions alongside it.
