@@ -183,6 +183,8 @@ The Archive entry reuses all six character detail fields and the native document
 
 ## Next assignment
 
+On December 7 the WB-006 automated check on system 0.77.0 restored Base armor and retained a form-specific manual stow on re-entry. The slot labels and figure agreed throughout. Cross-client display and persisted Item state remain open in the [form checklist](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides).
+
 The owner approved five independently layered armor slots for Equipment. The figure uses the same worn item as each slot label. Ordinary item updates, form loadouts and manual corrections all feed this view. See the [mixed-loadout review](CHARACTER-SHEET-AUDIT.md#equipment-folio).
 
 Run the [WB-006 form and resource checks](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides) after restarting Foundry and refreshing both clients. The remaining [WB-005 movement checks](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks) can be run in the development world. The installed review build includes the elevation and long-rest changes. Parry has an owner-reported live success under the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene); Dodge, Block and the two-encounter Parry case remain. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.

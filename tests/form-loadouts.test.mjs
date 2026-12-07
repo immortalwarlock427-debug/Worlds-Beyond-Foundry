@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { isDeepStrictEqual } from "node:util";
 import { itemEffectState } from "../module/effects-core.mjs";
+import { paperDollContext } from "../module/character-context.mjs";
 import {
   activeLoadoutForm,
   equipmentPlan,
@@ -197,6 +198,34 @@ test("linked forms transform the prototype and active linked tokens, then Base r
     assert.equal(token.texture.scaleX, 1.2);
     assert.equal(token.texture.scaleY, 0.8);
   }
+});
+
+test("the Equipment figure restores Base armor and remembers a manual stow on the next form entry", async () => {
+  const { actor, item, first } = fixture();
+  item("vest", "armor", { piece: "chest", armorType: "light", equipped: true });
+  item("plate", "armor", { piece: "chest", armorType: "heavy", equipped: false });
+  const hood = item("hood", "armor", { piece: "helmet", armorType: "medium", equipped: false });
+  first.system.loadout.equipment = { plate: true, hood: true };
+
+  function checkEquipment(chestId, helmetId, layers) {
+    const sheet = paperDollContext(actor.items);
+    assert.equal(sheet.slots.find(slot => slot.key === "chest").itemId, chestId);
+    assert.equal(sheet.slots.find(slot => slot.key === "helmet").itemId, helmetId);
+    assert.deepEqual(
+      sheet.armorLayers,
+      layers.map(layer => `systems/worlds-beyond/icons/armor-layers/${layer}.webp`)
+    );
+  }
+
+  checkEquipment("vest", "", ["chest-light"]);
+  await useAbility(actor, first.id);
+  checkEquipment("plate", "hood", ["chest-heavy", "helmet-medium"]);
+  await hood.update({ "system.equipped": false });
+  checkEquipment("plate", "", ["chest-heavy"]);
+  await returnToBase(actor);
+  checkEquipment("vest", "", ["chest-light"]);
+  await useAbility(actor, first.id);
+  checkEquipment("plate", "", ["chest-heavy"]);
 });
 
 test("encoded form art and fractional art scale use only native token document updates", async () => {
