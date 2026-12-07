@@ -26,8 +26,8 @@ export const CHARACTER_DETAILS = [
   { key: "race", label: "Race", placeholder: "Race or ancestry" },
   { key: "background", label: "Background", rows: 3, placeholder: "Origins, occupation or upbringing" },
   { key: "appearance", label: "Appearance", rows: 3, placeholder: "Features, clothing and distinguishing details" },
-  { key: "backstory", label: "Backstory", rows: 6, wide: true, placeholder: "Where you came from, what changed and what you want" },
-  { key: "notes", label: "Notes", rows: 6, wide: true, placeholder: "Session notes, connections, languages and reminders" }
+  { key: "backstory", label: "Backstory", rows: 8, wide: true, placeholder: "Where you came from, what changed and what you want" },
+  { key: "notes", label: "Notes", rows: 10, wide: true, placeholder: "Session notes, connections, languages and reminders" }
 ];
 
 function attributeRows({ system, source, statSources }) {
@@ -432,9 +432,13 @@ export function statusContext({ effects }) {
 }
 
 export function notesContext({ source, isGM }) {
+  const fields = CHARACTER_DETAILS.map(field => ({ ...field, value: source.details?.[field.key] ?? "" }));
   return {
     canViewSheetLog: !!isGM,
-    characterDetails: CHARACTER_DETAILS.map(field => ({ ...field, value: source.details?.[field.key] ?? "" })),
+    notesSections: [
+      { label: "Particulars", fields: fields.filter(field => !field.wide) },
+      { label: "Chronicle", fields: fields.filter(field => field.wide) }
+    ],
     characterDetailsSummary: [source.details?.class, source.details?.race].filter(value => value?.trim()).join(" · ")
   };
 }

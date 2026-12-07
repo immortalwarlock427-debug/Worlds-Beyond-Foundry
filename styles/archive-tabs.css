@@ -161,15 +161,22 @@
 }
 .worlds-beyond.wb-character-sheet [data-record-tab] :is(.wb-equipment, .wb-status) > .wb-empty { display: grid; place-content: center; gap: 12px; min-height: 170px; margin: 18px 0 0; padding: 24px; text-align: center; color: var(--wb-muted); border: 1px solid #C9B2F235; border-radius: 16px 3px 16px 3px; background: radial-gradient(ellipse, #2A1B4A50, transparent); font-size: 14px; }
 .worlds-beyond.wb-character-sheet [data-record-tab] :is(.wb-equipment, .wb-status) > .wb-empty::before { content: "◇"; color: #C9B2F299; font: 36px/1 var(--wb-font-display); }
-.worlds-beyond.wb-character-sheet [data-record-tab] .wb-character-details-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; counter-reset: chronicle; }
-.worlds-beyond.wb-character-sheet [data-record-tab] .wb-character-detail { position: relative; counter-increment: chronicle; padding: 16px; border: 1px solid var(--wb-record-edge); border-radius: 12px 3px 12px 3px; background: var(--wb-record-surface); }
-.worlds-beyond.wb-character-sheet [data-record-tab] .wb-character-detail::before { content: counter(chronicle, upper-roman); position: absolute; right: 14px; top: 14px; color: #C9B2F270; font: 12px/1.4 var(--wb-font-display); }
-.worlds-beyond.wb-character-sheet [data-record-tab] .wb-character-detail .wb-eyebrow { margin-right: 24px; font-size: 11px; letter-spacing: .1em; color: var(--wb-brass); }
-.worlds-beyond.wb-character-sheet [data-record-tab] .wb-character-detail :is(input, textarea) { min-height: 44px; padding: 10px 0; color: var(--wb-ink); border: 0; border-bottom: 1px solid #B79CF030; border-radius: 0; background: transparent; font: 15px/1.6 var(--wb-font-body); }
-.worlds-beyond.wb-character-sheet [data-record-tab] .wb-character-detail textarea { min-height: 100px; resize: vertical; }
-.worlds-beyond.wb-character-sheet [data-record-tab] .wb-character-detail :is(input, textarea)::placeholder { color: #9A8CB8; opacity: 1; }
-.worlds-beyond.wb-character-sheet [data-record-tab] .wb-character-detail-text { color: var(--wb-ink); font-size: 15px; line-height: 1.65; }
-.worlds-beyond.wb-character-sheet [data-record-tab] .wb-character-detail .wb-empty { margin: 0; color: #A092BE; font-size: 13px; }
+.worlds-beyond.wb-character-sheet .wb-notes-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.worlds-beyond.wb-character-sheet .wb-notes-heading h2 { margin: 0; border: 0; color: var(--wb-ink); font: 500 27px/1.2 var(--wb-font-display); }
+.worlds-beyond.wb-character-sheet .wb-notes-heading button { width: auto; }
+.worlds-beyond.wb-character-sheet .wb-notes-folio { display: grid; grid-template-columns: minmax(175px, 1fr) minmax(0, 3fr); align-items: start; gap: 12px; }
+.worlds-beyond.wb-character-sheet .wb-notes-section { min-width: 0; padding: 12px; border: 1px solid var(--wb-rule); border-radius: 5px; background: var(--wb-panel); }
+.worlds-beyond.wb-character-sheet .wb-notes-section > h3 { margin: 0 0 12px; padding-bottom: 6px; border: 0; border-bottom: 1px solid var(--wb-rule); color: var(--wb-ink); font: 500 18px/1.35 var(--wb-font-display); }
+.worlds-beyond.wb-character-sheet .wb-notes-section .wb-character-detail + .wb-character-detail { margin-top: 12px; }
+.worlds-beyond.wb-character-sheet .wb-notes-section .wb-character-detail label { gap: 4px; }
+.worlds-beyond.wb-character-sheet .wb-notes-label { color: var(--wb-brass); font: 600 14px/1.4 var(--wb-font-body); }
+.worlds-beyond.wb-character-sheet .wb-notes-section :is(input, textarea) { width: 100%; padding: 7px 9px; font: 15px/1.5 var(--wb-font-body); }
+.worlds-beyond.wb-character-sheet .wb-notes-section input { min-height: 34px; }
+.worlds-beyond.wb-character-sheet .wb-notes-section textarea { height: auto; min-height: 4.5em; resize: vertical; }
+.worlds-beyond.wb-character-sheet .wb-notes-section .wb-empty { margin: 0; color: var(--wb-muted); }
+@container (max-width: 620px) {
+  .worlds-beyond.wb-character-sheet .wb-notes-folio { grid-template-columns: minmax(0, 1fr); }
+}
 .worlds-beyond.wb-character-sheet [data-record-tab] :is(button, summary):hover { border-color: #C9B2F2A0; }
 .worlds-beyond.wb-character-sheet [data-record-tab] :is(input, select, textarea):focus-visible { outline: 1px solid var(--wb-cyan); outline-offset: 2px; box-shadow: none; }
 @container (max-width: 700px) {
@@ -184,7 +191,6 @@
 }
 @container (max-width: 450px) {
   .worlds-beyond.wb-character-sheet [data-record-tab] .wb-core-color-grid { grid-template-columns: minmax(0, 1fr); }
-  .worlds-beyond.wb-character-sheet [data-record-tab] .wb-character-details-grid { grid-template-columns: minmax(0, 1fr); }
   .worlds-beyond.wb-character-sheet [data-record-tab] .wb-record-heading { margin-bottom: 12px; }
   .worlds-beyond.wb-character-sheet [data-record-tab] .wb-record-heading h2 { font-size: 25px; }
   .worlds-beyond.wb-character-sheet [data-record-tab] .wb-resources, .worlds-beyond.wb-character-sheet [data-record-tab] .wb-core { grid-template-columns: repeat(2, minmax(0, 1fr)); }

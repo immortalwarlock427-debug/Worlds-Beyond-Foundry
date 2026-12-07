@@ -177,6 +177,10 @@ The owner selected layout C for the Abilities tab. Category filters and the reso
 
 The owner selected Status design A. The sheet groups existing active sources and keeps the source link, condition actions, manual End, and equipment editor on their original handlers. The full Node suite passed 782 tests. The register regression covers mixed sources, coalesced equipment bonuses, disappearing sections, and the empty state. Player and GM checks are in the [Status register audit](CHARACTER-SHEET-AUDIT.md#status-register).
 
+## Notes folio — December 7, 2026
+
+The Archive entry reuses all six character detail fields and the native document form. Backstory starts at eight lines and Notes at ten. The [Notes folio audit](CHARACTER-SHEET-AUDIT.md#notes-folio) covers cross-client visibility and persistence.
+
 ## Next assignment
 
 The owner approved five independently layered armor slots for Equipment. The figure uses the same worn item as each slot label. Ordinary item updates, form loadouts and manual corrections all feed this view. See the [mixed-loadout review](CHARACTER-SHEET-AUDIT.md#equipment-folio).

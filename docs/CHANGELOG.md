@@ -1,5 +1,9 @@
 # Worlds Beyond project changelog
 
+## Archive entry (0.77.0)
+
+Notes groups Particulars beside a wider Chronicle. Backstory and Notes have tall, vertically resizable writing areas. Narrow sheets stack the panels.
+
 ## Worn armor artwork (0.76.0)
 
 The Equipment mannequin wears the selected light, medium or heavy artwork independently for each of its five armor slots.

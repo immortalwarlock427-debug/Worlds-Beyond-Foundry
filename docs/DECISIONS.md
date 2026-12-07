@@ -4,6 +4,7 @@ These project decisions come from the owner’s supplied [instructions](../AGENT
 
 | Settled decision | Consequence for this project |
 | --- | --- |
+| December 7, 2026. The owner chose Notes layout A with extra writing space. | Use a compact left column for Particulars and give about three quarters of desktop space to Backstory and Notes. |
 | December 7, 2026. The owner approved the supplied armor cutouts for the Equipment figure. | The chest artwork includes shoulders and upper sleeves. Arm guards cover the forearms. Each piece follows its own equipped weight. |
 | December 6, 2026. The owner selected Equipment layout A. | Use the supplied v9 figure between ten worn slots, followed by both hands and full-width inventory. |
 | Track all four v9 denominations on Equipment. | One platinum equals 1,000 gold, one gold equals 10 silver, and one silver equals 10 copper. [Economy & Pricing](https://app.notion.com/p/41ac72092efb81a1adbbcc76f879a2d6) |
