@@ -77,13 +77,30 @@ function fixture() {
   return { actor, system, source, input, ability, render: extra => prepareCharacterSheetContext({ ...input, ...extra }) };
 }
 
-test("Equipment shows both coin balances and their combined gold value without changing them", () => {
+test("Equipment shows all four coin balances and their combined gold value without changing them", () => {
   const f = fixture();
-  f.system.currency = Object.freeze({ gc: 1500, pc: 2 });
+  f.system.currency = Object.freeze({ gc: 1500, pc: 2, sc: 4, cc: 7 });
   const view = f.render();
-  assert.deepEqual(view.currency, { gc: 1500, pc: 2, total: 3500, goldPerPlatinum: 1000 });
-  assert.deepEqual(f.system.currency, { gc: 1500, pc: 2 });
+  assert.deepEqual(view.currency, {
+    gc: 1500,
+    pc: 2,
+    sc: 4,
+    cc: 7,
+    totalLabel: "3,500.47",
+    goldPerPlatinumLabel: "1,000",
+    silverPerGold: 10,
+    copperPerSilver: 10
+  });
+  assert.deepEqual(f.system.currency, { gc: 1500, pc: 2, sc: 4, cc: 7 });
   assert.equal(view.resources.find(row => row.key === "ap").value, 14);
+});
+
+test("Equipment displays a mixed purse and copper-only change in gold", () => {
+  const f = fixture();
+  f.system.currency = { pc: 1, sc: 3, cc: 7 };
+  assert.equal(f.render().currency.totalLabel, "1,000.37");
+  f.system.currency = { cc: 5 };
+  assert.equal(f.render().currency.totalLabel, "0.05");
 });
 
 test("sheet presenters preserve earned bases, adjustments, reset scores and literal notes without writing frozen data", () => {

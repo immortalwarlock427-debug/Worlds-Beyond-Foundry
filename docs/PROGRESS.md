@@ -161,6 +161,14 @@ The owner chose layout A, with the supplied figure between the worn slots and in
 
 All 778 regressions passed. Headless Chrome opened a browser-local candidate in Foundry 14.365, in Worlds Beyond — Development Testing. On WB-003 A the ten markers, slots, hands and inventory stayed in order at sheet widths of 880, 680 and 500 px without horizontal overflow. The GM opened and dismissed the Head, Strapped, Main hand and Off hand pickers and saw all six Add item actions. The session reported zero page errors. Player equipment changes, persistence, combat AP and owner visual sign-off are queued in the [desktop audit](CHARACTER-SHEET-AUDIT.md#equipment-folio).
 
+## Silver and copper — December 6, 2026
+
+The owner requested the two remaining v9 coin balances. Equipment now reads and writes silver and copper on the actor. The gold total combines all four denominations using the rates in Economy & Pricing. All 779 Node tests passed, including legacy balances, a single copper, mixed denominations, and coin counts above an exchange threshold. Cross-client sign-off is in the [Equipment folio audit](CHARACTER-SHEET-AUDIT.md#equipment-folio).
+
+## Equipment coin display — December 6, 2026
+
+Platinum and gold occupy the first row, with silver and copper below. The gold total and platinum exchange rate use grouped thousands. The full Node suite passed 780 tests, including the displayed 1,000.37 gc and 0.05 gc examples. Existing inventory tests cover positive and negative STR modifiers, the six-slot backpack bonus and a manual capacity override.
+
 ## Next assignment
 
 Run the [WB-006 form and resource checks](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides) after restarting Foundry and refreshing both clients. The remaining [WB-005 movement checks](CHARACTER-SHEET-AUDIT.md#wb-005-movement-positioning-and-opportunity-attacks) can be run in the development world. The installed review build includes the elevation and long-rest changes. Parry has an owner-reported live success under the [WB-004 weapon exchange](CHARACTER-SHEET-AUDIT.md#wb-004-weapon-exchange-on-the-test-scene); Dodge, Block and the two-encounter Parry case remain. The owner-reported permission check is complete. Live combat chat, AP, reactions, Health, a manual correction and reload persistence remain unsigned.

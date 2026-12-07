@@ -1,6 +1,6 @@
 # Equipment, inventory and consumables
 
-Use native Item records, the Items directory and the Worlds Beyond Catalog. The sheet groups equipped gear and consumables, shows their bonuses and provides compact actions. Currency tracks gc and pc (1 pc = 1,000 gc).
+Use native Item records, the Items directory and the Worlds Beyond Catalog. The sheet groups equipped gear and consumables, shows their bonuses and provides compact actions. Currency tracks platinum, gold, silver and copper.
 
 During started combat, equipping/stowing weapons, shields and armor costs DEX-adjusted 2 AP (1–3); Quickdraw weapons are free. An automatic hand-gear swap pays once. Outside combat these controls are free. Direct Equipped edits remain manual corrections. Consumable restoration and forms are also covered in [Abilities and forms](ABILITIES-FORMS.md).
 
@@ -25,11 +25,9 @@ This first part of roadmap step 3 adds weapon, armor and shield Item types, Appl
 <a id="equipment-currency"></a>
 ### Currency
 
-Equipment has editable Gold coins (gc) and Platinum coins (pc) balances, with a combined value in gc. The user confirmed **1 pc = 1,000 gc** on 2026-11-02. The Notion Game Systems/Equipment Rules pages were checked; this denomination/conversion rule comes from that explicit clarification. The website's current Equipment markup and navy/brass styling were consulted for placement and presentation.
+Each character has four editable balances on Equipment. One platinum is worth 1,000 gold, one gold is worth 10 silver, and one silver is worth 10 copper. The displayed gold total includes all four balances. For example, 2 gold, 3 silver and 7 copper display as 2.37 gc. Each denomination keeps its entered count, even when enough coins accumulate for an exchange. [Economy & Pricing](https://app.notion.com/p/41ac72092efb81a1adbbcc76f879a2d6)
 
-`system.currency.gc` and `system.currency.pc` are nonnegative integer fields, initially 0. Existing characters receive those defaults through the native data model; no existing fields are renamed or removed. Coin counts save with the actor and stay shared across forms. The total is computed for display in the Foundry-free `module/currency.mjs`; it is not another saved balance. Typed decimals round down through the existing numeric-control handler. Clearing a field restores 0. Observers see both balances and the total with disabled controls.
-
-Denominations stay as entered, including 1,500 gc alongside 2 pc (3,500 gc total). This tracker adds no automatic exchange, purchasing, item-price deduction, transfer, inventory weight or rest recovery.
+The system stores nonnegative whole coins under `system.currency` in `pc`, `gc`, `sc` and `cc`. Older characters start with zero silver and copper and keep their existing platinum and gold. Forms share the same balances. Observers can read them and owners can edit them.
 
 Validation: all 388 portable tests pass, including conversion math, frozen-balance presentation and decimal/unchanged form submissions. Native v14.365 fields verify zero defaults on older data, currency-only updates, save/reload and clear-to-zero while preserving earned stats, fractional Health/AP/Mana and Notes. Strict templates cover 48 owner/observer/tab contexts; original controls/text remain with only the new currency section added. An isolated native-mixin browser preview checks 192 states at desktop/window widths 1280/1000/880/760 px: correct amounts/totals, disabled observer controls, no overflow/clipped input values and restored Equipment focus/scroll. The desktop Equipment screenshot was inspected. Actual world autosave, socket permissions and player-client refresh remain for the user's live validation after restarting Foundry.
 

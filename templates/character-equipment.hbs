@@ -120,17 +120,6 @@
         </div>
         <section class="wb-currency" aria-label="Currency">
           <h3 class="wb-eyebrow"><i class="fa-solid fa-coins" aria-hidden="true"></i> Currency</h3>
-          <label><span class="wb-eyebrow">Gold coins (gc)</span>
-            <input
-              type="number"
-              name="system.currency.gc"
-              value="{{currency.gc}}"
-              min="0"
-              step="1"
-              aria-label="Gold coins (gc)"
-              {{#unless editable}}disabled{{/unless}}
-            >
-          </label>
           <label><span class="wb-eyebrow">Platinum coins (pc)</span>
             <input
               type="number"
@@ -142,7 +131,43 @@
               {{#unless editable}}disabled{{/unless}}
             >
           </label>
-          <p class="wb-currency-summary"><span>Total <strong>{{currency.total}} gc</strong></span><span>1 pc = {{currency.goldPerPlatinum}} gc</span></p>
+          <label><span class="wb-eyebrow">Gold coins (gc)</span>
+            <input
+              type="number"
+              name="system.currency.gc"
+              value="{{currency.gc}}"
+              min="0"
+              step="1"
+              aria-label="Gold coins (gc)"
+              {{#unless editable}}disabled{{/unless}}
+            >
+          </label>
+          <label><span class="wb-eyebrow">Silver coins (sc)</span>
+            <input
+              type="number"
+              name="system.currency.sc"
+              value="{{currency.sc}}"
+              min="0"
+              step="1"
+              aria-label="Silver coins (sc)"
+              {{#unless editable}}disabled{{/unless}}
+            >
+          </label>
+          <label><span class="wb-eyebrow">Copper coins (cc)</span>
+            <input
+              type="number"
+              name="system.currency.cc"
+              value="{{currency.cc}}"
+              min="0"
+              step="1"
+              aria-label="Copper coins (cc)"
+              {{#unless editable}}disabled{{/unless}}
+            >
+          </label>
+          <p class="wb-currency-summary">
+            <span>Total <strong>{{currency.totalLabel}} gc</strong></span>
+            <span>1 pc = {{currency.goldPerPlatinumLabel}} gc · 1 gc = {{currency.silverPerGold}} sc · 1 sc = {{currency.copperPerSilver}} cc</span>
+          </p>
         </section>
       </div>
       {{#each equipmentGroups}}

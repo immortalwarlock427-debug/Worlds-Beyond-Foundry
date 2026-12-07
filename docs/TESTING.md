@@ -1,5 +1,9 @@
 # Testing Worlds Beyond
 
+## Silver and copper, 0.73.1
+
+All 779 Node tests passed. Currency coverage includes missing denominations, fractional gold totals, and preserving the original coin counts. The [Equipment folio checklist](CHARACTER-SHEET-AUDIT.md#equipment-folio) includes a two-client save and reload check.
+
 ## Equipment folio, 0.73.0
 
 The [progress record](PROGRESS.md#equipment-folio--december-6-2026) lists the automated regression and native GM preview results. The [Equipment folio checklist](CHARACTER-SHEET-AUDIT.md#equipment-folio) covers the remaining player, persistence and combat checks.

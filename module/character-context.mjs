@@ -12,7 +12,7 @@ import { favoriteSlots, overviewFill, archiveAppearance } from "./overview.mjs";
 import { barColorContext } from "./bar-colors.mjs";
 import { milestoneGroups } from "./milestones.mjs";
 import { statAwards, statIncreases } from "./stat-advancement.mjs";
-import { currencyTotal, GOLD_PER_PLATINUM } from "./currency.mjs";
+import { currencyTotal, GOLD_PER_PLATINUM, SILVER_PER_GOLD, COPPER_PER_SILVER } from "./currency.mjs";
 import { hitDicePool } from "./rest-core.mjs";
 import { normalizeResistances } from "./resistances.mjs";
 import { DOLL_SLOTS, HAND_SLOTS, handAssignment, slotItems } from "./paper-doll.mjs";
@@ -353,6 +353,8 @@ export function paperDollContext(items, system = {}, equipment = {}) {
   };
 }
 
+const goldFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+
 export function equipmentContext({ actor, system, equipment, equipmentGroups }) {
   return {
     doll: paperDollContext(actor?.items, system, system.equipment),
@@ -362,8 +364,12 @@ export function equipmentContext({ actor, system, equipment, equipmentGroups }) 
     currency: {
       gc: system.currency?.gc ?? 0,
       pc: system.currency?.pc ?? 0,
-      total: currencyTotal(system.currency),
-      goldPerPlatinum: GOLD_PER_PLATINUM
+      sc: system.currency?.sc ?? 0,
+      cc: system.currency?.cc ?? 0,
+      silverPerGold: SILVER_PER_GOLD,
+      copperPerSilver: COPPER_PER_SILVER,
+      totalLabel: goldFormat.format(currencyTotal(system.currency)),
+      goldPerPlatinumLabel: goldFormat.format(GOLD_PER_PLATINUM)
     }
   };
 }
