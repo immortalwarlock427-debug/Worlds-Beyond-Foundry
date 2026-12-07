@@ -1,5 +1,13 @@
 # Worlds Beyond project changelog
 
+## Worn armor artwork (0.76.0)
+
+The Equipment mannequin wears the selected light, medium or heavy artwork independently for each of its five armor slots.
+
+## Status register (0.75.0)
+
+Status lists active conditions, abilities and consumables, and equipment in compact groups. Additional effects have their own section. Each row shows its source and summary, with available timers and actions alongside it.
+
 ## Ability cards (0.74.0)
 
 Abilities uses the owner-selected two-column card layout, with category filters and a resource strip. Costs, timers, uses, form actions, saved abilities and milestone corrections use the existing records and controls. Narrow sheets show one card per row.

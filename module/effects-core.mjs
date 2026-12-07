@@ -188,21 +188,21 @@ export function effectContext(actor) {
       if (row.timeLeft && !existing.timers.includes(row.timeLeft)) existing.timers.push(row.timeLeft);
       continue;
     }
+    let kind = "Effect";
+    if (consumed) kind = "Consumable";
+    else if (item?.type === "ability") kind = item.system.kind === "form" ? "Form" : "Ability";
+    else if (item) kind = "Equipment";
+    else if (row.condition) kind = "Condition";
+    else if (row.form) kind = "Form";
+    else if (row.managed && row.effect.parent === actor) kind = "Ability";
     statuses.set(key, {
+      kind,
       uuid: row.uuid,
       itemId: item?.id,
       abilityId: item?.type === "ability" ? item.id : null,
       name: consumed?.name || item?.name || row.name,
       img: item?.img || row.img,
-      source: consumed
-        ? "Consumable"
-        : item
-          ? item.type === "ability"
-            ? item.system.kind === "form"
-              ? "Form"
-              : "Ability"
-            : "Equipment"
-          : row.source,
+      source: consumed || item ? kind : row.source,
       canEnd: item ? item.type === "ability" && item.system.kind !== "passive" && abilityActive(item) : true,
       condition: item ? null : row.condition,
       canSetSource: !item && row.effect.parent === actor && sourceConditions(row.effect).length > 0,
@@ -247,6 +247,7 @@ export function effectContext(actor) {
         abilityId: item.id,
         name: item.name,
         img: item.img || "icons/svg/book.svg",
+        kind: item.system.kind === "form" ? "Form" : "Ability",
         source: item.system.kind === "form" ? "Form" : "Ability",
         canEnd: true,
         summaries: ["Active"],

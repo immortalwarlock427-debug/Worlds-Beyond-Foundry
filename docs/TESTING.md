@@ -1,5 +1,13 @@
 # Testing Worlds Beyond
 
+## Equipment armor artwork, 0.76.0
+
+The paper-doll regressions check all 15 artwork paths, drawing order, mixed weights, duplicate items in one slot, stowing and unrecognized weights. Check player and GM synchronization and persistence in the [Equipment folio audit](CHARACTER-SHEET-AUDIT.md#equipment-folio).
+
+## Status register, 0.75.0
+
+All 782 Node tests passed. The register test exercises live source classification, group counts and an inactive condition. The [desktop audit](CHARACTER-SHEET-AUDIT.md#status-register) covers multiplayer actions and persistence.
+
 ## Ability cards, 0.74.0
 
 The full Node suite covers switching filters, the fallback to All when a category disappears, form visibility and legacy abilities. The GM preview used a local sample character with active, passive, reaction, form and milestone entries. At 880 and 720 px cards formed two columns. At 600 px they formed one. All three widths fit without horizontal overflow.

@@ -286,6 +286,8 @@ export function detailsContext(state) {
 }
 
 const ARMOR_WEIGHTS = { light: "Light", medium: "Medium", heavy: "Heavy" };
+// Paint trousers underneath greaves and the cuirass, with bracers and headwear in front.
+const ARMOR_LAYER_ORDER = ["pants", "legs", "chest", "arms", "helmet"];
 // One line under an item's name: what it adds while worn or held.
 function wornDetail(item) {
   const system = item.system ?? {};
@@ -311,9 +313,13 @@ const slotView = (items, extra = {}) => {
 // The website's paper doll: body slots around the figure, both hands and the armor total.
 export function paperDollContext(items, system = {}, equipment = {}) {
   const list = Array.from(items?.values?.() ?? items ?? []);
-  const slots = DOLL_SLOTS.map(slot =>
-    slotView(slotItems(list, slot.key), { key: slot.key, label: slot.label, side: slot.side, row: slot.row })
-  );
+  const contents = Object.fromEntries(DOLL_SLOTS.map(slot => [slot.key, slotItems(list, slot.key)]));
+  const slots = DOLL_SLOTS.map(slot => slotView(contents[slot.key], { key: slot.key, label: slot.label, side: slot.side, row: slot.row }));
+  const armorLayers = [];
+  for (const key of ARMOR_LAYER_ORDER) {
+    const weight = contents[key][0]?.system?.armorType;
+    if (Object.hasOwn(ARMOR_WEIGHTS, weight)) armorLayers.push(`systems/worlds-beyond/icons/armor-layers/${key}-${weight}.webp`);
+  }
   const worn = Object.fromEntries(slots.map(slot => [slot.key, slot.filled]));
   const hands = handAssignment(list);
   const handSlots = Object.entries(HAND_SLOTS).map(([key, label]) => {
@@ -338,6 +344,7 @@ export function paperDollContext(items, system = {}, equipment = {}) {
   ].filter(Boolean);
   return {
     slots,
+    armorLayers,
     worn,
     hands: handSlots,
     extraHeld: hands.extra.map(item => item.name).join(", "),
@@ -408,8 +415,20 @@ export function abilityCardView(groups, milestones, requested = "All") {
   };
 }
 
+const STATUS_SECTIONS = [
+  { label: "Conditions", kinds: ["Condition"] },
+  { label: "Abilities & consumables", kinds: ["Ability", "Form", "Consumable"] },
+  { label: "Equipment", kinds: ["Equipment"] },
+  { label: "Other effects", kinds: ["Effect"] }
+];
+
 export function statusContext({ effects }) {
-  return { activeStatuses: effects.statuses, hasForms: effects.hasForms, hasActiveForm: effects.hasActiveForm };
+  const activeStatuses = effects.statuses;
+  const statusSections = STATUS_SECTIONS.map(({ label, kinds }) => ({
+    label,
+    rows: activeStatuses.filter(row => kinds.includes(row.kind))
+  })).filter(section => section.rows.length);
+  return { activeStatuses, statusSections, hasForms: effects.hasForms, hasActiveForm: effects.hasActiveForm };
 }
 
 export function notesContext({ source, isGM }) {

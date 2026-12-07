@@ -4,9 +4,11 @@ These project decisions come from the owner’s supplied [instructions](../AGENT
 
 | Settled decision | Consequence for this project |
 | --- | --- |
+| December 7, 2026. The owner approved the supplied armor cutouts for the Equipment figure. | The chest artwork includes shoulders and upper sleeves. Arm guards cover the forearms. Each piece follows its own equipped weight. |
 | December 6, 2026. The owner selected Equipment layout A. | Use the supplied v9 figure between ten worn slots, followed by both hands and full-width inventory. |
 | Track all four v9 denominations on Equipment. | One platinum equals 1,000 gold, one gold equals 10 silver, and one silver equals 10 copper. [Economy & Pricing](https://app.notion.com/p/41ac72092efb81a1adbbcc76f879a2d6) |
 | The owner selected layout C for Abilities on December 6, 2026. | Place costs, uses and actions on filterable cards, with pools visible above the grid. |
+| The owner selected Status layout A on December 7, 2026. | Group active effects in a register with the timer and available actions on each row. |
 | Foundry is the VTT. The former website is frozen. | Extend Foundry’s sheets, tokens, combat tracker and chat. Rely on native accounts, permissions, saves and synchronization. |
 | Automate approved calculations by default and preserve manual control. | Record whether a value is derived or deliberately overridden when investigating discrepancies. |
 | Pin the supported build and separate development and campaign worlds. | Use the version in AGENTS.md and two clients with distinct GM and player roles for custom combat, movement, transformations and resources. |

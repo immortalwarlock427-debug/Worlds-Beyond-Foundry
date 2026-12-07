@@ -2,6 +2,12 @@
 
 Tasks are ordered by dependency and campaign impact. Paths in the task descriptions are relative to the repository root. See [progress](PROGRESS.md) for dated evidence and the [desktop audit](CHARACTER-SHEET-AUDIT.md) for play-through steps.
 
+### Status register review
+
+The owner reports the register works. The next Equipment review is the [mixed armor swap and reload](CHARACTER-SHEET-AUDIT.md#equipment-folio).
+
+Layout A is ready for the [two-client condition and timer checks](CHARACTER-SHEET-AUDIT.md#status-register).
+
 ### Abilities card review
 
 Layout C is ready for the [owning player and observer checks](CHARACTER-SHEET-AUDIT.md#ability-cards) in the development world.
