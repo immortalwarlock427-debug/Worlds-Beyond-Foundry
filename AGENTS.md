@@ -32,7 +32,7 @@ Before changing sheet presentation or interaction, consult the v9 Archive charac
 - No build step. Foundry loads the files in this repository as they are.
 - Rules math lives in Foundry-free modules (like `module/stats.mjs`) so it can be tested with `node --test`. Sheets and Foundry hooks import from them and don't repeat the math.
 - Scope all CSS under `.worlds-beyond` so it can't restyle Foundry's own windows or other systems.
-- Match the v9 Archive sheet in deep violet: violet backgrounds, lavender accents, Marcellus SC and Alegreya Sans.
+- Match the v9 Archive sheet in deep violet: violet backgrounds, lavender accents, Lora and Source Sans 3.
 
 ## Testing
 
