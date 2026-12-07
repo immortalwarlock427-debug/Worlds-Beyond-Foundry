@@ -142,7 +142,32 @@
               {{#unless editable}}disabled{{/unless}}
             >
           </label>
-          <p class="wb-currency-summary"><span>Total <strong>{{currency.total}} gc</strong></span><span>1 pc = {{currency.goldPerPlatinum}} gc</span></p>
+          <label><span class="wb-eyebrow">Silver coins (sc)</span>
+            <input
+              type="number"
+              name="system.currency.sc"
+              value="{{currency.sc}}"
+              min="0"
+              step="1"
+              aria-label="Silver coins (sc)"
+              {{#unless editable}}disabled{{/unless}}
+            >
+          </label>
+          <label><span class="wb-eyebrow">Copper coins (cc)</span>
+            <input
+              type="number"
+              name="system.currency.cc"
+              value="{{currency.cc}}"
+              min="0"
+              step="1"
+              aria-label="Copper coins (cc)"
+              {{#unless editable}}disabled{{/unless}}
+            >
+          </label>
+          <p class="wb-currency-summary">
+            <span>Total <strong>{{currency.total}} gc</strong></span>
+            <span>1 pc = {{currency.goldPerPlatinum}} gc · 1 gc = {{currency.silverPerGold}} sc · 1 sc = {{currency.copperPerSilver}} cc</span>
+          </p>
         </section>
       </div>
       {{#each equipmentGroups}}

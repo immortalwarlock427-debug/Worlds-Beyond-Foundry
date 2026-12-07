@@ -197,7 +197,9 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       hitDice: new SchemaField({ spent: number(0, { integer: true, min: 0 }) }),
       currency: new SchemaField({
         gc: number(0, { integer: true, min: 0 }),
-        pc: number(0, { integer: true, min: 0 })
+        pc: number(0, { integer: true, min: 0 }),
+        sc: number(0, { integer: true, min: 0 }),
+        cc: number(0, { integer: true, min: 0 })
       }),
       overrides: new SchemaField({
         hitDie: new StringField({ required: true, nullable: false, initial: "", blank: true }),
