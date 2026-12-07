@@ -2,6 +2,7 @@
 
 ## Indexed Details ledger (0.72.0)
 
+- Roll hit dice from the Character card or Details → Vitals & rest. Choose the number of uses and add the VIT modifier to each die. Attribute roll buttons have larger circles and smaller modifier text.
 - Details groups character edits into eight indexed sections, with source lines on archetype cards and overrides beside the values they replace. Character shortcuts open the corresponding editor. Block, Dodge and Parry are available on Character.
 - The existing character-tab stylesheet loads the ledger layout when a running Foundry server still has the previous manifest in memory. The section rail stays beside the cards down to a sheet width of 741 px.
 

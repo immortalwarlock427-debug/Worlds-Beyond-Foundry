@@ -13,15 +13,16 @@ const fullHealth = actor => {
 };
 
 export async function promptShortRest(actor) {
-  if (!actor.isOwner || actor.type !== "character" || fullHealth(actor)) return;
+  if (!actor.isOwner || actor.type !== "character") return;
   const pool = hitDicePool(actor.system);
   restDiceCount(actor.system);
   const choice = await foundry.applications.api.DialogV2.input({
     classes: [SCOPE, "wb-roll-dialog"],
     position: { width: 360 },
-    window: { title: "Short rest" },
+    window: { title: "Roll hit dice" },
     content: await render("short-rest-dialog", {
       ...pool,
+      atFullHealth: actor.system.health.damage <= 0,
       die: actor.system.core.hitDie,
       modifier: formatModifier(actor.system.stats.vit.mod)
     }),

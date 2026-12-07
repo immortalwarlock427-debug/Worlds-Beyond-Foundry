@@ -71,7 +71,8 @@
 .worlds-beyond .wb-ledger-cards h3 { margin: 0; color: var(--wb-accent-strong); font: 14px/1.4 var(--wb-font-display); text-transform: uppercase; letter-spacing: .14em; }
 .worlds-beyond .wb-ledger-stat { display: grid; grid-template-columns: auto minmax(0,1fr) minmax(46px,18%); align-items: center; gap: 8px; padding: 10px; }
 .worlds-beyond .wb-ledger-stat + .wb-ledger-stat { border-top: 1px solid var(--wb-line-soft); }
-.worlds-beyond.wb-character-sheet .wb-ledger-stat .wb-folio-mod { width: 48px; height: 48px; margin: 0; padding: 0; }
+.worlds-beyond.wb-character-sheet .wb-ledger-stat .wb-folio-mod { width: 54px; height: 54px; margin: 0; padding: 0; gap: 1px; }
+.worlds-beyond.wb-character-sheet .wb-ledger-stat .wb-folio-mod strong { font-size: 19px; }
 .worlds-beyond .wb-ledger-stat-name { color: var(--wb-muted); font: 12px var(--wb-font-body); }
 .worlds-beyond .wb-ledger-stat-name b { color: var(--wb-ink); font: 16px var(--wb-font-display); }
 .worlds-beyond .wb-ledger-pips { display: flex; gap: 4px; margin-top: 4px; }

@@ -34,7 +34,10 @@
     </div>
     {{/each}}
   </section>
-    <p class="wb-hit-dice-count">Hit dice <strong>{{hitDice.remaining}} / {{hitDice.max}}</strong></p>
+<div class="wb-section-heading">
+  <span>Hit dice <strong>{{hitDice.remaining}} / {{hitDice.max}}</strong></span>
+  <button type="button" data-action="shortRest" {{#unless editable}}disabled{{/unless}}>Roll hit dice</button>
+</div>
 <div class="wb-adjust-grid">
       <label class="wb-override-label"><span>Hit dice spent</span><input
         type="number"

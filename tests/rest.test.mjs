@@ -131,6 +131,28 @@ test("each selected use rolls the complete current hit die plus VIT and commits 
   assert.equal(f.calls.renders[0].context.remaining, 1);
 });
 
+test("choosing three hit dice adds the VIT modifier three times and spends three uses", async () => {
+  // d10 results of 1, 5 and 10 with VIT +3.
+  const f = fixture([4, 8, 13]);
+  f.fail.choice = { count: 3 };
+  await promptShortRest(f.actor);
+  assert.deepEqual(
+    f.calls.rolls.map(roll => [roll.formula, roll.data.mod]),
+    Array(3).fill(["(1d10) + @mod", 3])
+  );
+  assert.equal(f.actor.system.health.value, 85);
+  assert.equal(f.actor.system.hitDice.spent, 5);
+});
+
+test("the hit-dice prompt explains full Health and confirmation spends nothing", async () => {
+  const f = fixture();
+  Object.assign(f.actor.system.health, { damage: 0, value: 100 });
+  await promptShortRest(f.actor);
+  assert.equal(f.calls.renders[0].context.atFullHealth, true);
+  assert.equal(f.calls.rolls.length, 0);
+  assert.equal(f.calls.updates.length, 0);
+});
+
 test("short rest uses the maximum, heals below-zero characters and leaves full/overflow Health unchanged", async () => {
   const f = fixture([100]);
   f.actor.system.health.damage = 110;

@@ -210,11 +210,17 @@
         </div>
         <ol class="wb-folio-exhaustion-track" aria-hidden="true">{{#each folio.exhaustion}}<li class="{{#if lit}}is-lit{{/if}}">{{n}}</li>{{/each}}</ol>
       </div>
-      <div class="wb-folio-card wb-folio-pool" tabindex="0" data-tooltip="Hit dice left for short rests · refill on a long rest">
-        <span class="wb-folio-card-head"><img src="systems/worlds-beyond/icons/folio-hitdie.webp" alt=""><span class="wb-eyebrow">Hit die</span></span>
+      <button
+        type="button"
+        class="wb-folio-card wb-folio-pool"
+        data-action="shortRest"
+        data-tooltip="Choose hit dice to roll for healing"
+        {{#unless editable}}disabled{{/unless}}
+      >
+        <span class="wb-folio-card-head"><img src="systems/worlds-beyond/icons/folio-hitdie.webp" alt=""><span class="wb-eyebrow">Roll hit dice</span></span>
         <span class="wb-folio-number">{{#if system.core.hitDie}}{{system.core.hitDie}}{{else}}—{{/if}}</span>
         <small class="wb-folio-hint">{{hitDice.remaining}} / {{hitDice.max}} left</small>
-      </div>
+      </button>
     </section>
 
     <section class="wb-folio-defenses" aria-label="Defenses and movement">
