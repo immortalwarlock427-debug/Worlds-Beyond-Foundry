@@ -118,8 +118,11 @@ test("sheet presenters preserve earned bases, adjustments, reset scores and lite
   assert.equal(str.pips[0].lit, true);
   assert.match(view.folio.groups.left[1].stats.find(row => row.key === "agl").sources, /Armor: −2/);
   assert.equal(view.overviewClass, "Arcanist");
-  assert.equal(view.characterDetails.find(row => row.key === "class").value, "  Arcanist  ");
-  assert.equal(view.characterDetails.find(row => row.key === "notes").value, "First line\n120.4 <literal>");
+  const [particulars, chronicle] = view.notesSections;
+  assert.deepEqual(particulars.fields.map(field => field.key), ["class", "race", "background", "appearance"]);
+  assert.deepEqual(chronicle.fields.map(field => field.key), ["backstory", "notes"]);
+  assert.equal(particulars.fields[0].value, "  Arcanist  ");
+  assert.equal(chronicle.fields[1].value, "First line\n120.4 <literal>");
   assert.deepEqual({ system: f.system, source: f.source }, before);
 });
 

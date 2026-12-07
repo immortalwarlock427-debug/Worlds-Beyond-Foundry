@@ -126,6 +126,11 @@ Enable **Tokens block movement** in the disposable development world. Give A a f
 - [ ] Switch to a form and back to Base. Verify form-specific abilities, the option to show abilities from other forms, visible pools, and the saved form loadout. Check an unlocked milestone and its manual uses tracker.
 - [ ] As an observer, browse the card filters and rule references. Confirm that spending, creating and deleting remain disabled.
 
+## Notes folio
+
+- [ ] As the owning player, add two paragraphs to Backstory and Notes on a disposable character. Switch tabs, reopen the sheet and refresh. Compare the line breaks and full text on the GM sheet.
+- [ ] As an observer, read the same fields and confirm the text is read-only and the DM activity log is hidden. Resize the sheet until the two panels stack.
+
 ## Equipment folio
 
 - [ ] In the development world, equip a heavy chest and a light hood on an owned actor. Both clients should see plate shoulders and a hood. Swap the chest to light, stow the hood, then reopen both sheets. Check the vest and bare head against the slot labels.

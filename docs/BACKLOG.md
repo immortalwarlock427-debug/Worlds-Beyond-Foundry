@@ -2,6 +2,10 @@
 
 Tasks are ordered by dependency and campaign impact. Paths in the task descriptions are relative to the repository root. See [progress](PROGRESS.md) for dated evidence and the [desktop audit](CHARACTER-SHEET-AUDIT.md) for play-through steps.
 
+### Notes folio review
+
+The owner reports worn armor artwork works. Review the [Notes text and permissions checks](CHARACTER-SHEET-AUDIT.md#notes-folio) on the development build.
+
 ### Status register review
 
 The owner reports the register works. The next Equipment review is the [mixed armor swap and reload](CHARACTER-SHEET-AUDIT.md#equipment-folio).

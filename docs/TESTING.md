@@ -1,5 +1,9 @@
 # Testing Worlds Beyond
 
+## Notes folio, 0.77.0
+
+All 784 Node tests passed. The character-context regression checks membership and order in both panels, preserves literal multiline text and verifies the source actor data stays untouched during preparation.
+
 ## Equipment armor artwork, 0.76.0
 
 The paper-doll regressions check all 15 artwork paths, drawing order, mixed weights, duplicate items in one slot, stowing and unrecognized weights. Check player and GM synchronization and persistence in the [Equipment folio audit](CHARACTER-SHEET-AUDIT.md#equipment-folio).

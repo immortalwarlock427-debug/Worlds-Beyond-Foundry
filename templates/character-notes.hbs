@@ -1,24 +1,34 @@
-  <section class="tab wb-sheet-panel {{tabs.notes.cssClass}}" data-group="sheet" data-tab="notes" data-record-tab aria-label="Notes">
-  <section class="wb-character-details" aria-label="Character details and notes">
-    <header class="wb-record-heading"><div><span class="wb-eyebrow">The personal chronicle</span><h2 class="wb-section-title">Character details &amp; notes</h2></div><span
-      class="wb-record-seal"
-      aria-hidden="true"
-    ><i class="fa-solid fa-feather-pointed"></i></span></header>
-    {{#if canViewSheetLog}}<button type="button" data-action="sheetLog" class="wb-dm-log-open"><i class="fa-solid fa-book" aria-hidden="true"></i> Open DM activity log</button>{{/if}}
-    <div class="wb-character-details-grid">
-      {{#each characterDetails}}
-      <div class="wb-character-detail {{#if wide}}wb-character-detail-wide{{/if}}">
-        {{#if @root.editable}}
-        <label><span class="wb-eyebrow">{{label}}</span>
-          {{#if rows}}<textarea name="system.details.{{key}}" rows="{{rows}}" placeholder="{{placeholder}}">{{value}}</textarea>
-          {{else}}<input type="text" name="system.details.{{key}}" value="{{value}}" placeholder="{{placeholder}}">{{/if}}
-        </label>
-        {{else}}
-        <h3 class="wb-eyebrow">{{label}}</h3>
-        {{#if value}}<div class="wb-character-detail-text">{{value}}</div>{{else}}<p class="wb-empty">Not entered</p>{{/if}}
-        {{/if}}
-      </div>
+<section class="tab wb-sheet-panel {{tabs.notes.cssClass}}" data-group="sheet" data-tab="notes" data-record-tab aria-label="Notes">
+  <section aria-label="Archive entry">
+    <header class="wb-notes-heading">
+      <h2>Archive entry</h2>
+      {{#if canViewSheetLog}}
+      <button type="button" data-action="sheetLog"><i class="fa-solid fa-book" aria-hidden="true"></i> Open DM activity log</button>
+      {{/if}}
+    </header>
+    <div class="wb-notes-folio">
+      {{#each notesSections}}
+      <section class="wb-notes-section" aria-label="{{label}}">
+        <h3>{{label}}</h3>
+        {{#each fields}}
+        <div class="wb-character-detail">
+          {{#if @root.editable}}
+          <label>
+            <span class="wb-notes-label">{{label}}</span>
+            {{#if rows}}
+            <textarea name="system.details.{{key}}" rows="{{rows}}" placeholder="{{placeholder}}">{{value}}</textarea>
+            {{else}}
+            <input type="text" name="system.details.{{key}}" value="{{value}}" placeholder="{{placeholder}}">
+            {{/if}}
+          </label>
+          {{else}}
+          <h4 class="wb-notes-label">{{label}}</h4>
+          {{#if value}}<div class="wb-character-detail-text">{{value}}</div>{{else}}<p class="wb-empty">Not entered</p>{{/if}}
+          {{/if}}
+        </div>
+        {{/each}}
+      </section>
       {{/each}}
     </div>
   </section>
-  </section>
+</section>
