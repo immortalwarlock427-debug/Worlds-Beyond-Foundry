@@ -11,7 +11,7 @@
             class="wb-folio-stat {{#if manual}}is-manual{{/if}} {{#if adjusted}}is-adjusted{{/if}}"
             data-action="rollStat"
             data-stat="{{key}}"
-            title="{{label}} {{value}} · {{modLabel}} · Check or save{{#if sources}} · {{sources}}{{/if}}"
+            data-tooltip="{{tooltip}}"
             aria-label="{{label}} {{value}}, modifier {{modLabel}}. Roll a check or save."
             {{#unless @root.editable}}disabled{{/unless}}
           >
@@ -90,7 +90,7 @@
             class="wb-folio-stat {{#if manual}}is-manual{{/if}} {{#if adjusted}}is-adjusted{{/if}}"
             data-action="rollStat"
             data-stat="{{key}}"
-            title="{{label}} {{value}} · {{modLabel}} · Check or save{{#if sources}} · {{sources}}{{/if}}"
+            data-tooltip="{{tooltip}}"
             aria-label="{{label}} {{value}}, modifier {{modLabel}}. Roll a check or save."
             {{#unless @root.editable}}disabled{{/unless}}
           >
@@ -110,7 +110,7 @@
       </div>
     </section>
 
-    <section class="wb-folio-vitals" aria-label="Health and exhaustion">
+    <section class="wb-folio-vitals {{#unless overviewPools.length}}is-single{{/unless}}" aria-label="Health and class resources">
       <div class="wb-folio-card wb-folio-health {{#if overviewHealth.low}}is-low{{/if}} {{#if overviewHealth.overflow}}is-overflow{{/if}}">
         <button
           type="button"
@@ -138,14 +138,23 @@
           {{#if dying.canTreat}}<button type="button" data-action="dying" data-operation="treat" data-tooltip="10 minutes after combat: back to 1 Health" {{#unless editable}}disabled{{/unless}}>Treat</button>{{/if}}
         </div>{{/if}}
       </div>
-      <div class="wb-folio-card wb-folio-exhaustion" data-tooltip="{{exhaustion.summary}}{{#unless exhaustion.automated}} · Automation off{{/unless}}">
-        <div class="wb-folio-card-head">
-          <img src="systems/worlds-beyond/icons/folio-exhaustion.webp" alt="">
-          <button type="button" class="wb-folio-link" data-action="overviewEdit" data-field="system.exhaustion"><span class="wb-eyebrow">Exhaustion</span> <strong>{{exhaustion.level}}/10</strong></button>
-          {{#if exhaustion.automated}}<button type="button" class="wb-folio-chip-button" data-action="overexert" data-tooltip="Once per own turn: +5 AP and +1 exhaustion" {{#unless exhaustion.ready}}disabled{{/unless}} {{#unless editable}}disabled{{/unless}}>Overexert</button>{{/if}}
-        </div>
-        <ol class="wb-folio-exhaustion-track" aria-hidden="true">{{#each folio.exhaustion}}<li class="{{#if lit}}is-lit{{/if}}">{{n}}</li>{{/each}}</ol>
-      </div>
+      {{#if overviewPools.length}}<div class="wb-folio-card wb-folio-resources">{{#each overviewPools}}<button
+        type="button"
+        class="wb-folio-resource {{#if overflow}}is-overflow{{/if}}"
+        data-action="overviewEdit"
+        data-field="resourceValues.{{key}}"
+        data-tooltip="{{sources}}"
+      ><span class="wb-folio-card-head"><img src="systems/worlds-beyond/icons/folio-resource.webp" alt=""><span class="wb-eyebrow">{{label}}</span><span class="wb-folio-resource-value">{{#if percentUnavailable}}—%{{else}}{{#if percent}}{{inputValue}}%{{else}}{{value}} <small>/ {{max}}</small>{{/if}}{{/if}}</span></span>
+        <span
+          class="wb-overview-meter"
+          role="progressbar"
+          aria-label="{{label}}"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="{{meterPercent}}"
+          aria-valuetext="{{value}} points; maximum {{max}}"
+        ><span style="width:{{meterPercent}}%;{{barStyle}}"></span></span>{{#if overflow}}<small class="wb-overflow-note">Above maximum</small>{{/if}}
+      </button>{{/each}}</div>{{/if}}
     </section>
 
     {{#with overviewEconomy.[0]}}<section class="wb-folio-card wb-folio-ap {{#if overflow}}is-overflow{{/if}}" aria-label="Action Points">
@@ -172,7 +181,7 @@
       >{{#each @root.folio.ap.pips}}<li class="{{#if lit}}is-lit{{/if}} {{#if open}}is-open{{/if}} {{#if bonus}}is-bonus{{/if}}"><span>{{n}}</span><small>{{label}}</small></li>{{/each}}</ol>
     </section>{{/with}}
 
-    <section class="wb-folio-pools" aria-label="Reactions, Wonder and resources">
+    <section class="wb-folio-pools" aria-label="Reactions, Wonder, exhaustion and hit die">
       {{#with overviewEconomy.[1]}}<button
         type="button"
         class="wb-folio-card wb-folio-pool {{#if overflow}}is-overflow{{/if}}"
@@ -193,24 +202,14 @@
         <span class="wb-folio-number">{{value}} <small>/ {{max}}</small></span>
         <span class="wb-folio-marks is-diamond" aria-hidden="true">{{#each @root.folio.wonderMarks}}<i class="{{#if lit}}is-lit{{/if}} {{#if bonus}}is-bonus{{/if}}"></i>{{/each}}</span>
       </button>{{/with}}
-      {{#each overviewPools}}<button
-        type="button"
-        class="wb-folio-card wb-folio-pool {{#if overflow}}is-overflow{{/if}}"
-        data-action="overviewEdit"
-        data-field="resourceValues.{{key}}"
-        data-tooltip="{{value}} / {{max}} points · {{sources}}"
-      ><span class="wb-folio-card-head"><img src="systems/worlds-beyond/icons/folio-resource.webp" alt=""><span class="wb-eyebrow">{{label}}</span></span>
-        <span class="wb-folio-number">{{#if percentUnavailable}}—%{{else}}{{#if percent}}{{inputValue}}%{{else}}{{value}} <small>/ {{max}}</small>{{/if}}{{/if}}</span>
-        <span
-          class="wb-overview-meter"
-          role="progressbar"
-          aria-label="{{label}}"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="{{meterPercent}}"
-          aria-valuetext="{{value}} points; maximum {{max}}"
-        ><span style="width:{{meterPercent}}%;{{barStyle}}"></span></span>{{#if overflow}}<small class="wb-overflow-note">Above maximum</small>{{/if}}
-      </button>{{/each}}
+      <div class="wb-folio-card wb-folio-pool wb-folio-exhaustion" data-tooltip="{{exhaustion.summary}}{{#unless exhaustion.automated}} · Automation off{{/unless}}">
+        <div class="wb-folio-card-head">
+          <img src="systems/worlds-beyond/icons/folio-exhaustion.webp" alt="">
+          <button type="button" class="wb-folio-link" data-action="overviewEdit" data-field="system.exhaustion"><span class="wb-eyebrow">Exhaustion</span> <strong>{{exhaustion.level}}/10</strong></button>
+          {{#if exhaustion.automated}}<button type="button" class="wb-folio-chip-button" data-action="overexert" data-tooltip="Once per own turn: +5 AP and +1 exhaustion" {{#unless exhaustion.ready}}disabled{{/unless}} {{#unless editable}}disabled{{/unless}}>Overexert</button>{{/if}}
+        </div>
+        <ol class="wb-folio-exhaustion-track" aria-hidden="true">{{#each folio.exhaustion}}<li class="{{#if lit}}is-lit{{/if}}">{{n}}</li>{{/each}}</ol>
+      </div>
       <div class="wb-folio-card wb-folio-pool" tabindex="0" data-tooltip="Hit dice left for short rests · refill on a long rest">
         <span class="wb-folio-card-head"><img src="systems/worlds-beyond/icons/folio-hitdie.webp" alt=""><span class="wb-eyebrow">Hit die</span></span>
         <span class="wb-folio-number">{{#if system.core.hitDie}}{{system.core.hitDie}}{{else}}—{{/if}}</span>
