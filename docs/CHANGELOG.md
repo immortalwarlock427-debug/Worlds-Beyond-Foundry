@@ -1,5 +1,11 @@
 # Worlds Beyond project changelog
 
+## December 6, 2026 — Character page polish
+
+- The portrait frame is wider than its column and runs behind the archetype panels, as on the v9 sheet. The portrait is larger.
+- Class resources sit beside Health. Exhaustion moved to a compact card beside Reactions and Wonder.
+- Short hover reminders: each stat shows how its modifier is worked out, and the AP, Reactions, Wonder and Health tooltips are reworded.
+
 ## December 6, 2026 — Archive Folio character page (0.71.0)
 
 - The sheet uses the v9 Archive purple. The Character page groups the eight stats into Tank, Elusive, Tactician and Leader panels around an arched portrait frame. It adds an AP track with level markers and cost chips, an Exhaustion track and formula hints on the defenses.
