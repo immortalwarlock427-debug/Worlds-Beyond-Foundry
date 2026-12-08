@@ -6,6 +6,10 @@ The original planning folder held eight untracked Markdown records in a Git root
 
 The documentation branch starts at GitHub main `5974a0ccc288afb8fdb46befc2428c7734d9d529` (PR #122). That merge and the audited commit below share tree `09ffad6103fd8cbc5918fe84f17b4c3be18d7352`. The repository README indexes the consolidated records. No game-system release or deployment accompanied this change.
 
+## WB-006 paid form retry — December 8, 2026
+
+On the 0.77.0 source from main `741a5bf`, the activation test charged 10 points from a pool at 40/100 before raising its maximum to 200. A simulated chat failure then restored 40/100, AP, uses and the Base form state. Retrying once left 30/200 and returning to Base left 30/100. Both operations used document doubles. The [desktop audit](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides) covers the corresponding refused placement, successful retry and two-client reload.
+
 ## WB-001 source baseline
 
 The read-only audit used the clean branch `codex/audit-current-combat` at `f953a20a00a641593cea95c515a75ea16244a745`. The installed package and source checkout matched byte for byte at all 315 tracked paths, with no missing or extra installed files. Compared with committed blobs, 196 matched directly and 119 differed only by CRLF conversion. This covered 113 modules, 29 templates, three stylesheets, assets, tests and documentation. The comparison describes the installation before the documentation consolidation. No running Foundry client was inspected.

@@ -11,6 +11,7 @@ import {
 } from "../module/form-loadout-core.mjs";
 import { syncFormLoadout, copyFormEquipment, setCharacterPortrait, registerFormLoadouts } from "../module/form-loadouts.mjs";
 import { reversibleAction } from "../module/action-support.mjs";
+import { applyFormMaximum, customPool } from "../module/resources.mjs";
 globalThis.foundry = {
   abstract: { TypeDataModel: class {} },
   applications: { api: { DocumentSheetV2: class {}, HandlebarsApplicationMixin: base => base }, sheets: { ItemSheetV2: class {} } }
@@ -818,21 +819,27 @@ test("a failed form-to-form post restores the original preset definition, curren
   assert.equal(f.shield.system.equipped, false);
   assert.equal(f.actor.img, "first.png");
 });
-test("form caps preserve current resource points through entry and exit", async () => {
-  const { actor, first } = fixture();
+function prepareFormResource(actor, spent) {
   const id = "BloodResource001";
-  actor.system.customResources = { [id]: { max: 100, value: 101, spent: -1 } };
-  first.system.loadout.resourceMaxima = { [id]: 200 };
+  const prepare = spent => {
+    const form = actor.getFlag("worlds-beyond", "formLoadoutState")?.formResources;
+    const source = { baseMax: 100, spent };
+    actor.system.customResources[id] = { ...source, ...applyFormMaximum(customPool(source), spent, form?.maxima[id], form?.name) };
+  };
+  prepare(spent);
   const update = actor.update.bind(actor);
   actor.update = async (...args) => {
     await update(...args);
-    const cap = actor.getFlag("worlds-beyond", "formLoadoutState")?.formResources?.maxima?.[id];
-    const pool = actor.system.customResources[id];
-    pool.max = cap ?? 100;
-    pool.normalMax = cap == null ? undefined : 100;
-    pool.value = pool.max - pool.spent;
+    prepare(actor.system.customResources[id].spent);
     return actor;
   };
+  return id;
+}
+
+test("form caps preserve current resource points through entry and exit", async () => {
+  const { actor, first } = fixture();
+  const id = prepareFormResource(actor, -1);
+  first.system.loadout.resourceMaxima = { [id]: 200 };
   first.system.effectsActive = true;
   await sync(actor);
   assert.equal(actor.system.customResources[id].max, 200);
@@ -843,4 +850,34 @@ test("form caps preserve current resource points through entry and exit", async 
   assert.equal(actor.system.customResources[id].max, 100);
   assert.equal(actor.system.customResources[id].value, 101);
   assert.equal(actor.system.customResources[id].spent, -1);
+});
+
+test("a failed paid transformation refunds the pool it caps and retry charges its percentage only once", async () => {
+  const { actor, first } = fixture();
+  const id = prepareFormResource(actor, 60);
+  first.system.loadout.resourceMaxima = { [id]: 200 };
+  Object.assign(first.system, { resourceId: id, resourceCost: 10, resourceUnit: "percent" });
+
+  const state = () => {
+    const { value, max, spent } = actor.system.customResources[id];
+    return { value, max, spent, ap: actor.system.ap.value, usesSpent: first.system.uses.spent, active: first.system.effectsActive };
+  };
+  const base = { value: 40, max: 100, spent: 60, ap: 17, usesSpent: 1, active: false };
+  assert.deepEqual(state(), base);
+  const paid = { value: 30, max: 200, spent: 170, ap: 14, usesSpent: 2, active: true };
+  const chat = foundry.documents.ChatMessage.implementation;
+  const create = chat.create;
+  chat.create = async () => {
+    assert.deepEqual(state(), paid);
+    throw new Error("chat unavailable");
+  };
+  await assert.rejects(useAbility(actor, first.id), /chat unavailable/);
+  assert.deepEqual(state(), base);
+  assert.equal(actor.getFlag("worlds-beyond", "formLoadoutState"), undefined);
+
+  chat.create = create;
+  await useAbility(actor, first.id);
+  assert.deepEqual(state(), paid);
+  await returnToBase(actor);
+  assert.deepEqual(state(), { ...paid, max: 100, spent: 70, active: false });
 });
