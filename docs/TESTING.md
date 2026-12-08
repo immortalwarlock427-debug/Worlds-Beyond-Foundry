@@ -30,6 +30,8 @@ Foundry VTT v14 build 365 (`14.365`) is the target. The WB-001 source and instal
 
 ## Automated regressions
 
+On December 8, 2026, `node --test tests/form-loadouts.test.mjs tests/resources.test.mjs` passed all 50 tests on Node v24.21.0. The full `node --test` suite passed all 785 with zero skips, cancellations or todos. The new paid-form case uses the production resource calculations and injects a chat failure after payment and transformation, so it exercises compensation as well as the successful retry.
+
 From the source root record the revision, branch and working-tree status, followed by `node --version` and `npm --version`. Run `npm test` and capture the exit code immediately (`$LASTEXITCODE` in PowerShell). The [package script](../package.json) invokes `node --test`. The [CI workflow](../.github/workflows/tests.yml) runs the same suite on Ubuntu with Node 24 for pull requests and pushes to main.
 
 Report tests, passes, failures, skips, cancellations, todos and the names and diagnostics of failures. Rerun each failing file with `node --test tests/<filename>.test.mjs` and retain the original suite result. Check Git status afterward. Record results and environment limits in [progress](PROGRESS.md).

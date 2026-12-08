@@ -70,6 +70,7 @@ Layout A and four-denomination currency are implemented for owner review. Run th
 
 - **Priority / status / assignment:** Normal · In progress · Automated form and resource checks passed. [Development-world sign-off](CHARACTER-SHEET-AUDIT.md#wb-006-form-placement-and-resource-overrides) needs a configured disposable form.
 - **Objective:** Follow one transformation through activation, reload and reversion on disposable tokens.
+- **Paid form retry:** The [automated payment and refund check](PROGRESS.md#wb-006-paid-form-retry--december-8-2026) passed. Verify the owning player and GM see the same balance after refused placement, retry and reload.
 - **Dependencies:** WB-001, WB-003 and a test form with a larger footprint, portrait and resource maximum.
 - **Files:** `docs/ABILITIES-FORMS.md`, `docs/RESOURCES.md`, `module/form-token-core.mjs`.
 - **Acceptance criteria:** Record token size, portrait, form-specific maximum and manual value before, during and after transformation. Identify any divergence between clients or unintended change to the base actor.

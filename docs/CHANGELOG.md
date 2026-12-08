@@ -4,6 +4,10 @@
 
 Notes groups Particulars beside a wider Chronicle. Backstory and Notes have tall, vertically resizable writing areas. Narrow sheets stack the panels.
 
+## Paid form verification (0.77.0)
+
+Added regression coverage for a transformation that charges a percentage of the pool whose maximum it changes. The desktop audit includes expected balances for a refused placement, successful retry and return to Base.
+
 ## Worn armor artwork (0.76.0)
 
 The Equipment mannequin wears the selected light, medium or heavy artwork independently for each of its five armor slots.
