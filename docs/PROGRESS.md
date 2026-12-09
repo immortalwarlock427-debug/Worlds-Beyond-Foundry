@@ -42,6 +42,23 @@ The owner subsequently reported joining from a player session, controlling the a
 
 ## WB-004 combat exchange — November 25, 2026
 
+### WB-004 strike Undo after Death's Mercy
+
+On December 9, 2026 at `741a5bf`, a terminal probe connected the strike fixture's Actor update to the registered Death's Mercy `preUpdateActor` hook. The defender started at 5/100 Health, level 5, effective VIT 15, zero Trauma, zero reactions and AR 6. A two-handed weapon applied 3 effective armor. Each case used a fresh actor. After applying the hit, the probe lowered current Health by 2 as a sheet correction, then used the GM result card's Undo. The expected final Health was 3 in every case.
+
+| Application | Rolled damage | After armor | Health after hit | Health after correction | Health after Undo |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Automatic | 13 | 10 | −5 | −7 | 3 |
+| GM Apply from card | 13 | 10 | −5 | −7 | 3 |
+| Automatic | 33 | 30 | −10 | −12 | 18 |
+| GM Apply from card | 33 | 30 | −10 | −12 | 18 |
+
+In both capped cases only 15 Health was lost. The strike card stored 30 as its amount and Undo restored 30. The automatic result text already calculates how much reached Health. The GM Apply path also needs to capture the retained change when it applies the hit. Existing cards may lack that information.
+
+The [desktop check](CHARACTER-SHEET-AUDIT.md#strike-undo-after-deaths-mercy) remains open. This probe covered Health arithmetic with Foundry stand-ins. It did not exercise status transitions, reload or player synchronization.
+
+#### Earlier weapon exchange
+
 On Windows with Node v24.21.0, 110 focused tests passed at `bb46b6e` (exit 0, zero failures, skips, cancellations or todos). Coverage included AP, weapon attacks, target selection, defender routing, Dodge, Block, Parry, mitigation and result application. Foundry adapters used test doubles. One test rolled 16 damage against AR 6 with a two-handed weapon. The exchange applied 3 effective armor and Block 10, leaving 3 damage.
 
 ```powershell

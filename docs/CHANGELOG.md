@@ -8,6 +8,10 @@ Notes groups Particulars beside a wider Chronicle. Backstory and Notes have tall
 
 The Equipment mannequin wears the selected light, medium or heavy artwork independently for each of its five armor slots.
 
+## Strike result audit (0.77.0)
+
+Recorded a result-card Undo discrepancy after Death's Mercy caps weapon damage. The desktop audit now covers both automatic damage and GM Apply with a later manual Health correction.
+
 ## Status register (0.75.0)
 
 Status lists active conditions, abilities and consumables, and equipment in compact groups. Additional effects have their own section. Each row shows its source and summary, with available timers and actions alongside it.
