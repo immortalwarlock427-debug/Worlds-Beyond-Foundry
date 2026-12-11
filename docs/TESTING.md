@@ -36,6 +36,8 @@ Report tests, passes, failures, skips, cancellations, todos and the names and di
 
 ## Desktop and multiplayer
 
+On December 11, 2026 at `579efe7`, the strike tests passed 13/13 and the full suite passed 784/784 on Node v24.21.0. A separate four-case [retry probe](PROGRESS.md#retry-after-a-strike-card-fails-to-save) exercised a failed card save after the Actor saved. Both failure cases duplicated the change on retry. Both successful-save controls passed. Live multiplayer verification remains pending.
+
 Follow the [desktop sheet and combat audit](CHARACTER-SHEET-AUDIT.md) in the owner-designated disposable development world. Record the world, Foundry build, system version, enabled modules and automation settings. Use distinct GM and player sessions with a player-owned actor, a linked token and an unlinked copy. Compare the approved expected result, starting and ending values, permissions and persistence after reload. Record console errors and the first reproducible failure. Keep manual evidence and untested cases distinct from automated results. Record defects in the [backlog](BACKLOG.md) and reserve beta sign-off for the [tower encounters](ROADMAP.md#campaign-milestones).
 
 On December 9, 2026 at `741a5bf`, `node --test tests/strike.test.mjs tests/death-core.test.mjs tests/death-health-snapshots.test.mjs tests/turn-damage.test.mjs` passed 41/41. The full `node --test` passed 784/784 on Windows with Node v24.21.0, with zero failures, cancellations, skips or todos. A separate [WB-004 strike Undo probe](PROGRESS.md#wb-004-strike-undo-after-deaths-mercy) reproduced two capped-damage discrepancies outside that suite.

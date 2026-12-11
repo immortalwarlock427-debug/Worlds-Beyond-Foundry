@@ -57,6 +57,17 @@ In both capped cases only 15 Health was lost. The strike card stored 30 as its a
 
 The [desktop check](CHARACTER-SHEET-AUDIT.md#strike-undo-after-deaths-mercy) remains open. This probe covered Health arithmetic with Foundry stand-ins. It did not exercise status transitions, reload or player synchronization.
 
+#### Retry after a strike card fails to save
+
+On December 11 at `579efe7`, an in-memory Node fixture called the production `changeResultHealth` handler twice on the same GM card for a 10-damage hit. The Actor update succeeded each time. The fixture made the first `ChatMessage.setFlag` call reject and allowed the retry to save. Both operations changed Health twice.
+
+| Operation | Starting damage | Damage after first click | Damage after retry | Expected after retry |
+| --- | ---: | ---: | ---: | ---: |
+| Apply | 20 | 30 | 40 | 30 |
+| Undo | 30 | 20 | 10 | 20 |
+
+With both saves succeeding, the second click correctly left damage at 30 and 20 respectively. This case also affects ordinary uncapped hits. The live frequency of card-write failures is unknown. If a GM sees an error after Apply or Undo, compare the defender's Health with the starting value before attempting the action again.
+
 #### Earlier weapon exchange
 
 On Windows with Node v24.21.0, 110 focused tests passed at `bb46b6e` (exit 0, zero failures, skips, cancellations or todos). Coverage included AP, weapon attacks, target selection, defender routing, Dodge, Block, Parry, mitigation and result application. Foundry adapters used test doubles. One test rolled 16 damage against AR 6 with a two-handed weapon. The exchange applied 3 effective armor and Block 10, leaving 3 damage.

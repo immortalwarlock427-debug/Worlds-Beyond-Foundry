@@ -49,6 +49,8 @@ Layout A and four-denomination currency are implemented for owner review. Run th
 
 ### WB-004 — Verify one complete combat exchange
 
+- If Health saves and the strike card fails to save, retrying Apply or Undo must apply the Health change only once. The [retry probe](PROGRESS.md#retry-after-a-strike-card-fails-to-save) reproduced duplicate changes on an uncapped hit.
+
 - **Strike Undo after Death's Mercy:** A result card can restore more Health than a capped hit removed. This occurs with automatic damage and with GM Apply. The [four-case reproduction](PROGRESS.md#wb-004-strike-undo-after-deaths-mercy) includes a later sheet correction. Verify the capped case in the development world. A fix must retain the actual loss for each application, reverse it once and preserve intervening Health changes.
 - **Priority / status / assignment:** High · In progress · Focused automated tests passed. The owner reported a live Parry success on December 6, 2026. Dodge, Block and the two-client comparison are pending.
 - **Objective:** Verify a targeted attack from sheet input to persisted AP and Health.
