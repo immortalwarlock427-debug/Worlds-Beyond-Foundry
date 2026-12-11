@@ -90,6 +90,12 @@ After the ordinary WB-004 check, use the same linked A as a combatant in two dis
 
 For the reverse check, reset A's Parry use in the second encounter using the sheet, select the first encounter and spend Parry there. Restore one reaction, select the second encounter again on both clients and repeat the hit. The sheet should show Parry available. The terminal reproduction omitted it from the prompt. Record the encounter, round, sheet state and offered buttons for each attempt.
 
+#### Strike Undo after Death's Mercy
+
+In **Worlds Beyond — Development Testing**, use a disposable defender at 5/100 Health with a Death Threshold of 20 (for example, level 5, effective VIT 15 and zero Trauma). Enable death automation. Use an ordinary weapon without Bleed, leave the defender with zero reactions and keep the turn fixed. With automatic damage on, resolve a hit dealing more than 15 damage after mitigation. Record that amount and compare Health on both clients. Death's Mercy should leave −10 Health, a loss of 15.
+
+Manually change Health to −12 and use **Undo** on that strike's result card as GM. Both clients should show 3 Health after refresh. Record the actual value and card text. Repeat from the same starting state on a fresh disposable defender with automatic damage off, using **Apply** before the correction. With 30 damage after mitigation, the automated probe ended at 18 Health on both paths.
+
 ### WB-005 movement, positioning and opportunity attacks
 
 Use the unpaused WB-003 Test Scene with the GM and player connected. Start combat on the player-owned A's turn. Use a 5-ft square grid, clear terrain, ordinary walking, equal starting elevations and a fresh turn. Equip both tokens with ordinary 5-ft melee weapons without Reach or Bulwark. Give each a reaction. For easy AP arithmetic use 5 ft/AP on disposable A, normal armor, no Surge or Command AP and no movement conditions. Leave movement AP, collision, range checks and opportunity warnings enabled.
